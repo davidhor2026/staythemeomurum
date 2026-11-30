@@ -16,6 +16,7 @@ window.EXAM_HOME_DATA = {
     { category: '국가직 7급·관세직 7급', title: '2027 2차 필기시험', date: '2027-10-02', status: '국가직 7급 공채' }
   ],
   results: [
+    { category: '서울 지방직 7급', title: '최종 합격자 발표', date: '2027-01-06', status: '서울시 추진일정 기준 · 후속 공고 확인' },
     { category: '유·초등교원 임용 (서울 등)', title: '1차 합격자 발표', date: '2026-12-09' },
     { category: '유·초등교원 임용 (서울 등)', title: '최종 합격자 발표', date: '2027-01-27' },
     { category: '국가직 5급·외교관후보자', title: '최종 합격자 발표', date: '2026-10-30' },
