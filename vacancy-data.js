@@ -52,6 +52,7 @@ const VACANCY_MANAGER = {
     dates: ["2026-12-04"],
     compactBookedDates: ["2026-10-30", "2026-11-30"],
     bookedDates: [
+      { date: "2026-12-07", bookedOn: "2026-11-30" },
       { date: "2026-12-12", bookedOn: "2026-11-28" },
       { date: "2026-12-01", bookedOn: "2026-11-26" },
       { date: "2026-11-30", bookedOn: "2026-10-28" },
