@@ -1,6 +1,7 @@
 window.EXAM_HOME_DATA = {
   updatedLabel: '2026년 11월 11일 국가직 2027 일정 반영',
   countdowns: [
+    { category: '경찰 2차 순경 공채', title: '면접시험 종료', date: '2026-12-08' },
     { category: '지방직 7급', title: '필기시험', date: '2026-10-31' },
     { category: '국가직 7급', title: '3차 면접시험 시작', date: '2026-11-23', status: '11월 23~26일' },
     { category: '공인노무사', title: '3차 면접시험', date: '2026-11-27' },
@@ -15,6 +16,8 @@ window.EXAM_HOME_DATA = {
     { category: '국가직 7급·관세직 7급', title: '2027 2차 필기시험', date: '2027-10-02', status: '국가직 7급 공채' }
   ],
   results: [
+    { category: '유·초등교원 임용 (서울 등)', title: '1차 합격자 발표', date: '2026-12-09' },
+    { category: '유·초등교원 임용 (서울 등)', title: '최종 합격자 발표', date: '2027-01-27' },
     { category: '국가직 5급·외교관후보자', title: '최종 합격자 발표', date: '2026-10-30' },
     { category: '공인노무사', title: '2차 합격자 발표', date: '2026-11-18' },
     { category: '경기 지방직 7급', title: '필기합격자 발표', date: '2026-11-25' },

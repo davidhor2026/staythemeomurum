@@ -13,6 +13,8 @@
    now        : 현재 바로 입실 가능한 방 수
    dates      : 앞으로 입실 가능 예정 날짜
    bookedDates: 예약이 완료된 입실 예정일과 예약 완료일
+   tentativeDates : 미확정 공실 날짜 (확정 시 해당 날짜만 제거)
+   confirmationNote : 공실 확정 안내 문구 (확정 시 삭제)
    tourDates  : 룸투어 예정일과 확인할 입실 가능일
    reservable : 현재 만실이어도 예약 가능하면 true
    fullLabel  : 만실일 때 화면에 공통으로 표시할 문구 (예: "8월 만실")
@@ -49,9 +51,11 @@ const VACANCY_MANAGER = {
   deluxe: {
     name: "디럭스룸",
     now: 0,
-    dates: ["2026-12-04"],
+    dates: [],
+    confirmationNote: "12월 중 공실 여부 문의 요망",
     compactBookedDates: ["2026-10-30", "2026-11-30"],
     bookedDates: [
+      { date: "2026-12-04", bookedOn: "2026-11-30", bookingOrder: 1 },
       { date: "2026-12-07", bookedOn: "2026-11-30" },
       { date: "2026-12-12", bookedOn: "2026-11-28" },
       { date: "2026-12-01", bookedOn: "2026-11-26" },
@@ -70,6 +74,8 @@ const VACANCY_MANAGER = {
     name: "스위트룸 1",
     now: 0,
     dates: ["2027-01-27"],
+    tentativeDates: ["2027-01-27"],
+    confirmationNote: "12월 말 공실 여부 확정 예정",
     bookedDates: [],
     tourDates: [],
     reservable: true,
@@ -81,6 +87,8 @@ const VACANCY_MANAGER = {
     name: "스위트룸 2",
     now: 0,
     dates: ["2027-01-31"],
+    tentativeDates: ["2027-01-31"],
+    confirmationNote: "12월 말 공실 여부 확정 예정",
     bookedDates: [{ date: "2027-01-06", bookedOn: "2026-11-11" }],
     tourDates: [],
     reservable: true,
@@ -89,30 +97,34 @@ const VACANCY_MANAGER = {
   }
 };
 
-/* 한국시간 기준 35일 이상 남은 등록 공실은 예약 가능이 아닌 공실 예정입니다. */
+/* 한국시간 기준 41일 이상 남은 등록 공실은 예약 가능이 아닌 공실 예정입니다. */
 function vacancyKstToday(){
   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const p={};parts.forEach(x=>{if(x.type!=='literal')p[x.type]=x.value});
   return `${p.year}-${p.month}-${p.day}`;
 }
-function vacancyIsAdvance(date){
+function vacancyIsTentative(date, room){
+  return !!room && (room.tentativeDates||[]).includes(date);
+}
+function vacancyIsAdvance(date, room){
+  if(vacancyIsTentative(date, room)) return true;
   const utc=x=>{const a=x.split('-').map(Number);return Date.UTC(a[0],a[1]-1,a[2]);};
-  return (utc(date)-utc(vacancyKstToday()))/86400000>=35;
+  return (utc(date)-utc(vacancyKstToday()))/86400000>=41;
 }
 /* 만실 문구도 이 파일에서만 관리합니다. */
 function vacancyEffectiveNow(room){
   if(!room) return 0;
-  const dated=(room.dates||[]).filter(d=>d<=vacancyKstToday()).length;
+  const dated=(room.dates||[]).filter(d=>d<=vacancyKstToday() && !(room.tentativeDates||[]).includes(d)).length;
   return Number(room.now||0)+dated;
 }
 function vacancyFutureDates(room){
-  return (room.dates||[]).filter(d=>d>vacancyKstToday());
+  return (room.dates||[]).filter(d=>d>vacancyKstToday() || (room.tentativeDates||[]).includes(d));
 }
 function vacancyFullLabel(room){
   /* 즉시 입실은 불가능해도 확정된 입실 가능일이 있으면 '현재 만실' 대신 '예약 가능'으로 표시 */
   if(room && vacancyEffectiveNow(room)>0) return "즉시 입실 가능";
   if(room && vacancyEffectiveNow(room) === 0 && vacancyFutureDates(room).length > 0){
-    return vacancyFutureDates(room).some(d=>!vacancyIsAdvance(d)) ? "예약 가능" : "공실 예정";
+    return vacancyFutureDates(room).some(d=>!vacancyIsAdvance(d, room)) ? "예약 가능" : "공실 예정";
   }
   return (room && room.fullLabel) ? room.fullLabel : "현재 만실";
 }
