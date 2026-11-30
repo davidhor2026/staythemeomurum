@@ -221,7 +221,7 @@ function renderAvailability(){
       const hideEmptyFuture = room.availableNow > 0 && !room.events.length && !room.unknown;
       const standardNote = key === 'standard' && room.availableNow === 0 ? '<div class="suite-vacancy-confirmation">12월 중 공실 여부 문의 요망</div>' : '';
       const futureHtml = hideEmptyFuture ? '' : `<hr><div class="sub ${(room.events.length)?(room.events.length&&!room.events.some(e=>!isAdvanceVacancy(e.date))?'mustard':'orange'):'gray'}">${firstFutureText(room)}</div>`;
-      sum.innerHTML=`<h4>${room.name}</h4><div class="icon ${dotClass(room)}">●</div>${now}${standardNote}${futureHtml}${activeTourEvents(room).map(e=>`<span class="tour-inline"><span>${formatDate(e.date)}</span><span>${tourLabel(e)}</span></span>`).join('')}${suiteVacancyConfirmationHtml(key)}`;
+      sum.innerHTML=`<h4>${room.name}</h4><div class="icon ${dotClass(room)}">●</div>${now}${futureHtml}${standardNote}${activeTourEvents(room).map(e=>`<span class="tour-inline"><span>${formatDate(e.date)}</span><span>${tourLabel(e)}</span></span>`).join('')}${suiteVacancyConfirmationHtml(key)}`;
     }
     if(detail){
       let lines = room.availableNow > 0
