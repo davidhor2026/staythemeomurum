@@ -212,22 +212,28 @@ function suiteVacancyConfirmationHtml(key){
   return note ? `<div class="suite-vacancy-confirmation">${note}</div>` : '';
 }
 function renderAvailability(){
+  const status = document.getElementById('overallOccupancy');
+  if(status){
+    const available = Object.values(ROOM_AVAILABILITY).some(room=>room.availableNow>0);
+    status.textContent = available ? '현재 즉시 입실 가능 객실이 있습니다.' : '현재 전 객실 만실입니다.';
+    status.classList.toggle('has-available',available);
+  }
   Object.entries(ROOM_AVAILABILITY).forEach(([key,room])=>{
     const sum=document.querySelector(`[data-sum="${key}"]`);
     const detail=document.querySelector(`[data-detail="${key}"]`);
     if(sum){
       const now = room.availableNow > 0
         ? `<div class="main green availability-now-summary"><span class="availability-now-label">${DISPLAY_TEXT.availableNow}</span><span class="movein-inquiry-hint">(희망 입주일 예약 문의 가능)</span></div>`
-        : `<div class="main ${(room.events.length)?(room.events.length&&!room.events.some(e=>!isAdvanceVacancy(e.date,room))?'mustard':'orange'):'gray'}">${room.events.length ? (room.events.some(e=>!isAdvanceVacancy(e.date,room)) ? DISPLAY_TEXT.upcoming : "공실 예정") : room.fullLabel}</div>`;
+        : `<div class="main gray">현재 만실</div>`;
       const hideEmptyFuture = room.availableNow > 0 && !room.events.length && !room.unknown;
       const standardNote = key === 'standard' && room.availableNow === 0 ? '<div class="suite-vacancy-confirmation">12월 중 공실 여부 문의 요망</div>' : '';
       const futureHtml = (hideEmptyFuture || (key === 'deluxe' && !room.events.length && !room.unknown)) ? '' : `<hr><div class="sub ${(room.events.length)?(room.events.length&&!room.events.some(e=>!isAdvanceVacancy(e.date,room))?'mustard':'orange'):'gray'}">${firstFutureText(room)}</div>`;
-      sum.innerHTML=`<h4>${room.name}</h4><div class="icon ${dotClass(room)}">●</div>${now}${futureHtml || (key === 'deluxe' && room.availableNow === 0 && suiteVacancyConfirmationNote(key) ? '<hr><div class="sub" aria-hidden="true"></div>' : '')}${standardNote}${activeTourEvents(room).map(e=>`<span class="tour-inline"><span>${formatDate(e.date)}</span><span>${tourLabel(e)}</span></span>`).join('')}${suiteVacancyConfirmationHtml(key)}`;
+      sum.innerHTML=`<h4>${room.name}</h4><div class="icon ${dotClass(room)}">●</div>${now}${futureHtml || (key === 'deluxe' && room.availableNow === 0 && suiteVacancyConfirmationNote(key) ? '<hr><div class="sub gray">일정 미정</div>' : '')}${standardNote}${activeTourEvents(room).map(e=>`<span class="tour-inline"><span>${formatDate(e.date)}</span><span>${tourLabel(e)}</span></span>`).join('')}${suiteVacancyConfirmationHtml(key)}`;
     }
     if(detail){
       let lines = room.availableNow > 0
         ? `<p class="green">● ${DISPLAY_TEXT.availableNow} <span style="font-size:.78em;font-weight:500;color:#387650">(희망 입주일 예약 문의 가능)</span></p>`
-        : (room.events.length ? '' : `<p class="gray">● ${room.fullLabel}</p>`);
+        : `<p class="gray">● 현재 만실</p>`;
       if(key === 'standard' && room.availableNow === 0) lines += '<div class="suite-vacancy-confirmation">12월 중 공실 여부 문의 요망</div>';
       room.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
         lines += `<p class="${vacancyDateColor(e.date,room)} availability-row"><span class="availability-dot">●</span><span class="availability-row-date">${formatDate(e.date)}</span><span class="availability-row-status">· ${vacancyDateLabel(e.date,room)}${room.compactAvailableDates.includes(e.date) ? " · 컴팩트룸" : ""}</span></p>`;
@@ -939,6 +945,11 @@ document.addEventListener("DOMContentLoaded",()=>{
   .summary .sum .availability-now-summary .movein-inquiry-hint{font-size:10px !important}
 }
 </style>
+<style id="occupancy-clarity-20261201">
+.overall-occupancy{margin:0 0 10px;padding:9px 8px;background:#e9efea;border-radius:10px;text-align:center;color:#344c3a;line-height:1.45}
+.overall-occupancy strong,.overall-occupancy span{display:block}.overall-occupancy strong{font-size:15px}.overall-occupancy span{font-size:12px;color:#526858;margin-top:2px}.overall-occupancy.has-available strong{color:#238348}
+.vacancy-color-legend>span{max-width:100%;min-width:0;white-space:normal;align-items:flex-start}.vacancy-color-legend>span>span{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere}.vacancy-color-legend .legend-dot{flex:0 0 9px;margin-top:.35em}
+</style>
 </head><body><div id="inquiryReturnBar" style="display:none;position:sticky;top:0;z-index:9999;background:#eaf3ea;border-bottom:1px solid #bad4bf;padding:10px 14px;text-align:center;box-shadow:0 2px 8px #0001"><button type="button" onclick="returnToInquiry()" style="background:#205c3b;color:white;border:0;border-radius:9px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;width:min(100%,500px)">← 입주·예약 신청 안내로 돌아가기</button><div style="font-size:12px;color:#4a6451;margin-top:5px">이 창을 닫고 작성 중이던 문의 양식으로 돌아갑니다.</div></div><script>
 function returnToInquiry(){
   window.close();
@@ -967,6 +978,7 @@ if(new URLSearchParams(location.search).get('from')==='inquiry'){
 
 <section class="overview">
  <div class="overview-head"><h3>⌕ 한눈에 보는 입실 가능 현황</h3><small>(<span id="availabilityToday">2026.08.19</span> 기준)</small></div>
+ <div class="overall-occupancy" role="status"><strong id="overallOccupancy"></strong><span>향후 공실 일정 및 사전 문의는 아래를 확인해 주세요.</span></div>
  <div class="summary">
    <div class="sum" data-sum="standard"></div>
    <div class="sum" data-sum="deluxe"></div>
@@ -977,7 +989,7 @@ if(new URLSearchParams(location.search).get('from')==='inquiry'){
  <div class="vacancy-color-legend">
 <span><i class="legend-dot legend-green"></i><span id="greenLegendText"></span></span>
 <span><i class="legend-dot legend-orange"></i><span id="orangeLegendText"></span></span>
-<span><i class="legend-dot legend-mustard"></i>황금색 = 공실 예정 (사전 입주문의 가능 / 입주까지 41일 이상 또는 미확정)</span>
+<span><i class="legend-dot legend-mustard"></i><span>황금색 = 공실 예정 (사전 입주문의 가능 / 입주까지 41일 이상 또는 미확정)</span></span>
 <span><i class="legend-dot legend-blue"></i><span id="blueLegendText"></span></span>
 
 <span><i class="legend-dot legend-gray"></i><span id="grayLegendText"></span></span>
