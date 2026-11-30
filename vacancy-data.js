@@ -49,7 +49,7 @@ const VACANCY_MANAGER = {
   deluxe: {
     name: "디럭스룸",
     now: 0,
-    dates: ["2026-11-23"],
+    dates: ["2026-12-04"],
     compactBookedDates: ["2026-10-30", "2026-11-30"],
     bookedDates: [
       { date: "2026-12-12", bookedOn: "2026-11-28" },
@@ -60,7 +60,7 @@ const VACANCY_MANAGER = {
       { date: "2026-11-29", bookedOn: "2026-10-17" }
     ],
     tourDates: [],
-    reservable: false,
+    reservable: true,
     fullLabel: "현재 만실",
     unknown: null
   },
