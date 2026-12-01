@@ -52,7 +52,6 @@ const VACANCY_MANAGER = {
     name: "디럭스룸",
     now: 0,
     dates: ["2027-01-20"],
-    tentativeDates: ["2027-01-20"],
     confirmationNote: "12월 중 공실 여부 문의 요망",
     compactBookedDates: ["2026-10-30", "2026-11-30"],
     bookedDates: [
