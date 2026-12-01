@@ -25,7 +25,7 @@ const VACANCY_MANAGER = {
   standard: {
     name: "스탠다드룸",
     now: 0,
-    dates: ["2027-01-15", "2027-01-16"],
+    dates: ["2027-01-12", "2027-01-15", "2027-01-16"],
     compactAvailableDates: ["2027-01-16"],
     compactBookedDates: ["2026-11-26"],
     bookedDates: [
