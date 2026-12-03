@@ -804,6 +804,24 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
 @keyframes stayStarSpark{0%,18%,55%,100%{opacity:0;transform:translate(-50%,-50%) scale(.55)}35%{opacity:.9;transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.winter-tree-star-light .star-halo,.winter-tree-star-light .star-shine,.winter-tree-star-light .star-spark{animation:none}.winter-tree-star-light .star-halo{opacity:.35}.winter-tree-star-light .star-shine{opacity:.2}.winter-tree-star-light .star-spark{opacity:0}}
 </style>
+<style id="home-new-menu-highlight-20261204">
+/* Home navigation only; follow existing visible NEW badges. */
+.home-header+nav>a:has(> .site-new-badge:not([hidden]), > .new-badge:not([hidden]), > .resident-event-new:not([hidden]), > .policy-update-new:not([hidden]), > .timed-new:not([hidden])){
+  background:#fff0e6!important;color:#a83b16!important;border-radius:8px!important;
+  box-shadow:inset 0 0 0 1px #f2c4a7!important;
+  font-weight:800!important;text-shadow:none!important;
+}
+.home-header+nav>a> :is(.site-new-badge,.new-badge,.resident-event-new,.policy-update-new,.timed-new):not([hidden]){
+  background:#c84b28!important;color:#fff!important;opacity:1!important;
+  animation:none!important;transform:none!important;box-shadow:none!important;
+  font-size:10px!important;line-height:1.15!important;min-width:0!important;
+  height:auto!important;padding:2px 5px!important;margin:2px 3px!important;
+  border-radius:999px!important;
+}
+@media(max-width:700px){
+ .home-header+nav>a:has(> .site-new-badge:not([hidden]), > .new-badge:not([hidden]), > .resident-event-new:not([hidden]), > .policy-update-new:not([hidden]), > .timed-new:not([hidden])){flex-direction:column!important;gap:0!important;}
+}
+</style>
 </head>
 <body>
 <header class="home-header">
