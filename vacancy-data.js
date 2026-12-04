@@ -145,7 +145,7 @@ function vacancyStatusText(room){
 /* 화면 공통 문구 — 필요할 때 따옴표 안만 수정 */
 const DISPLAY_TEXT = {
   greenLegend: "녹색 = 즉시 입실 가능",
-  orangeLegend: "오렌지색 = 현재는 만실이나 예약 가능",
+  orangeLegend: "오렌지색 = 예약 가능 (일반 환불 규정 적용)",
   blueLegend: "파란색 = 예약 완료",
   grayLegend: "회색 = 현재 만실",
 
