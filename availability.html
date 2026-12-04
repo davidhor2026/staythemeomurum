@@ -226,15 +226,13 @@ function renderAvailability(){
         ? `<div class="main green availability-now-summary"><span class="availability-now-label">${DISPLAY_TEXT.availableNow}</span><span class="movein-inquiry-hint">(희망 입주일 예약 문의 가능)</span></div>`
         : `<div class="main gray">현재 만실</div>`;
       const hideEmptyFuture = room.availableNow > 0 && !room.events.length && !room.unknown;
-      const standardNote = key === 'standard' && room.availableNow === 0 ? '<div class="suite-vacancy-confirmation">12월 공실은 수시로 홈페이지를 확인해 주세요.</div>' : '';
       const futureHtml = (hideEmptyFuture || (key === 'deluxe' && !room.events.length && !room.unknown)) ? '' : `<hr><div class="sub ${(room.events.length)?(room.events.length&&!room.events.some(e=>!isAdvanceVacancy(e.date,room))?'mustard':'orange'):'gray'}">${firstFutureText(room)}</div>`;
-      sum.innerHTML=`<h4>${room.name}</h4><div class="icon ${dotClass(room)}">●</div>${now}${standardNote}${key === 'deluxe' && room.availableNow === 0 ? suiteVacancyConfirmationHtml(key) : ''}${futureHtml || (key === 'deluxe' && room.availableNow === 0 && suiteVacancyConfirmationNote(key) ? '<hr><div class="sub gray">일정 미정</div>' : '')}${activeTourEvents(room).map(e=>`<span class="tour-inline"><span>${formatDate(e.date)}</span><span>${tourLabel(e)}</span></span>`).join('')}${key === 'deluxe' ? '' : suiteVacancyConfirmationHtml(key)}`;
+      sum.innerHTML=`<h4>${room.name}</h4><div class="icon ${dotClass(room)}">●</div>${now}${key === 'deluxe' && room.availableNow === 0 ? suiteVacancyConfirmationHtml(key) : ''}${futureHtml || (key === 'deluxe' && room.availableNow === 0 && suiteVacancyConfirmationNote(key) ? '<hr><div class="sub gray">일정 미정</div>' : '')}${activeTourEvents(room).map(e=>`<span class="tour-inline"><span>${formatDate(e.date)}</span><span>${tourLabel(e)}</span></span>`).join('')}${key === 'deluxe' ? '' : suiteVacancyConfirmationHtml(key)}`;
     }
     if(detail){
       let lines = room.availableNow > 0
         ? `<p class="green">● ${DISPLAY_TEXT.availableNow} <span style="font-size:.78em;font-weight:500;color:#387650">(희망 입주일 예약 문의 가능)</span></p>`
         : `<p class="gray">● 현재 만실</p>`;
-      if(key === 'standard' && room.availableNow === 0) lines += '<div class="suite-vacancy-confirmation">12월 공실은 수시로 홈페이지를 확인해 주세요.</div>';
       if(key === 'deluxe' && room.availableNow === 0) lines += suiteVacancyConfirmationHtml(key);
       room.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
         lines += `<p class="${vacancyDateColor(e.date,room)} availability-row"><span class="availability-dot">●</span><span class="availability-row-date">${formatDate(e.date)}</span><span class="availability-row-status">· ${vacancyDateLabel(e.date,room)}${room.compactAvailableDates.includes(e.date) ? " · 컴팩트룸" : ""}</span></p>`;
@@ -979,7 +977,7 @@ if(new URLSearchParams(location.search).get('from')==='inquiry'){
 <section class="overview">
  <div class="overview-head"><h3>⌕ 한눈에 보는 입실 가능 현황</h3><small>(<span id="availabilityToday">2026.08.19</span> 기준)</small></div>
  <div class="overall-occupancy" role="status"><strong id="overallOccupancy"></strong><span>향후 공실 일정 및 사전 문의는 아래를 확인해 주세요.</span></div>
- <p class="calendar-entry-guide"><strong>📌 사전 예약 안내</strong><br>확정된 공실은 41일 이상 남아 있어도 계약금 취소·환불 조건을 별도 협의한 후 사전 예약이 가능합니다. <a class="booking-rules-link" href="#refund-calculator">계약금 취소·환불 규정 보기</a></p>
+ <p class="calendar-entry-guide"><strong>📌 사전 예약 안내</strong><br>퇴실 예정일이 확정된 객실은 입주 전 41일 이상 남아 있어도 계약금 취소·환불 조건을 별도 협의한 후 사전 예약이 가능합니다. <a class="booking-rules-link" href="#refund-calculator">계약금 취소·환불 규정 보기</a><br><b style="display:inline-block;margin-top:8px;color:#75602a">※ 12월 공실은 수시로 홈페이지를 확인해 주세요.</b></p>
  <div class="summary">
    <div class="sum" data-sum="standard"></div>
    <div class="sum" data-sum="deluxe"></div>
