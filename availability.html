@@ -172,10 +172,10 @@ function formatDate(dateStr){
   return dateStr.replace(/-/g,'.');
 }
 function activeBookedEvents(room){
-  const today=kstTodayISO();
-  // 예약 완료 표시는 입실 예정일 전날까지만 노출합니다. 당일부터 자동 숨김.
+  const now=Date.now();
+  // 예약 완료 표시는 입실 예정일 당일 한국 시간 오후 3시부터 자동 숨김.
   return (room.bookedEvents || [])
-    .filter(e=>e && e.date && e.date>today)
+    .filter(e=>e && e.date && now < Date.parse(e.date+'T15:00:00+09:00'))
     .sort((a,b)=>(b.bookedOn||'').localeCompare(a.bookedOn||'') || a.date.localeCompare(b.date));
 }
 function activeTourEvents(room){
@@ -426,6 +426,17 @@ function renderVacancyCalendar(){
 
 document.addEventListener("DOMContentLoaded",()=>{
   renderAvailability();
+  // 페이지를 열어 둔 경우에도 예약 표시가 만료되면 갱신합니다.
+  let bookingSnapshot=Object.values(ROOM_AVAILABILITY).map(room=>activeBookedEvents(room).map(e=>e.date).join(',')).join('|');
+  function refreshExpiredBookings(){
+    const next=Object.values(ROOM_AVAILABILITY).map(room=>activeBookedEvents(room).map(e=>e.date).join(',')).join('|');
+    if(next===bookingSnapshot) return;
+    bookingSnapshot=next;
+    renderAvailability();
+    if(!document.getElementById('vacancyCalendarPanel').hidden) renderVacancyCalendar();
+  }
+  setInterval(refreshExpiredBookings,1000);
+  document.addEventListener('visibilitychange',refreshExpiredBookings);
   document.querySelectorAll('.calendar-type-btn').forEach(btn=>{
     btn.addEventListener('click',()=>openVacancyCalendar(btn.dataset.room));
   });
