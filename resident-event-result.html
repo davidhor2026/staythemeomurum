@@ -11,8 +11,8 @@ body{margin:0;background:#f7f3ee;color:#2f2a26;font-family:-apple-system,BlinkMa
     return;
   }
 (function(){
- const C=Object.assign({eventId:'movie-ticket-202608',eventTitle:'입실자 이벤트'},window.STAY_EVENT_PUBLIC_CONFIG||{});
- document.getElementById('title').textContent=(C.eventTitle||'입실자 이벤트')+' 추첨 결과';
+ const C=Object.assign({eventId:'movie-ticket-202608',eventTitle:'입주자 이벤트'},window.STAY_EVENT_PUBLIC_CONFIG||{});
+ document.getElementById('title').textContent=(C.eventTitle||'입주자 이벤트')+' 추첨 결과';
  const box=document.getElementById('content');
  if(!window.StayEventApi||!StayEventApi.configured()){box.innerHTML='<div class="notice">추첨 결과 서버에 연결할 수 없습니다.</div>';return;}
  StayEventApi.getResult(C.eventId||'movie-ticket-202608').then(function(data){
