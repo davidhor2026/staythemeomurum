@@ -87,6 +87,15 @@
     .hero-home-link:hover{background:#fff;color:#23432e}
     .hero-home-link:focus-visible{outline:3px solid #f4d28a;outline-offset:4px}
     @media (max-width:480px){.hero-home-link{padding:10px 15px;font-size:15px}}
+
+    .life-etiquette-details{margin-top:14px;border:1px solid #d8e7d4;border-radius:14px;overflow:hidden;background:#fff;}
+    .life-etiquette-details summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px;background:#eef4ea;color:#34533c;font-weight:800;cursor:pointer;list-style:none;}
+    .life-etiquette-details summary::-webkit-details-marker{display:none;}
+    .life-etiquette-details summary::after{content:'펼쳐보기 ▼';font-size:.8rem;white-space:nowrap;}
+    .life-etiquette-details[open] summary::after{content:'닫기 ▲';}
+    .life-etiquette-content{padding:10px;}
+    .life-etiquette-content img{display:block;width:100%;height:auto;border-radius:10px;cursor:zoom-in;}
+    .life-etiquette-content a{display:block;text-align:center;color:#34533c;font-weight:700;}
 </style>
 </head>
 <body>
@@ -323,7 +332,7 @@
       <section class="guide-section">
         <h2><span class="num">12</span> 쓰레기·택배·실내화 안내</h2>
         <ul>
-          <li>빈 박스는 꼭 접어서 휴지통 뒤에 꽂아주세요.</li>
+          <li>작은 빈 박스는 꼭 접어서 휴지통 뒤에 꽂아주세요. <strong>택배 상자 등 부피가 큰 쓰레기는 현관 밖 지정 장소에 직접 배출해 주세요.</strong></li>
           <li>빈 박스를 휴지통 위에 올려두지 마세요.</li>
           <li><strong>재활용 쓰레기:</strong> 캔·병·플라스틱류만 해당 재활용 휴지통에 분리배출해 주세요.</li>
           <li><strong>비닐·종이류:</strong> 재활용 휴지통이 아닌 일반 휴지통에 버려주세요.</li>
@@ -372,6 +381,22 @@
         <h2><span class="num">📢</span> 입주자를 위한 지원 소식 안내</h2>
         <p>홈페이지에 <strong>청년 지원 정책과 수험생활에 도움이 되는 다양한 소식</strong>을 꾸준히 안내하고 있습니다. 신청기간이 짧은 지원사업도 있으니 <strong>가끔 홈페이지를 방문해 유용한 혜택을 놓치지 마세요.</strong></p>
         <p style="margin:12px 0 0;"><a href="rent-support.html" style="display:inline-block;padding:10px 15px;border-radius:10px;background:#e8f1e6;color:#245b38;font-weight:800;text-decoration:none;">청년 지원 정책 확인하기 →</a></p>
+      </section>
+
+      <section class="guide-section" id="resident-life-etiquette">
+        <h2><span class="num">🌱</span> 입주자 공동생활 에티켓</h2>
+        <p>서로 조금만 신경 써주시면 더욱 쾌적하고 편안한 생활환경을 만들 수 있어요. 😊</p>
+        <ul>
+          <li>🚿 화장실·샤워실 사용 후 정리</li>
+          <li>📦 큰 쓰레기 현관 밖 지정 장소 배출</li>
+          <li>⏰ 아침 알람이 계속 울릴 때 대처 방법</li>
+        </ul>
+        <details class="life-etiquette-details">
+          <summary>생활 에티켓 이미지 보기</summary>
+          <div class="life-etiquette-content">
+            <a href="resident-life-etiquette-20261205.webp" target="_blank" rel="noopener"><img src="resident-life-etiquette-20261205.webp" width="1086" height="1448" loading="lazy" alt="화장실·샤워실 사용 후 머리카락 수거 및 오염물 제거, 큰 쓰레기 외부 지정 장소 배출, 알람이 계속 울리면 가볍게 노크하고 원장에게 연락하는 안내">이미지 크게 보기 ↗</a>
+          </div>
+        </details>
       </section>
 
       <section class="guide-section">
