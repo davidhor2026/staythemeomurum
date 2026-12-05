@@ -783,13 +783,16 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
 </style>
 <style id="stay-character-dialogue">
 .home-header>.stay-character-dialogue{position:absolute;top:0;left:0;width:100%;aspect-ratio:1190/1322;pointer-events:none;z-index:7;overflow:hidden}
-.stay-character-dialogue .stay-dialogue{position:absolute;bottom:56%;width:max-content;max-width:60%;padding:6px 11px;border:1px solid rgba(255,255,255,.82);border-radius:14px;background:rgba(255,250,235,.40);color:#0b2919;font-size:clamp(11px,3.015vw,21.6px);font-weight:800;line-height:1.35;text-align:center;text-shadow:0 0 3px #fff,0 1px 2px #fff;opacity:0;animation:stayDialogueCycle 17s linear infinite;animation-delay:3s;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.stay-character-dialogue .stay-dialogue{position:absolute;bottom:56%;width:max-content;max-width:60%;padding:6px 11px;border:1px solid rgba(255,255,255,.82);border-radius:14px;background:rgba(255,250,235,.40);color:#0b2919;font-size:clamp(11px,3.015vw,21.6px);font-weight:800;line-height:1.35;text-align:center;text-shadow:0 0 3px #fff,0 1px 2px #fff;opacity:0;animation:stayDialogueCycle 34s linear infinite;animation-delay:3s;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .stay-character-dialogue .stay-dialogue::after{content:"";position:absolute;top:100%;left:var(--tail);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid rgba(255,250,235,.55);transform:translateX(-50%)}
-.stay-character-dialogue .stay-dialogue:nth-child(1){left:32%;bottom:56%;transform:translateX(-50%);--tail:50%}
-.stay-character-dialogue .stay-dialogue:nth-child(2){left:50%;transform:translateX(-50%);--tail:58%;animation-delay:7s}
-.stay-character-dialogue .stay-dialogue:nth-child(3){right:4%;--tail:73%;animation-delay:11s}
+.stay-character-dialogue .stay-dialogue:nth-child(1),.stay-character-dialogue .stay-dialogue:nth-child(4){left:32%;bottom:56%;transform:translateX(-50%);--tail:50%}
+.stay-character-dialogue .stay-dialogue:nth-child(2),.stay-character-dialogue .stay-dialogue:nth-child(5){left:50%;transform:translateX(-50%);--tail:58%;animation-delay:7s}
+.stay-character-dialogue .stay-dialogue:nth-child(3),.stay-character-dialogue .stay-dialogue:nth-child(6){right:4%;--tail:73%;animation-delay:11s}
+.stay-character-dialogue .stay-dialogue:nth-child(4){animation-delay:20s}
+.stay-character-dialogue .stay-dialogue:nth-child(5){animation-delay:24s}
+.stay-character-dialogue .stay-dialogue:nth-child(6){animation-delay:28s}
 .stay-character-dialogue strong{color:#663509;font-weight:900}
-@keyframes stayDialogueCycle{0%{opacity:0}2.352941%,20%{opacity:1}23.529412%,100%{opacity:0}}
+@keyframes stayDialogueCycle{0%{opacity:0}1.1764706%,10%{opacity:1}11.7647059%,100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.stay-character-dialogue .stay-dialogue{animation:none}.stay-character-dialogue .stay-dialogue:nth-child(3){opacity:1}}
 @media(min-width:701px){.stay-character-dialogue .stay-dialogue{font-size:clamp(16.2px,1.98vw,28.8px)}}
 </style>
@@ -838,7 +841,10 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
 
 <div class="stay-character-dialogue" aria-label="입주 안내">
 <div class="stay-dialogue">앗! 고민하는 사이<br>누군가 예약했어요!</div>
-<div class="stay-dialogue">좋은 고시원은<br>오래 기다려주지 않아요.</div>
+<div class="stay-dialogue">1월 입주를 계획 중이라면?<br>지금 사전 예약하세요!</div>
+<div class="stay-dialogue">입주 가능한 날짜는<br>공실현황에서 바로 확인하세요!</div>
+<div class="stay-dialogue">안전하고 청결한 공간,<br>직접 방문해서 확인해 보세요!</div>
+<div class="stay-dialogue">좋은 고시원은<br>오래 기다려주지 않아요!</div>
 <div class="stay-dialogue">공부는 신중하게,<br><strong>입주 결정은 빠르게!</strong></div>
 </div>
 
