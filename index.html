@@ -1976,28 +1976,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const r=layer.getBoundingClientRect(), w=flight.offsetWidth,h=flight.offsetHeight;
   if(!r.width||!h||reduced.matches){flight.style.opacity='0';return;}
   const t=((now-start)/1000)%28;
-  if(t<3||t>25){flight.style.opacity='0';y=null;return;}
-  const p=(t-3)/22, x=-w-8+(r.width+w+16)*p;
-  const base=r.height*(.19+.075*Math.sin(p*Math.PI*4));
-  let ceiling=r.height*.34-h;
-  // Look ahead at the original 28-second dialogue animation, including fade-in.
+  if(t<3||t>21){flight.style.opacity='0';y=null;return;}
+  const p=(t-3)/18, x=-w-8+(r.width+w+16)*p;
+  const base=r.height*(.285+.035*Math.sin(p*Math.PI*4));
+  let target=base;
+  const obstacles=[];
   for(const b of bubbles){
-   const q=b.getBoundingClientRect();
-   const a=b.getAnimations?b.getAnimations()[0]:null;
+   const q=b.getBoundingClientRect(), a=b.getAnimations?b.getAnimations()[0]:null;
    const delay=parseFloat(getComputedStyle(b).animationDelay)*1000;
    const clock=a&&typeof a.currentTime==='number'?a.currentTime:null;
-   let soon=Number(getComputedStyle(b).opacity)>.015;
-   if(clock!==null){for(let k=0;k<=1600;k+=100){const z=clock+k-delay;if(z>=0&&z%28000<4000){soon=true;break;}}}
+   const visible=Number(getComputedStyle(b).opacity)>.015;
+   let soon=visible;
+   if(clock!==null){for(let k=0;k<=650;k+=50){const z=clock+k-delay;if(z>=0&&z%28000<4000){soon=true;break;}}}
    else soon=true;
-   const margin=18+(r.width+w)*1.4/22;
-   if(soon&&x+w+margin>q.left-r.left&&x-margin<q.right-r.left){ceiling=Math.min(ceiling,q.top-r.top-h-13);}
+   if(soon)obstacles.push({l:q.left-r.left,r:q.right-r.left,top:q.top-r.top,bottom:q.bottom-r.top+7,visible});
   }
-  const target=Math.max(3,Math.min(base,ceiling));
+  const margin=8+(r.width+w)*.65/18;
+  // Use the closest safe height; prefer passing above, but allow passing below when nearer.
+  function safeHeight(v,pad,onlyVisible){
+   const active=obstacles.filter(o=>(!onlyVisible||o.visible)&&x+w+pad>o.l&&x-pad<o.r);
+   const candidates=[v,...active.flatMap(o=>[o.top-h-8,o.bottom+8])];
+   const valid=candidates.filter(c=>c>=3&&c+h<=r.height*.64&&active.every(o=>c+h<=o.top-8||c>=o.bottom+8));
+   return valid.length?valid.reduce((best,c)=>Math.abs(c-v)<Math.abs(best-v)?c:best):Math.max(0,Math.min(v,...active.map(o=>o.top-h-8)));
+  }
+  target=safeHeight(base,margin,false);
   const dt=Math.min(50,now-last||16);last=now;
   if(y===null)y=target;
-  const prev=y;y+=(target-y)*(1-Math.exp(-dt/220));
-  // Hard safety bound for any bubble already visible; normal approach is eased above.
-  for(const b of bubbles){if(Number(getComputedStyle(b).opacity)<.015)continue;const q=b.getBoundingClientRect();if(x+w+8>q.left-r.left&&x-8<q.right-r.left)y=Math.min(y,q.top-r.top-h-9);}
+  const prev=y;y+=(target-y)*(1-Math.exp(-dt/150));
+  y=safeHeight(y,5,true);
   const angle=Math.max(-7,Math.min(7,(y-prev)*2));
   flight.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+angle+'deg)';
   flight.style.opacity='1';
