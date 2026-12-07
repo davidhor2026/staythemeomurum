@@ -183,26 +183,24 @@
   <p style="font-size:12px;color:#777;margin:8px 10px 4px;line-height:1.6;">※ 일부 객실에는 객실 구조에 따라 스탠드형 행거 또는 다단 수납장이 설치되어 있습니다.</p></div>
 <div class="room-detail-body">
 
-<div class="room-detail-head"><div class="room-title-row"><h3>스탠다드룸 <span style="display:inline-block;vertical-align:middle;margin-left:7px;padding:4px 9px;border-radius:999px;background:#eef4ef;color:#35674a;font-size:0.55em;font-weight:600;line-height:1.4;">컴팩트룸 1실 별도 운영</span> <button aria-controls="standard-compact-preview" aria-expanded="false" onclick="var el=document.getElementById('standard-compact-preview');var expanded=el.hidden;el.hidden=!expanded;this.setAttribute('aria-expanded',String(expanded));this.textContent=expanded?'사진 닫기':'컴팩트룸 구경하기';if(expanded){var button=this;var img=el.querySelector('img');var reveal=function(){if(!el.hidden){el.scrollIntoView({block:'start',behavior:'smooth'});}};requestAnimationFrame(reveal);if(img&&!img.complete){img.addEventListener('load',function(){if(!el.hidden&&Math.abs(el.getBoundingClientRect().top)>32)reveal();},{once:true});}}" style="vertical-align:middle;margin-left:7px;padding:5px 11px;border:1px solid #b8cbbd;border-radius:18px;background:white;color:#35674a;font-size:13px;font-weight:700;cursor:pointer;" type="button">컴팩트룸 구경하기</button></h3><a class="detail-return" href="availability.html#room-details">공실현황 바로가기 →</a></div>
+<div class="room-detail-head"><div class="room-title-row"><h3>스탠다드룸 <span style="display:inline-block;vertical-align:middle;margin-left:7px;padding:4px 9px;border-radius:999px;background:#eef4ef;color:#35674a;font-size:0.55em;font-weight:600;line-height:1.4;">스탠다드 컴팩트룸도 운영 중</span> <button aria-controls="standard-compact-preview" aria-expanded="false" onclick="var el=document.getElementById('standard-compact-preview');var expanded=el.hidden;el.hidden=!expanded;this.setAttribute('aria-expanded',String(expanded));this.textContent=expanded?'사진 닫기':'컴팩트룸 구경하기';if(expanded){var button=this;var img=el.querySelector('img');var reveal=function(){if(!el.hidden){el.scrollIntoView({block:'start',behavior:'smooth'});}};requestAnimationFrame(reveal);if(img&&!img.complete){img.addEventListener('load',function(){if(!el.hidden&&Math.abs(el.getBoundingClientRect().top)>32)reveal();},{once:true});}}" style="vertical-align:middle;margin-left:7px;padding:5px 11px;border:1px solid #b8cbbd;border-radius:18px;background:white;color:#35674a;font-size:13px;font-weight:700;cursor:pointer;" type="button">컴팩트룸 구경하기</button></h3><a class="detail-return" href="availability.html#room-details">공실현황 바로가기 →</a></div>
 <div hidden="" id="standard-compact-preview" style="margin:12px 0 16px;scroll-margin-top:16px;max-width:520px;">
-<style>
-#sc-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px;overscroll-behavior-x:contain}#sc-track::-webkit-scrollbar{display:none}#sc-track>div{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}#sc-track img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#f5f3ef}#standard-compact-preview .sc-arrow{position:absolute;top:50%;transform:translateY(-50%);border:0;border-radius:50%;width:36px;height:36px;background:rgba(255,255,255,.9);color:#35674a;font-size:24px;cursor:pointer;box-shadow:0 2px 8px #0002}#standard-compact-preview .sc-dot{border:0;background:#c8d1c9;width:10px;height:10px;border-radius:50%;padding:0;cursor:pointer}#standard-compact-preview .sc-dot[aria-current=true]{background:#35674a}
-</style>
-<div style="position:relative;"><div id="sc-track" tabindex="0" aria-label="스탠다드 컴팩트룸 사진 슬라이드"><div><img alt="스탠다드 컴팩트룸 자연광 느낌 연출 사진" loading="lazy" src="room-standard-compact.jpg"/></div><div><img alt="스탠다드 컴팩트룸 다른 각도 연출 사진" loading="lazy" src="room-standard-compact-02.webp"/></div></div><button type="button" class="sc-arrow" style="left:8px" aria-label="이전 사진" onclick="scMove(-1)">‹</button><button type="button" class="sc-arrow" style="right:8px" aria-label="다음 사진" onclick="scMove(1)">›</button></div>
-<div style="display:flex;justify-content:center;align-items:center;gap:12px;margin:12px 0;"><button type="button" class="sc-dot" aria-label="첫 번째 사진" aria-current="true" onclick="scGo(0)"></button><button type="button" class="sc-dot" aria-label="두 번째 사진" aria-current="false" onclick="scGo(1)"></button></div>
-<p style="font-size:12px;color:#777;margin:6px 0 0;line-height:1.6;">스탠다드 컴팩트룸 · 월 33만원</p>
-<script>
-(function(){var t=document.getElementById('sc-track'), dots=document.querySelectorAll('#standard-compact-preview .sc-dot');function index(){return t.clientWidth?Math.round(t.scrollLeft/t.clientWidth):0;}window.scGo=function(i){t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});};window.scMove=function(d){window.scGo((index()+d+2)%2);};t.addEventListener('scroll',function(){dots.forEach(function(b,i){b.setAttribute('aria-current',String(i===index()));});},{passive:true});t.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();window.scMove(e.key==='ArrowLeft'?-1:1);}});})();
-</script></div>
+  <button type="button" class="deluxe-main-photo" onclick="openCompactPhoto()" aria-label="스탠다드 컴팩트룸 사진 크게 보기"><img id="compact-featured-photo" alt="스탠다드 컴팩트룸 첫 번째 연출 사진" loading="lazy" src="room-standard-compact.jpg"/><span class="deluxe-photo-hint">사진을 누르면 크게 볼 수 있어요 ⤢</span></button>
+  <div class="deluxe-photo-thumbnails" style="grid-template-columns:repeat(2,minmax(0,1fr));" aria-label="스탠다드 컴팩트룸 사진 선택">
+    <button type="button" class="is-selected" onclick="selectCompactPhoto(0,this)" aria-label="첫 번째 컴팩트룸 사진 보기" aria-pressed="true"><img src="room-standard-compact.jpg" alt="첫 번째 컴팩트룸" loading="lazy"/></button>
+    <button type="button" onclick="selectCompactPhoto(1,this)" aria-label="두 번째 컴팩트룸 사진 보기" aria-pressed="false"><img src="room-standard-compact-02.webp" alt="두 번째 컴팩트룸" loading="lazy"/></button>
+  </div>
+  <p class="deluxe-gallery-note">사진을 선택해 비교해 보세요. · 월 33만원</p>
+</div>
 
-<div class="room-price">월 35만원 / 보증금 10만원<small>스탠다드 컴팩트룸 1실 별도 운영 · 월 33만원</small></div>
+<div class="room-price">월 35만원 / 보증금 10만원<small>스탠다드 컴팩트룸도 운영 · 월 33만원</small></div>
 </div>
 
 <div class="room-tags"><span class="room-tag">실속형</span><span class="room-tag">공기청정기</span><span class="room-tag">합리적인 비용</span></div>
 
 <p class="room-detail-text">스탠다드룸은 합리적인 비용으로 조용하게 생활할 수 있는 실속형 타입입니다. 공기청정기가 들어가 있어 보다 쾌적한 실내 환경을 유지하는 데 도움이 되며, 기본적인 생활과 공부에 집중하고 싶은 분께 적합합니다.</p>
 
-<div class="room-points"><div class="room-point"><strong>공기청정기</strong>실내 공기 관리에 도움이 되는 공기청정기가 비치되어 있습니다.</div><div class="room-point"><strong>실속</strong>필요한 구성을 갖추고 월 비용 부담을 줄인 타입입니다.</div><div class="room-point"><strong>가격 안내</strong>일반 스탠다드룸은 월 35만원이며, 스탠다드 컴팩트룸은 1실 별도 운영하며 월 33만원입니다.</div></div>
+<div class="room-points"><div class="room-point"><strong>공기청정기</strong>실내 공기 관리에 도움이 되는 공기청정기가 비치되어 있습니다.</div><div class="room-point"><strong>실속</strong>필요한 구성을 갖추고 월 비용 부담을 줄인 타입입니다.</div><div class="room-point"><strong>가격 안내</strong>일반 스탠다드룸은 월 35만원이며, 스탠다드 컴팩트룸도 운영하며 월 33만원입니다.</div></div>
 </div>
 </article>
 </div>
@@ -298,6 +296,14 @@
   document.write('<script src="site-updates.js?v=' + window.__STAY_CACHE_V + '"><\/script>');
 </script>
 
+<dialog class="deluxe-lightbox" id="compact-lightbox" onclick="if(event.target===this)this.close()"><button type="button" class="deluxe-lightbox-close" onclick="document.getElementById('compact-lightbox').close()">닫기 ✕</button><img id="compact-lightbox-image" alt="스탠다드 컴팩트룸 확대 사진"/></dialog>
+<script>
+(function(){
+var photos=['room-standard-compact.jpg','room-standard-compact-02.webp'];
+window.selectCompactPhoto=function(i,button){var p=document.getElementById('compact-featured-photo');p.src=photos[i];p.alt='스탠다드 컴팩트룸 '+(i+1)+'번째 연출 사진';document.querySelectorAll('#standard-compact-preview .deluxe-photo-thumbnails button').forEach(function(b){var active=b===button;b.classList.toggle('is-selected',active);b.setAttribute('aria-pressed',String(active));});};
+window.openCompactPhoto=function(){var d=document.getElementById('compact-lightbox');document.getElementById('compact-lightbox-image').src=document.getElementById('compact-featured-photo').src;d.showModal();};
+})();
+</script>
 <dialog class="deluxe-lightbox" id="deluxe-lightbox" onclick="if(event.target===this)this.close()"><button type="button" class="deluxe-lightbox-close" onclick="document.getElementById('deluxe-lightbox').close()">닫기 ✕</button><img id="deluxe-lightbox-image" alt="디럭스룸 확대 사진"/></dialog>
 <script>
 (function(){
@@ -306,7 +312,7 @@
   window.selectDeluxePhoto=function(index,button){
     var photo=document.getElementById('deluxe-featured-photo');
     photo.src=photos[index]; photo.alt=labels[index];
-    document.querySelectorAll('.deluxe-photo-thumbnails button').forEach(function(b){var active=b===button;b.classList.toggle('is-selected',active);b.setAttribute('aria-pressed',String(active));});
+    document.querySelectorAll('#deluxe .deluxe-photo-thumbnails button').forEach(function(b){var active=b===button;b.classList.toggle('is-selected',active);b.setAttribute('aria-pressed',String(active));});
   };
   window.openDeluxePhoto=function(){var dialog=document.getElementById('deluxe-lightbox');document.getElementById('deluxe-lightbox-image').src=document.getElementById('deluxe-featured-photo').src;dialog.showModal();};
 })();
