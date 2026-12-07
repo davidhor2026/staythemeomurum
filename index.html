@@ -826,6 +826,22 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
  .home-header+nav>a{height:25px!important;min-height:25px!important;max-height:25px!important;}
 }
 </style>
+<style id="stay-santa-vacancy-style">
+.home-header>.stay-santa-vacancy{position:absolute;left:0;top:0;width:100%;aspect-ratio:1190/1322;overflow:hidden;pointer-events:none;z-index:8}
+.stay-santa-vacancy[hidden]{display:none!important}
+.stay-santa-flight{position:absolute;top:27%;left:0;width:clamp(172px,48%,255px);display:block;pointer-events:none;animation:staySantaTravel 30s linear infinite;opacity:0;text-decoration:none}
+.stay-santa-flight svg{display:block;width:100%;height:auto;overflow:visible;animation:staySantaFloat 2.4s ease-in-out infinite}
+.stay-santa-flight .santa-sign{pointer-events:auto;cursor:pointer}
+.stay-santa-flight .santa-leg{transform-box:fill-box;transform-origin:50% 0;animation:staySantaGallop .55s ease-in-out infinite alternate}
+.stay-santa-flight .santa-leg.alt{animation-direction:alternate-reverse}
+.stay-santa-flight .santa-stars{animation:staySantaTwinkle 1.5s ease-in-out infinite}
+@keyframes staySantaTravel{0%,5%{left:0;transform:translate(-110%,4px);opacity:0}6%{opacity:1}25%,45%{left:50%;transform:translate(-50%,0);opacity:1}65%{left:100%;transform:translate(10%,-12px);opacity:1}66%,100%{left:100%;transform:translate(10%,-12px);opacity:0}}
+@keyframes staySantaFloat{50%{transform:translateY(-3px) rotate(1deg)}}
+@keyframes staySantaGallop{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+@keyframes staySantaTwinkle{50%{opacity:.2}}
+@media(min-width:701px){.home-header>.stay-santa-vacancy{height:100%;aspect-ratio:auto}.stay-santa-flight{top:12%}}
+@media(prefers-reduced-motion:reduce){.stay-santa-flight{animation:none;left:50%;transform:translateX(-50%);opacity:1}.stay-santa-flight *{animation:none!important}}
+</style>
 </head>
 <body>
 <header class="home-header">
@@ -848,6 +864,12 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
 <div class="stay-dialogue">공부는 신중하게,<br><strong>입주 결정은 빠르게!</strong></div>
 </div>
 
+<div class="stay-santa-vacancy" id="staySantaVacancy"><a class="stay-santa-flight" aria-label="메리 크리스마스"><svg viewBox="0 0 300 115" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g class="santa-stars" fill="#f6d58a" stroke="#b98a40" stroke-width=".5"><path d="M5 78l3 6 6 2-6 2-3 6-2-6-6-2 6-2z"/><path d="M20 63l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>
+<path d="M111 82L172 76L251 65" fill="none" stroke="#876649" stroke-width="1.4"/>
+<g transform="translate(18 48)"><ellipse cx="19" cy="38" rx="17" ry="19" fill="#b79a70"/><ellipse cx="53" cy="39" rx="19" ry="21" fill="#b52e38"/><circle cx="53" cy="17" r="15" fill="#f4c9ae"/><path d="M39 17Q34 42 53 40Q72 42 67 17Q60 27 53 24Q45 27 39 17" fill="#fffaf2"/><path d="M37 10Q40 -11 59 -7Q72 -5 77 12Z" fill="#c13a40"/><rect x="36" y="8" width="35" height="7" rx="3" fill="#fffaf2"/><circle cx="77" cy="12" r="5" fill="#fffaf2"/><circle cx="47" cy="18" r="2" fill="#47362c"/><circle cx="59" cy="18" r="2" fill="#47362c"/><ellipse cx="53" cy="23" rx="4" ry="3" fill="#e69c8b"/><path d="M49 29Q53 33 57 29" fill="none" stroke="#a57460"/><path d="M67 36Q78 33 82 17" fill="none" stroke="#b52e38" stroke-width="10" stroke-linecap="round"/><path d="M0 36Q23 53 74 38L96 31Q90 61 62 61H20Q5 60 0 36" fill="#a92d36" stroke="#e0b66a" stroke-width="2"/><path d="M7 65H80Q96 65 96 54M22 61V65M67 61V65" fill="none" stroke="#b58a48" stroke-width="3" stroke-linecap="round"/></g>
+<g class="santa-sign"><rect x="97" y="35" width="6" height="33" rx="2" fill="#a17b4e" stroke="#795635"/><rect x="20" y="1" width="170" height="43" rx="4" fill="#e8c79a" fill-opacity=".48" stroke="#a47b4b" stroke-width="1.3"/><path d="M22 15H188M22 30H188M27 5Q48 2 67 6M150 39Q170 35 184 39" fill="none" stroke="#a47b4b" opacity=".45"/><g fill="#8c6946"><circle cx="25" cy="6" r="1.5"/><circle cx="185" cy="6" r="1.5"/><circle cx="25" cy="39" r="1.5"/><circle cx="185" cy="39" r="1.5"/></g><g text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" style="paint-order:stroke;stroke:#fff8e9;stroke-width:2px;stroke-linejoin:round"><text x="105" y="13" font-size="13" fill="#9c2926" id="santaLine1">Merry Christmas!</text><text x="105" y="28" font-size="15" fill="#402c1e" id="santaLine2">메리 크리스마스</text><text x="105" y="40" font-size="12" fill="#402c1e" id="santaLine3">따뜻한 연말 보내세요</text></g></g><ellipse cx="100" cy="65" rx="5" ry="6" fill="#fffaf2" stroke="#d7c1a8"/>
+<g transform="translate(130 43)"><ellipse cx="26" cy="43" rx="23" ry="13" fill="#b78c63"/><path d="M38 43L44 23L54 28L48 47" fill="#b78c63"/><ellipse cx="52" cy="25" rx="14" ry="11" fill="#b78c63"/><ellipse cx="64" cy="28" rx="5" ry="4" fill="#d83b38"/><circle cx="55" cy="22" r="2" fill="#443329"/><path d="M46 17L43 3L37 0M43 9L49 4M54 16L58 3L64 0M58 9L53 3" stroke="#89664a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8 39L1 31" stroke="#b78c63" stroke-width="6" stroke-linecap="round"/><g class="santa-leg" stroke="#987251" stroke-width="4" stroke-linecap="round" fill="none"><path d="M13 50L7 61L18 66M34 50L43 60L53 56"/></g><g class="santa-leg alt" stroke="#b48b65" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M19 51L24 62L33 63M39 49L33 60L42 65"/></g><path d="M43 34L48 37" stroke="#b63337" stroke-width="5"/></g><g transform="translate(218 33)"><ellipse cx="26" cy="43" rx="23" ry="13" fill="#c49b72"/><path d="M38 43L44 23L54 28L48 47" fill="#c49b72"/><ellipse cx="52" cy="25" rx="14" ry="11" fill="#c49b72"/><ellipse cx="64" cy="28" rx="5" ry="4" fill="#d83b38"/><circle cx="55" cy="22" r="2" fill="#443329"/><path d="M46 17L43 3L37 0M43 9L49 4M54 16L58 3L64 0M58 9L53 3" stroke="#89664a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8 39L1 31" stroke="#c49b72" stroke-width="6" stroke-linecap="round"/><g class="santa-leg" stroke="#987251" stroke-width="4" stroke-linecap="round" fill="none"><path d="M13 50L7 61L18 66M34 50L43 60L53 56"/></g><g class="santa-leg alt" stroke="#b48b65" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M19 51L24 62L33 63M39 49L33 60L42 65"/></g><path d="M43 34L48 37" stroke="#b63337" stroke-width="5"/></g></svg></a></div>
 <div class="winter-speech-actions" aria-label="빠른 메뉴">
 <a href="availability.html">공실현황<span class="speech-hand" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#fff" stroke="#343434" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(180 12 12)"><path d="M8 13V4a2 2 0 0 1 4 0v7-2a2 2 0 0 1 4 0v2-1a2 2 0 0 1 4 0v5a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-4-6a2 2 0 0 1 3-2z"/></g></svg></span></a>
 <a href="inquiry.html">문자 문의</a>
@@ -1912,6 +1934,27 @@ function init(){
  else if(media.addListener)media.addListener(arrange);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script id="stay-santa-vacancy-control">
+(function(){
+ // 새 소식 직접 설정: null 대신 {lines:['첫째 줄','둘째 줄','셋째 줄'], href:'availability.html'} 입력.
+ // 링크가 필요 없으면 href 생략. null로 되돌리면 자동 문구 사용.
+ var customMessage = null;
+ var date='2026-12-26';
+ var link=document.querySelector('#staySantaVacancy .stay-santa-flight');
+ function sync(){
+  var today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  var room=typeof VACANCY_MANAGER!=='undefined' && VACANCY_MANAGER.standard;
+  var booked=room && (room.bookedDates||[]).some(function(b){return (typeof b==='string'?b:b.date)===date;});
+  var available=room && room.reservable && (room.dates||[]).includes(date) && !(room.tentativeDates||[]).includes(date) && !booked && today<=date;
+  var message=customMessage || (available ? {lines:['12월 신규 공실!','12/26 스탠다드룸','예약 가능'],href:'availability.html'} : {lines:['Merry Christmas!','메리 크리스마스','따뜻한 연말 보내세요']});
+  message.lines.forEach(function(line,i){var el=document.getElementById('santaLine'+(i+1));if(el)el.textContent=line;});
+  link.setAttribute('aria-label',message.lines.join(' '));
+  if(message.href)link.setAttribute('href',message.href);else link.removeAttribute('href');
+  link.querySelector('.santa-sign').style.cursor=message.href?'pointer':'default';
+ }
+ sync();window.addEventListener('pageshow',sync);setInterval(sync,60000);
 })();
 </script>
 </body>
