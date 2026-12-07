@@ -112,6 +112,7 @@ body{margin:0;background:var(--cream);color:#26362b;font-family:-apple-system,Bl
 .availability-date,.availability-label{display:block;width:100%}
 .tour-inline{display:block;width:100%;margin-top:5px;color:#475569;font-size:14px;font-weight:600;line-height:1.4;text-align:center}
 .summary .sum .tour-inline{min-width:0;word-break:keep-all}
+.summary .sum .tour-summary-linked{color:#7952a3;margin-top:3px;letter-spacing:-.04em;line-height:1.3;font-size:.85em}
 .summary .sum .tour-inline span{display:block;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:700px){.summary .sum .tour-inline{font-size:11px;letter-spacing:-.035em}}
 @media(max-width:390px){.summary .sum .tour-inline{font-size:10px}}
@@ -227,8 +228,8 @@ function renderAvailability(){
         ? `<div class="main green availability-now-summary"><span class="availability-now-label">${DISPLAY_TEXT.availableNow}</span><span class="movein-inquiry-hint">(희망 입주일 예약 문의 가능)</span></div>`
         : `<div class="main gray">현재 만실</div>`;
       const hideEmptyFuture = room.availableNow > 0 && !room.events.length && !room.unknown;
-      const futureHtml = (hideEmptyFuture || (key === 'deluxe' && !room.events.length && !room.unknown)) ? '' : `<hr><div class="sub ${(room.events.length)?(room.events.length&&!room.events.some(e=>!isAdvanceVacancy(e.date,room))?'mustard':'orange'):'gray'}">${firstFutureText(room)}</div>`;
-      sum.innerHTML=`<h4>${room.name}</h4><div class="icon ${dotClass(room)}">●</div>${now}${key === 'deluxe' && room.availableNow === 0 ? suiteVacancyConfirmationHtml(key) : ''}${futureHtml || (key === 'deluxe' && room.availableNow === 0 && suiteVacancyConfirmationNote(key) ? '<hr><div class="sub gray">일정 미정</div>' : '')}${activeTourEvents(room,true).map(e=>`<span class="tour-inline" style="color:#7952a3"><span>${e.forDate ? formatDate(e.forDate).slice(5)+" 입실 객실" : ""}</span><span>${formatDate(e.date).slice(5)} ${tourLabel(e)}</span></span>`).join('')}${key === 'deluxe' ? '' : suiteVacancyConfirmationHtml(key)}`;
+      const futureHtml = (hideEmptyFuture || (key === 'deluxe' && !room.events.length && !room.unknown)) ? '' : `<hr><div class="sub ${(room.events.length)?(room.events.length&&!room.events.some(e=>!isAdvanceVacancy(e.date,room))?'mustard':'orange'):'gray'}">${firstFutureText(room)}${activeTourEvents(room,true).filter(e=>e.forDate===room.events.map(v=>v.date).sort()[0]).map(e=>`<span class="tour-inline tour-summary-linked">↳ ${formatDate(e.date).slice(5)} ${tourLabel(e)}</span>`).join('')}</div>`;
+      sum.innerHTML=`<h4>${room.name}</h4><div class="icon ${dotClass(room)}">●</div>${now}${key === 'deluxe' && room.availableNow === 0 ? suiteVacancyConfirmationHtml(key) : ''}${futureHtml || (key === 'deluxe' && room.availableNow === 0 && suiteVacancyConfirmationNote(key) ? '<hr><div class="sub gray">일정 미정</div>' : '')}${key === 'deluxe' ? '' : suiteVacancyConfirmationHtml(key)}`;
     }
     if(detail){
       let lines = room.availableNow > 0
