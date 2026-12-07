@@ -842,6 +842,30 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
 @media(min-width:701px){.home-header>.stay-santa-vacancy{height:100%;aspect-ratio:auto}.stay-santa-flight{top:12%}}
 @media(prefers-reduced-motion:reduce){.stay-santa-flight{animation:none;left:50%;transform:translateX(-50%);opacity:1}.stay-santa-flight *{animation:none!important}}
 </style>
+<style id="stay-synchronized-flight">
+/* Shared 44-second timeline: flight 0–17.6s; six dialogue slots 18–42s. */
+.stay-character-dialogue .stay-dialogue{max-width:48%;padding:3px 7px;border-radius:10px;line-height:1.22;animation:stayCompactDialogue 44s linear infinite;animation-delay:18s}
+.stay-character-dialogue .stay-dialogue::after{border-left-width:5px;border-right-width:5px;border-top-width:7px}
+.stay-character-dialogue .stay-dialogue:nth-child(1){animation-delay:18s}
+.stay-character-dialogue .stay-dialogue:nth-child(2){animation-delay:22s}
+.stay-character-dialogue .stay-dialogue:nth-child(3){animation-delay:26s}
+.stay-character-dialogue .stay-dialogue:nth-child(4){animation-delay:30s}
+.stay-character-dialogue .stay-dialogue:nth-child(5){animation-delay:34s}
+.stay-character-dialogue .stay-dialogue:nth-child(6){animation-delay:38s}
+@keyframes stayCompactDialogue{0%{opacity:0} .9%,7.5%{opacity:1} 9%,100%{opacity:0}}
+.stay-santa-flight{top:0;width:clamp(155px,45%,240px);animation:stayCurvedFlight 44s ease-in-out infinite;--low:24%;--high:13%;--center:18%}
+@keyframes stayCurvedFlight{
+0%,2%{left:0;top:var(--low);transform:translateX(-110%) rotate(-8deg);opacity:0;visibility:hidden}
+3%{opacity:1;visibility:visible}
+8%{left:12%;top:var(--high);transform:translateX(-50%) rotate(-8deg);opacity:1;visibility:visible}
+13%{left:32%;top:var(--low);transform:translateX(-50%) rotate(5deg);opacity:1;visibility:visible}
+17%,30%{left:50%;top:var(--center);transform:translateX(-50%) rotate(0deg);opacity:1;visibility:visible}
+34%{left:75%;top:var(--low);transform:translateX(-50%) rotate(5deg);opacity:1;visibility:visible}
+39%{left:100%;top:var(--high);transform:translateX(12%) rotate(-10deg);opacity:1;visibility:visible}
+40%,100%{left:100%;top:var(--high);transform:translateX(12%) rotate(-10deg);opacity:0;visibility:hidden}}
+@media(min-width:701px){.stay-santa-flight{--low:20%;--high:8%;--center:12%}}
+@media(prefers-reduced-motion:reduce){.stay-santa-flight{animation:none;top:var(--high);left:50%;transform:translateX(-50%);opacity:1;visibility:visible}.stay-character-dialogue .stay-dialogue{animation:none;opacity:0}.stay-character-dialogue .stay-dialogue:nth-child(3){opacity:1}}
+</style>
 </head>
 <body>
 <header class="home-header">
@@ -857,10 +881,10 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
 
 <div class="stay-character-dialogue" aria-label="입주 안내">
 <div class="stay-dialogue">앗! 고민하는 사이<br>누군가 예약했어요!</div>
-<div class="stay-dialogue">1월 입주를 계획 중이라면?<br>지금 사전 예약하세요!</div>
-<div class="stay-dialogue">입주 가능한 날짜는<br>공실현황에서 바로 확인하세요!</div>
-<div class="stay-dialogue">안전하고 청결한 공간,<br>직접 방문해서 확인해 보세요!</div>
-<div class="stay-dialogue">좋은 고시원은<br>오래 기다려주지 않아요!</div>
+<div class="stay-dialogue">1월 입주라면<br>지금 사전 예약하세요.</div>
+<div class="stay-dialogue">입실 가능일은<br>공실 현황에서 확인하세요.</div>
+<div class="stay-dialogue">안전하고 청결한 공간,<br>직접 확인해 보세요.</div>
+<div class="stay-dialogue">좋은 고시원은<br>오래 기다려주지 않아요.</div>
 <div class="stay-dialogue">공부는 신중하게,<br><strong>입주 결정은 빠르게!</strong></div>
 </div>
 
