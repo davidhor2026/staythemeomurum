@@ -1977,8 +1977,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const r=layer.getBoundingClientRect(), w=flight.offsetWidth,h=flight.offsetHeight;
   if(!r.width||!h||reduced.matches){flight.style.opacity='0';return;}
   const t=((now-start)/1000)%28;
-  if(t<2||t>20){flight.style.opacity='0';y=null;velocity=0;angle=0;return;}
-  const p=(t-2)/18, x=-w-8+(r.width+w+16)*p;
+  if(t<1.2||t>19.2){flight.style.opacity='0';y=null;velocity=0;angle=0;return;}
+  const p=(t-1.2)/18, x=-w-8+(r.width+w+16)*p;
   const base=r.height*(.285+.018*Math.sin(p*Math.PI*4));
   let target=base;
   const obstacles=[];
