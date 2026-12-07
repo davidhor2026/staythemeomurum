@@ -1946,14 +1946,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  // 새 소식 직접 설정: null 대신 {lines:['첫째 줄','둘째 줄','셋째 줄'], href:'availability.html'} 입력.
  // 링크가 필요 없으면 href 생략. null로 되돌리면 자동 문구 사용.
  var customMessage = null;
- var date='2026-12-26';
+ var date='2026-12-27';
  var link=document.querySelector('#staySantaVacancy .stay-santa-flight');
  function sync(){
   var today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   var room=typeof VACANCY_MANAGER!=='undefined' && VACANCY_MANAGER.standard;
   var booked=room && (room.bookedDates||[]).some(function(b){return (typeof b==='string'?b:b.date)===date;});
   var available=room && room.reservable && (room.dates||[]).includes(date) && !(room.tentativeDates||[]).includes(date) && !booked && today<=date;
-  var message=customMessage || (available ? {lines:['12/26 스탠다드룸','예약 가능!'],href:'availability.html'} : {lines:['Merry Christmas!','행복한 연말 보내세요']});
+  var message=customMessage || (available ? {lines:['12/27 스탠다드룸','예약 가능!'],href:'availability.html'} : {lines:['Merry Christmas!','행복한 연말 보내세요']});
   [1,2,3].forEach(function(n){var el=document.getElementById('santaLine'+n);if(!el)return;var three=message.lines.length>2;el.textContent=message.lines[n-1]||'';el.setAttribute('display',n===3&&!three?'none':'inline');el.setAttribute('y',three?[4,22,40][n-1]:[10,36,40][n-1]);el.setAttribute('font-size',three?[17,19,16][n-1]:[23,message.lines[1]&&message.lines[1].length>9?20:26,16][n-1]);if(el.getComputedTextLength){var length=el.getComputedTextLength();if(length>218)el.setAttribute('font-size',Number(el.getAttribute('font-size'))*218/length);}});
   link.setAttribute('aria-label',message.lines.join(' '));
   if(message.href)link.setAttribute('href',message.href);else link.removeAttribute('href');
