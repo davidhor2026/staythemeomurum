@@ -28,7 +28,6 @@ window.SITE_UPDATES = {
     'rent-support.html': { key: 'rentSupport', updated: '2026-12-04', expires: '2026-12-10' },
     'admin-investment.html': { key: 'adminInvestment', updated: '2026-10-08', expires: '2026-10-15' },
     'resident-event.html': { key: 'residentEvent', updated: '' },
-    'gift.html': { key: 'gift', updated: '' },
     'checkin-guide.html': { key: 'checkinGuide', updated: '' },
     'checkout-guide.html': { key: 'checkoutGuide', updated: '' }
   },
