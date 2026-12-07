@@ -843,28 +843,11 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
 @media(prefers-reduced-motion:reduce){.stay-santa-flight{animation:none;left:50%;transform:translateX(-50%);opacity:1}.stay-santa-flight *{animation:none!important}}
 </style>
 <style id="stay-synchronized-flight">
-/* Shared 44-second timeline: flight 0–17.6s; six dialogue slots 18–42s. */
-.stay-character-dialogue .stay-dialogue{max-width:48%;padding:3px 7px;border-radius:10px;line-height:1.22;animation:stayCompactDialogue 44s linear infinite;animation-delay:18s}
+.stay-character-dialogue .stay-dialogue{max-width:48%;padding:3px 7px;border-radius:10px;line-height:1.22}
 .stay-character-dialogue .stay-dialogue::after{border-left-width:5px;border-right-width:5px;border-top-width:7px}
-.stay-character-dialogue .stay-dialogue:nth-child(1){animation-delay:18s}
-.stay-character-dialogue .stay-dialogue:nth-child(2){animation-delay:22s}
-.stay-character-dialogue .stay-dialogue:nth-child(3){animation-delay:26s}
-.stay-character-dialogue .stay-dialogue:nth-child(4){animation-delay:30s}
-.stay-character-dialogue .stay-dialogue:nth-child(5){animation-delay:34s}
-.stay-character-dialogue .stay-dialogue:nth-child(6){animation-delay:38s}
-@keyframes stayCompactDialogue{0%{opacity:0} .9%,7.5%{opacity:1} 9%,100%{opacity:0}}
-.stay-santa-flight{top:0;width:clamp(155px,45%,240px);animation:stayCurvedFlight 44s ease-in-out infinite;--low:24%;--high:13%;--center:18%}
-@keyframes stayCurvedFlight{
-0%,2%{left:0;top:var(--low);transform:translateX(-110%) rotate(-8deg);opacity:0;visibility:hidden}
-3%{opacity:1;visibility:visible}
-8%{left:12%;top:var(--high);transform:translateX(-50%) rotate(-8deg);opacity:1;visibility:visible}
-13%{left:32%;top:var(--low);transform:translateX(-50%) rotate(5deg);opacity:1;visibility:visible}
-17%,30%{left:50%;top:var(--center);transform:translateX(-50%) rotate(0deg);opacity:1;visibility:visible}
-34%{left:75%;top:var(--low);transform:translateX(-50%) rotate(5deg);opacity:1;visibility:visible}
-39%{left:100%;top:var(--high);transform:translateX(12%) rotate(-10deg);opacity:1;visibility:visible}
-40%,100%{left:100%;top:var(--high);transform:translateX(12%) rotate(-10deg);opacity:0;visibility:hidden}}
-@media(min-width:701px){.stay-santa-flight{--low:20%;--high:8%;--center:12%}}
-@media(prefers-reduced-motion:reduce){.stay-santa-flight{animation:none;top:var(--high);left:50%;transform:translateX(-50%);opacity:1;visibility:visible}.stay-character-dialogue .stay-dialogue{animation:none;opacity:0}.stay-character-dialogue .stay-dialogue:nth-child(3){opacity:1}}
+.home-header>.stay-santa-vacancy{aspect-ratio:1190/1322;height:auto}
+.stay-santa-flight{top:0;left:0;width:clamp(145px,42%,225px);animation:none;opacity:0;will-change:transform}
+@media(prefers-reduced-motion:reduce){.stay-santa-flight{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -1979,6 +1962,47 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   link.querySelector('.santa-sign').style.cursor=message.href?'pointer':'default';
  }
  sync();window.addEventListener('pageshow',sync);setInterval(sync,60000);
+})();
+</script>
+<script id="stay-santa-adaptive-flight">
+(function(){
+ const layer=document.getElementById('staySantaVacancy');
+ const flight=layer.querySelector('.stay-santa-flight');
+ const bubbles=Array.from(document.querySelectorAll('.stay-character-dialogue .stay-dialogue'));
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const start=performance.now(); let y=null,last=0;
+ function frame(now){
+  requestAnimationFrame(frame);
+  const r=layer.getBoundingClientRect(), w=flight.offsetWidth,h=flight.offsetHeight;
+  if(!r.width||!h||reduced.matches){flight.style.opacity='0';return;}
+  const t=((now-start)/1000)%28;
+  if(t<3||t>25){flight.style.opacity='0';y=null;return;}
+  const p=(t-3)/22, x=-w-8+(r.width+w+16)*p;
+  const base=r.height*(.19+.075*Math.sin(p*Math.PI*4));
+  let ceiling=r.height*.34-h;
+  // Look ahead at the original 28-second dialogue animation, including fade-in.
+  for(const b of bubbles){
+   const q=b.getBoundingClientRect();
+   const a=b.getAnimations?b.getAnimations()[0]:null;
+   const delay=parseFloat(getComputedStyle(b).animationDelay)*1000;
+   const clock=a&&typeof a.currentTime==='number'?a.currentTime:null;
+   let soon=Number(getComputedStyle(b).opacity)>.015;
+   if(clock!==null){for(let k=0;k<=1600;k+=100){const z=clock+k-delay;if(z>=0&&z%28000<4000){soon=true;break;}}}
+   else soon=true;
+   const margin=18+(r.width+w)*1.4/22;
+   if(soon&&x+w+margin>q.left-r.left&&x-margin<q.right-r.left){ceiling=Math.min(ceiling,q.top-r.top-h-13);}
+  }
+  const target=Math.max(3,Math.min(base,ceiling));
+  const dt=Math.min(50,now-last||16);last=now;
+  if(y===null)y=target;
+  const prev=y;y+=(target-y)*(1-Math.exp(-dt/220));
+  // Hard safety bound for any bubble already visible; normal approach is eased above.
+  for(const b of bubbles){if(Number(getComputedStyle(b).opacity)<.015)continue;const q=b.getBoundingClientRect();if(x+w+8>q.left-r.left&&x-8<q.right-r.left)y=Math.min(y,q.top-r.top-h-9);}
+  const angle=Math.max(-7,Math.min(7,(y-prev)*2));
+  flight.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+angle+'deg)';
+  flight.style.opacity='1';
+ }
+ requestAnimationFrame(frame);
 })();
 </script>
 </body>
