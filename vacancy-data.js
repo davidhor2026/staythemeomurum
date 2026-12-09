@@ -25,10 +25,11 @@ const VACANCY_MANAGER = {
   standard: {
     name: "스탠다드룸",
     now: 0,
-    dates: ["2026-12-27", "2027-01-16", "2027-02-01"],
+    dates: ["2027-01-16", "2027-02-01"],
     compactAvailableDates: ["2027-01-16"],
     compactBookedDates: ["2026-11-26"],
     bookedDates: [
+      { date: "2026-12-28", bookedOn: "2026-12-09" },
       { date: "2027-01-12", bookedOn: "2026-12-04" },
       { date: "2026-12-02", bookedOn: "2026-11-23" },
       { date: "2026-11-26", bookedOn: "2026-11-23" },
@@ -43,7 +44,7 @@ const VACANCY_MANAGER = {
       { date: "2026-09-13", bookedOn: "2026-09-13" },
       { date: "2026-09-28", bookedOn: "2026-09-11" }
     ],
-    tourDates: [{ date: "2026-12-09", forDate: "2026-12-27" }],
+    tourDates: [],
     reservable: true,
     fullLabel: "현재 만실",
     unknown: null
