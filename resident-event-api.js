@@ -29,6 +29,7 @@ window.StayEventApi = (function () {
 
   return {
     configured: configured,
+    manageDraw: function(args){return call(Object.assign({action:"manageDraw"},args));},
     apply: function (eventId, room, name, residentPassword) {
       return call({ action: 'apply', eventId: eventId, room: room, name: name, residentPassword: residentPassword });
     },

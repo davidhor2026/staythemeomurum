@@ -4,12 +4,12 @@
 <div class="notice" style="margin-top:8px">※ <b>응모 초기화</b>를 누르면 서버 응모 명단과 기존 추첨 결과가 함께 삭제됩니다. 새 이벤트를 시작할 때 별도로 결과파일을 다시 올릴 필요가 없습니다.</div></div><div style="margin-top:16px;padding-top:16px;border-top:1px solid #e5e7eb"><div id="deviceInfo" class="notice"></div><button id="clearTestDevice" class="secondary" style="margin-top:8px">테스트 기기 등록정보 초기화</button></div></section><section class="card"><h2>3. 마감 · 실제 추첨 · 결과 공개</h2><p class="desc">마감시간이 되면 입실자 화면은 <b>자동으로 응모 마감</b>됩니다. 이후 원장님이 아래 버튼을 눌러 실제 추첨하면 결과가 서버에 자동 저장되어 입실자에게 공개됩니다.</p><button id="closeEvent">지금 마감 · 추첨 · 결과 공개</button><p class="notice">※ 실제 입실자 응모는 Google Apps Script 서버에 중앙 저장됩니다. 같은 호실은 다른 브라우저·시크릿 모드·다른 휴대폰에서도 두 번 응모할 수 없습니다.</p><div id="drawResult"></div></section></main><script>
 (function(){
   if(sessionStorage.getItem('stayEventAdmin')!=='1'){location.replace('resident-event.html');return}
-  const MASTER_PASS='0616', PREFIX='stayResidentEvent:movie-ticket-202608:', DEVICE_KEY=PREFIX+'deviceIdentity', $=id=>document.getElementById(id);
+  const MASTER_PASS=sessionStorage.getItem('stayAdminSecret')||'', PREFIX='stayResidentEvent:movie-ticket-202608:', DEVICE_KEY=PREFIX+'deviceIdentity', $=id=>document.getElementById(id);
   const PUB=Object.assign({active:false,eventId:'movie-ticket-202608',eventTitle:'영화관람권 이벤트',prizeLabel:'영화관람권 1매',prizeCount:2,start:'2026-08-26T00:00',end:'2026-08-31T20:00',activeMessage:'현재 입주자 이벤트가 진행 중입니다.',inactiveMessage:'현재 진행 중인 입주자 이벤트가 없습니다.',closedMessage:'응모가 마감되었습니다. 아래 추첨 결과 보기에서 결과를 확인해 주세요.',resultFile:'resident-event-result.html'},window.STAY_EVENT_PUBLIC_CONFIG||{});
   let realParticipants=[];
   let serverConfig=null;
   let currentEventId=PUB.eventId;
-  $('logout').onclick=()=>sessionStorage.removeItem('stayEventAdmin');
+  $('logout').onclick=()=>{sessionStorage.removeItem('stayEventAdmin');sessionStorage.removeItem('stayAdminSecret')};
 
   function normalize(x){return typeof x==='string'?{room:x,test:false}:Object.assign({test:false},x)}
   function testList(){try{return JSON.parse(localStorage.getItem(PREFIX+'testParticipants')||'[]').map(normalize)}catch(e){return []}}
@@ -64,6 +64,7 @@
   $('makeTestDraw').onclick=async function(){const a=allList();if(a.length<1){alert('테스트 참가자가 없습니다.');return}await build(a,true,false)};
   $('closeEvent').onclick=async function(){alert('실제 추첨은 마감 후 첫 결과 조회 시 서버에서 자동으로 진행됩니다. 이 버튼으로 수동 추첨하지 마세요.');return;/* await refreshServerList();const a=allList(),c=collect();if(a.length<Math.min(c.prizeCount,a.length)||a.length<1){alert('참가자가 없습니다.');return}if(!confirm('현재 전체 참가자 '+a.length+'명을 대상으로 마감·추첨할까요?'))return;await build(a,false,true)};
   */}
+const panel=document.createElement('section');panel.className='card';panel.innerHTML='<h2>추첨 결과 승인 및 추가 선정</h2><button id="reviewDraw">추첨 결과 조회</button><div id="reviewBody"></div>';document.querySelector('main').prepend(panel);let review=null;async function reviewOp(op,room,reason){try{const x=await StayEventApi.manageDraw({eventId:currentEventId,adminPassword:MASTER_PASS,op,room,reason,revision:review?review.revision:0});review=x.state;const b=$('reviewBody');b.replaceChildren();const msg=document.createElement('p');msg.textContent=review.resultUrl?'공개 결과 있음 · 추가 선정 후 다시 공개 필요':'공개 대기';b.append(msg);function btn(label,fn){const e=document.createElement('button');e.textContent=label;e.onclick=fn;b.append(e)}review.winners.forEach(w=>{const line=document.createElement('p');line.textContent=w.room+'호 · 과거 당첨 '+(x.history[w.room]||0)+'회 · '+w.kind;b.append(line);if(!review.resultUrl)btn(w.room+'호 오류 재추첨',()=>{const reason=prompt('확인된 오류 사유');if(reason&&confirm('해당 당첨 건만 재추첨할까요?'))reviewOp('replace',w.room,reason)})});const sel=document.createElement('select');review.rooms.filter(r=>!review.winners.some(w=>w.room===r)).forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=r+'호';sel.append(o)});b.append(sel);btn('직접 추가 선정',()=>{if(sel.value&&confirm(sel.value+'호 추가 선정?'))reviewOp('addManual',sel.value)});btn('자동 추가 추첨 1명',()=>{if(confirm('한 명 추가 추첨?'))reviewOp('addRandom')});btn('최종 확인 및 공개',()=>{if(confirm('현재 결과를 공개할까요?'))reviewOp('publish')})}catch(e){alert(e.message)}}$('reviewDraw').onclick=()=>reviewOp('view');$('resetEvent').disabled=true;
   loadServerConfig();
 })();
 </script></body></html>
