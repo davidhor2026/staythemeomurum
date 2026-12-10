@@ -919,10 +919,10 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
 <p>예산 확정 · 소득기준 월 274만원 이하 · 모집공고 대기</p>
 <details><summary>자세히 보기</summary><div class="notice-compact-detail">월 최대 20만원씩 24개월 지원 계획. 신청 일정과 고시원 거주자 세부 자격은 아직 미공개입니다.<a href="rent-support.html#update-2027-youth-rent-budget">청년지원정책 자세히 보기 →</a></div></details>
 </article>
-<article class="notice-compact-item" data-notice-published="2026-11-12" data-notice-until="2026-11-17">
+<article class="notice-compact-item" data-notice-published="2026-12-10" data-notice-until="2026-12-14" data-notice-end="2026-12-14T17:00:00+09:00">
 <strong>🍚 서울 청년 식품꾸러미 신청 안내</strong>
-<p>만 19~39세 서울 거주 청년 · 선정제 · 11/17(화) 17시 마감</p>
-<details><summary>자세히 보기</summary><div class="notice-compact-detail">서울광역청년센터 주관 CJ제일제당 나눔냉장고 캠페인. 햇반 포함 식품꾸러미를 선정자에게 제공하며, 지정 센터 방문·본인 수령이 필요합니다. 동작구 수령 장소는 없습니다.<a href="rent-support.html#cj-food-package-2026-11">신청 자격·공식 링크 확인 →</a></div></details>
+<p>만 19~39세 서울 거주 청년 · 선정제 · 12/14(월) 17시 마감</p>
+<details><summary>자세히 보기</summary><div class="notice-compact-detail">서울광역청년센터 주관 CJ제일제당 나눔냉장고 캠페인. 햇반 포함 식품꾸러미를 선정자에게 제공하며, 지정 센터 방문·본인 수령이 필요합니다. 동작구 수령 장소는 없습니다.<a href="rent-support.html#cj-food-package-2026-12">신청 자격·공식 링크 확인 →</a></div></details>
 </article>
 <article class="notice-compact-item" data-notice-published="2026-10-27" data-notice-until="2026-12-12">
 <strong>💉 무료 독감 예방접종 지원 자격을 확인해 보세요</strong>
@@ -960,7 +960,7 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
 <a href="word-roots.html">어원 영단어</a>
 <a href="career-benefits.html">채용제도·복지</a>
 <a href="admin-investment.html">AI·투자 인사이트</a>
-<a href="rent-support.html">청년 지원 정책</a>
+<a href="rent-support.html">청년 지원 정책<span class="policy-update-new" data-new-date="2026-12-10" data-valid-until="2026-12-14T17:00:00+09:00" hidden>NEW</span></a>
 
 <a href="resident-event.html">입주자 이벤트 <span class="resident-event-new" hidden aria-label="진행 중인 새 이벤트">NEW</span></a>
 <a href="international.html">English</a>
@@ -1815,8 +1815,8 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
   document.querySelectorAll('.policy-update-new[data-new-date]').forEach(function(el){
     var start=day(el.getAttribute('data-new-date'));
     var until=el.getAttribute('data-valid-until')||el.getAttribute('data-new-until');
-    var expiry=until&&/^\d{4}-\d{2}-\d{2}$/.test(until)?day(until)+86400000:Infinity;
-    el.hidden=!(Number.isFinite(start)&&today>=start&&today<Math.min(start+7*86400000,expiry));
+    var expiry=until?(/^\d{4}-\d{2}-\d{2}$/.test(until)?day(until)+86400000:Date.parse(until)):Infinity;
+    el.hidden=!(Number.isFinite(start)&&today>=start&&Date.now()<Math.min(start+7*86400000,expiry));
   });
   document.querySelectorAll('.timed-new[data-new-until]').forEach(function(el){
     var until=day(el.getAttribute('data-new-until'));
@@ -1841,7 +1841,7 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
     entries.forEach(function(item){
       var pub=item.dataset.noticePublished||'';
       var until=item.dataset.noticeUntil||'';
-      var active=(!pub||pub<=today)&&(!until||today<=until)&&shown<3;
+      var active=(!pub||pub<=today)&&(!until||today<=until)&&(!item.dataset.noticeEnd||Date.now()<Date.parse(item.dataset.noticeEnd))&&shown<3;
       item.hidden=!active;
       item.style.display=active?'':'none';
       if(active){
