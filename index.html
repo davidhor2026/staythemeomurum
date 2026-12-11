@@ -958,7 +958,7 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
 <a href="knowledge.html">지식노트</a>
 <a href="current-issues.html">시사·상식</a>
 <a href="word-roots.html">어원 영단어</a>
-<a href="career-benefits.html">채용제도·복지</a>
+<a href="career-benefits.html">채용제도·복지<span class="policy-update-new" data-new-date="2026-12-11" data-valid-until="2026-12-18T00:00:00+09:00" hidden>NEW</span></a>
 <a href="admin-investment.html">AI·투자 인사이트</a>
 <a href="rent-support.html">청년 지원 정책<span class="policy-update-new" data-new-date="2026-12-10" data-valid-until="2026-12-14T17:00:00+09:00" hidden>NEW</span></a>
 
@@ -1804,7 +1804,7 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
 <script id="policy-update-new-timer">
 (function(){
   // 새 항목을 게시할 때 data-new-date에 게시일(YYYY-MM-DD)을 지정합니다. 7일간 표시됩니다.
-  var now=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  var now=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
   function day(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'')?Date.parse(s+'T00:00:00+09:00'):NaN;}
   var today=day(now);
   // 정책 메뉴의 수동/자동 배지 중복 방지: 한 링크당 하나만 유지.
