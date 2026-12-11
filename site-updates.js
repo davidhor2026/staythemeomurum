@@ -18,7 +18,7 @@ window.SITE_UPDATES = {
     'korean-history-advanced-quiz.html': { key: 'historyQuiz', updated: '2026-07-15' },
     'foreign-service-interview-quiz.html': { key: 'foreignInterviewQuiz', updated: '2026-07-15' },
     'exam-insight.html': { key: 'examInsight', updated: '2026-09-06', expires: '2026-09-13' },
-    'exam-schedule.html': { key: 'examSchedule', updated: '2026-12-10' },
+    'exam-schedule.html': { key: 'examSchedule', updated: '2026-12-11' },
     'games.html': { key: 'games', updated: '' },
     'fortune.html': { key: 'fortune', updated: '' },
     'knowledge.html': { key: 'knowledge', updated: '' },
