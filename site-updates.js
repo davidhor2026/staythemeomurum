@@ -54,6 +54,7 @@ window.SITE_UPDATES = {
    * 실제 해당 직렬/섹션에 새 소식이 있을 때만 날짜를 넣습니다.
    */
   sections: {
+    'exam-schedule.html#csat': { key: 'examScheduleCsat', updated: '2026-12-11' },
     'exam-schedule.html#local9': { key: 'examScheduleLocal9', updated: '2026-12-10' },
     'exam-schedule.html#local7': { key: 'examScheduleLocal7', updated: '2026-12-10' },
     'exam-schedule.html#fire': { key: 'examScheduleFire', updated: '2026-12-08' },
