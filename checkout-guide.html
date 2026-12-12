@@ -53,6 +53,11 @@ body{background:#f7f5f0;color:#2f332d;}
 .refund-help{color:#625d55;font-size:14px;line-height:1.6;margin:0;}
 .footer-note{text-align:center;color:#777;font-size:14px;line-height:1.65;margin-top:28px;}
 @media(max-width:760px){.checkout-page{padding:16px 12px 48px;}.checkout-hero{border-radius:22px;padding:34px 18px;}.quick-grid{grid-template-columns:1fr;}.guide-section,.quick-box{padding:20px 17px;border-radius:19px;}.guide-section h2{font-size:1.22rem;}}
+
+.checkout-progress{padding:16px;background:#edf4e9;border:1px solid #cdddc5;border-radius:16px;color:#283c2b;margin:18px 0;}
+.checkout-progress progress{display:block;width:100%;height:12px;margin-top:8px;accent-color:#36563c;}
+.checkout-toggle{width:100%;display:flex;align-items:center;gap:8px;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;}
+.checkout-toggle .num{flex-shrink:0}.checkout-toggle .heading-text{flex:1;min-width:0}.checkout-status{font-size:.75rem;white-space:nowrap;color:#a32626}.checkout-status.done{color:#267044}.checkout-arrow{font-size:.85rem}.checkout-panel[hidden]{display:none!important}.checkout-ack{display:block;margin:18px 0 0 auto;border:0;border-radius:12px;background:#36563c;color:#fff;padding:12px 20px;font-weight:800;cursor:pointer}.checkout-item h2{margin:0}.checkout-item:has(.checkout-panel:not([hidden])) h2{margin-bottom:14px}.refund-button:disabled{background:#a1a59f;color:#fff;cursor:not-allowed;opacity:.8}.checkout-item{scroll-margin-top:20px;}
 </style>
 </head>
 <body>
@@ -73,8 +78,10 @@ body{background:#f7f5f0;color:#2f332d;}
 <div class="quick-item"><strong>보증금 및 중도퇴실</strong><span>퇴실 문자 후 방 상태 확인, 1~2일 안에 반환됩니다.</span><span>퇴실 예정일 보다 일찍 퇴실하여도 별도의 환불은 없습니다.</span></div>
 </div>
 </section>
-<section class="guide-section">
-<h2><span class="num">1</span>퇴실 시간과 기본 정리</h2>
+<div class="checkout-progress" role="status"><strong>퇴실 안내 확인 현황 <span id="checkoutCount">0 / 9</span></strong><progress id="checkoutProgress" value="0" max="9" aria-label="퇴실 안내 확인 현황"></progress><p style="margin:8px 0 0">각 항목을 열어 읽고 확인했습니다를 눌러주세요.</p></div>
+<section class="guide-section checkout-item" id="checkout-item-1">
+<h2><button type="button" class="checkout-toggle" aria-expanded="false" aria-controls="checkout-panel-1"><span class="num">1</span><span class="heading-text">퇴실 시간과 기본 정리</span><span class="checkout-status">미확인</span><span class="checkout-arrow" aria-hidden="true">▾</span></button></h2>
+<div class="checkout-panel" id="checkout-panel-1" hidden>
 <ul><li>퇴실일은 입주일자 하루 전입니다. 예를 들어 입실일이 4일이면 퇴실일은 3일입니다.</li>
 <li>퇴실일 오전 11시까지 퇴실해 주세요.</li>
 <li>방 비밀번호와 신발장 비밀번호는 초기화해 주세요.</li>
@@ -82,43 +89,55 @@ body{background:#f7f5f0;color:#2f332d;}
 <li>객실 냉장고 안의 음식물과 개인 물품을 모두 비우고, 전원은 끄지 마세요.</li>
 <li>퇴실 후 문자를 남겨주시면 방 상태 확인 후 1~2일 안에 보증금을 보내드립니다.</li>
 <li>전입신고를 하셨다면 퇴실 후 다시 전출신고를 해주세요.</li></ul>
+<button type="button" class="checkout-ack">확인했습니다</button></div>
 </section>
-<section class="guide-section">
-<h2><span class="num">2</span>오염·훼손 확인 안내</h2>
+<section class="guide-section checkout-item" id="checkout-item-2">
+<h2><button type="button" class="checkout-toggle" aria-expanded="false" aria-controls="checkout-panel-2"><span class="num">2</span><span class="heading-text">오염·훼손 확인 안내</span><span class="checkout-status">미확인</span><span class="checkout-arrow" aria-hidden="true">▾</span></button></h2>
+<div class="checkout-panel" id="checkout-panel-2" hidden>
 <ul><li>책상 상판, 벽지, <strong style="color:#d00000;font-weight:700;">특히 침대 주변 머리 닿는 곳</strong> 등의 오염이 심한 경우 비용이 청구될 수 있습니다.</li>
 <li>새로 교체하거나 도배해야 하는 상황이면 실제 처리 비용이 발생할 수 있습니다.</li>
 <li><strong>벽지 보호필름 훼손 안내:</strong> 침대 주변에 벽지 보호필름이 부착된 객실은 임의 제거 여부를 확인합니다. <strong>보호필름을 임의로 제거하여 벽지가 훼손된 경우 원상복구 비용이 청구될 수 있습니다.</strong></li>
 <li>최소 퇴실 일주일 전에는 <strong style="color:#d00000;font-weight:700;">벽지 오염이나 훼손 상태</strong>를 미리 알려주세요. <span style="font-size:0.92em;">(벽지 구매 및 책상 상판 주문 제작 등을 사전에 준비하여 퇴실 직후 바로 보수 작업을 진행하기 위함입니다.)</span></li>
 <li><strong style="color:#d00000;font-weight:700;">퇴실 전 객실 점검 안내:</strong> 벽지 오염이나 책상 상판 등의 훼손 정도가 보수가 필요한 수준인지 판단하기 어려운 경우, 반드시 원장에게 사전 객실 점검을 요청해 주세요. 입주자와 일정을 조율하여 점검을 진행합니다.</li>
 <li>사전 통보 없이 퇴실한 후 입주자 책임의 심한 오염·훼손으로 다음 입주가 어려워질 경우, 보수 비용 외에 객실 이용이 불가능한 기간의 실제 손실 비용이 추가로 청구될 수 있습니다.</li></ul>
+<button type="button" class="checkout-ack">확인했습니다</button></div>
 </section>
-<section class="guide-section">
-<h2><span class="num">3</span>택배 발송 안내</h2>
+<section class="guide-section checkout-item" id="checkout-item-3">
+<h2><button type="button" class="checkout-toggle" aria-expanded="false" aria-controls="checkout-panel-3"><span class="num">3</span><span class="heading-text">택배 발송 안내</span><span class="checkout-status">미확인</span><span class="checkout-arrow" aria-hidden="true">▾</span></button></h2>
+<div class="checkout-panel" id="checkout-panel-3" hidden>
 <ul><li>퇴실 전 본가로 짐을 부칠 때 한꺼번에 보내지 말고 미리 나누어 보내주세요.</li>
 <li>2층 택배보관 장소는 공간이 협소합니다.</li>
 <li>택배가 한 번에 많이 쌓이면 다른 입주자 이용에 불편이 생길 수 있습니다.</li></ul>
+<button type="button" class="checkout-ack">확인했습니다</button></div>
 </section>
-<section class="guide-section">
-<h2><span class="num">4</span>객실 냉장고·주방 공용 냉동고·우산 확인</h2>
+<section class="guide-section checkout-item" id="checkout-item-4">
+<h2><button type="button" class="checkout-toggle" aria-expanded="false" aria-controls="checkout-panel-4"><span class="num">4</span><span class="heading-text">객실 냉장고·주방 공용 냉동고·우산 확인</span><span class="checkout-status">미확인</span><span class="checkout-arrow" aria-hidden="true">▾</span></button></h2>
+<div class="checkout-panel" id="checkout-panel-4" hidden>
 <ul><li>객실 냉장고 안의 음식물과 개인 물품을 모두 비워주세요. 냉장고 전원은 끄지 마세요.</li>
 <li>퇴실 시 주방 공용 냉동고에서 본인에게 배정된 칸의 음식물을 모두 비워주세요.</li>
 <li>주방 공용 냉동고의 배정된 칸에 음식물이 남아 있으면 보증금에서 처리 비용이 차감됩니다.</li>
 <li>우산꽂이에 본인 우산이 있으면 반드시 챙겨가세요.</li></ul>
+<button type="button" class="checkout-ack">확인했습니다</button></div>
 </section>
-<section class="guide-section">
-<h2><span class="num">5</span>나눔 물품·식품류 금지</h2>
+<section class="guide-section checkout-item" id="checkout-item-5">
+<h2><button type="button" class="checkout-toggle" aria-expanded="false" aria-controls="checkout-panel-5"><span class="num">5</span><span class="heading-text">나눔 물품·식품류 금지</span><span class="checkout-status">미확인</span><span class="checkout-arrow" aria-hidden="true">▾</span></button></h2>
+<div class="checkout-panel" id="checkout-panel-5" hidden>
 <ul><li>나눔한다는 이유로 식품류나 기타 물품을 주방에 남겨두지 마세요.</li>
 <li>남은 식품이나 개인 물품은 폐기하거나 직접 가져가 주세요.</li>
 <li>공용공간에 남겨진 물품은 관리상 폐기 처리될 수 있습니다.</li></ul>
+<button type="button" class="checkout-ack">확인했습니다</button></div>
 </section>
-<section class="guide-section">
-<h2><span class="num">6</span>개인 쓰레기 처리</h2>
+<section class="guide-section checkout-item" id="checkout-item-6">
+<h2><button type="button" class="checkout-toggle" aria-expanded="false" aria-controls="checkout-panel-6"><span class="num">6</span><span class="heading-text">개인 쓰레기 처리</span><span class="checkout-status">미확인</span><span class="checkout-arrow" aria-hidden="true">▾</span></button></h2>
+<div class="checkout-panel" id="checkout-panel-6" hidden>
 <ul><li>개인 쓰레기가 많이 나올 경우 공용 휴지통에 버리지 마세요.</li>
 <li>편의점에서 종량제 봉투를 구입해 직접 버려주세요.</li>
 </ul>
+<button type="button" class="checkout-ack">확인했습니다</button></div>
 </section>
-<section class="guide-section">
-<h2><span class="num">7</span>이불·쿠션·가구류 등 대형폐기물 안내</h2>
+<section class="guide-section checkout-item" id="checkout-item-7">
+<h2><button type="button" class="checkout-toggle" aria-expanded="false" aria-controls="checkout-panel-7"><span class="num">7</span><span class="heading-text">이불·쿠션·가구류 등 대형폐기물 안내</span><span class="checkout-status">미확인</span><span class="checkout-arrow" aria-hidden="true">▾</span></button></h2>
+<div class="checkout-panel" id="checkout-panel-7" hidden>
 <ul><li>이불, 쿠션, 수납장 같은 가구류를 폐기할 경우 일반 쓰레기처럼 버리면 안 됩니다.</li>
 <li>폐기물 수거업체 02-812-5143에 연락해 수거 요청을 하시면 되고 담을 일반 봉투가 필요하면 사전에 고시원에 알려주세요.</li>
 <li>대형폐기물은 종량제가 아닌 별도 폐기물로 처리되며 비용이 발생합니다.</li>
@@ -130,15 +149,19 @@ body{background:#f7f5f0;color:#2f332d;}
 <li>가구류 비용은 업체에 문의해야 합니다.</li>
 <li>수거비용은 보증금에서 차감됩니다.</li>
 <li>다른 쓰레기와 섞여 있으면 비용이 추가될 수 있으므로 반드시 분리해 주세요.</li></ul>
+<button type="button" class="checkout-ack">확인했습니다</button></div>
 </section>
-<section class="guide-section">
-<h2><span class="num">8</span>의류 처리 안내</h2>
+<section class="guide-section checkout-item" id="checkout-item-8">
+<h2><button type="button" class="checkout-toggle" aria-expanded="false" aria-controls="checkout-panel-8"><span class="num">8</span><span class="heading-text">의류 처리 안내</span><span class="checkout-status">미확인</span><span class="checkout-arrow" aria-hidden="true">▾</span></button></h2>
+<div class="checkout-panel" id="checkout-panel-8" hidden>
 <ul><li>의류는 의류 수거함에 넣어주세요.</li>
 <li>가장 가까운 의류 수거함은 약 8분 거리에 있습니다.</li>
 <li>위치: 노량진동 244-71</li></ul>
+<button type="button" class="checkout-ack">확인했습니다</button></div>
 </section>
-<section class="guide-section">
-<h2><span class="num">✓</span>퇴실 전 체크리스트</h2>
+<section class="guide-section checkout-item" id="checkout-item-9">
+<h2><button type="button" class="checkout-toggle" aria-expanded="false" aria-controls="checkout-panel-9"><span class="num">✓</span><span class="heading-text">퇴실 전 체크리스트</span><span class="checkout-status">미확인</span><span class="checkout-arrow" aria-hidden="true">▾</span></button></h2>
+<div class="checkout-panel" id="checkout-panel-9" hidden>
 <ul class="checklist"><li>방 비밀번호 초기화</li>
 <li>신발장 비밀번호 초기화</li>
 <li>방 안 쓰레기와 개인물품 정리</li>
@@ -152,6 +175,7 @@ body{background:#f7f5f0;color:#2f332d;}
 <li>전입신고를 했다면 전출신고 진행</li>
 <li>퇴실 후 맨 아래에서 보증금 환불 요청 문자 보내기</li></ul>
 <div class="warning-card">주방 공용 냉동고 배정 칸의 잔여 음식물, 대형폐기물, 심한 오염·훼손은 보증금에서 처리 비용이 차감될 수 있습니다.</div>
+<button type="button" class="checkout-ack">확인했습니다</button></div>
 </section>
 <section class="guide-section" id="refundRequestSection">
 <h2><span class="num">✓</span>보증금 환불 요청</h2>
@@ -162,7 +186,8 @@ body{background:#f7f5f0;color:#2f332d;}
 <div><label class="field-label" for="refundBank">은행명 (필수)</label><input id="refundBank" type="text" maxlength="40" placeholder="예: 국민은행" autocomplete="off" required></div>
 <div><label class="field-label" for="refundAccount">보증금 환불 계좌번호 (필수)</label><input id="refundAccount" type="text" maxlength="60" inputmode="numeric" placeholder="계좌번호 입력" autocomplete="off" required></div>
 <div><label class="field-label" for="refundHolder">예금주 이름 (필수)</label><input id="refundHolder" type="text" maxlength="50" placeholder="계좌주 이름 입력" autocomplete="off" required></div>
-<button type="submit" class="refund-button">보증금 환불 요청 · 문자 전송</button>
+<p id="checkoutLockHelp" class="refund-help" role="status">모든 퇴실 안내 항목을 확인하면 문자 전송 버튼이 활성화됩니다.</p>
+<button type="submit" class="refund-button" disabled aria-describedby="checkoutLockHelp">보증금 환불 요청 · 문자 전송</button>
 <p class="refund-help">버튼을 누르면 휴대전화의 문자 앱이 열립니다. <strong>문자 앱에서 전송 버튼까지 눌러야</strong> 원장에게 접수됩니다. 입력 정보는 이 페이지에 저장되지 않습니다.</p>
 </form>
 </section>
@@ -170,8 +195,27 @@ body{background:#f7f5f0;color:#2f332d;}
 </div>
 </main>
 <script>
+const checkoutItems=Array.from(document.querySelectorAll('.checkout-item'));
+const checkoutKey='stay-checkout-confirm-v1';
+let checkoutDone=new Set();
+try {const saved=JSON.parse(localStorage.getItem(checkoutKey)||'[]');if(Array.isArray(saved))checkoutDone=new Set(saved.filter(id=>checkoutItems.some(item=>item.id===id)));}catch(e){}
+function checkoutReady(){return checkoutItems.every(item=>checkoutDone.has(item.id));}
+function checkoutRefresh(){
+ checkoutItems.forEach(item=>{const done=checkoutDone.has(item.id),status=item.querySelector('.checkout-status');status.textContent=done?'확인 완료':'미확인';status.classList.toggle('done',done);});
+ document.getElementById('checkoutCount').textContent=checkoutDone.size+' / '+checkoutItems.length;
+ document.getElementById('checkoutProgress').value=checkoutDone.size;
+ document.querySelector('.refund-button').disabled=!checkoutReady();
+ document.getElementById('checkoutLockHelp').textContent=checkoutReady()?'모든 안내를 확인했습니다. 퇴실 완료 확인 및 계좌 정보를 입력한 후 문자를 보내주세요.':'모든 퇴실 안내 항목을 확인하면 문자 전송 버튼이 활성화됩니다. (남은 항목 '+(checkoutItems.length-checkoutDone.size)+'개)';
+}
+function checkoutOpen(item,open){item.querySelector('.checkout-panel').hidden=!open;item.querySelector('.checkout-toggle').setAttribute('aria-expanded',String(open));item.querySelector('.checkout-arrow').textContent=open?'▴':'▾';}
+checkoutItems.forEach((item,i)=>{
+ item.querySelector('.checkout-toggle').addEventListener('click',()=>checkoutOpen(item,item.querySelector('.checkout-panel').hidden));
+ item.querySelector('.checkout-ack').addEventListener('click',()=>{checkoutDone.add(item.id);try{localStorage.setItem(checkoutKey,JSON.stringify([...checkoutDone]));}catch(e){}checkoutOpen(item,false);checkoutRefresh();const next=checkoutItems[i+1]||document.getElementById('refundRequestSection');next.scrollIntoView({behavior:'smooth',block:'start'});});
+});
+checkoutRefresh();
 document.getElementById('refundForm').addEventListener('submit',function(event){
   event.preventDefault();
+  if(!checkoutReady()){alert('모든 퇴실 안내 항목을 확인해 주세요.');return;}
   if(!this.reportValidity())return;
   const get=id=>document.getElementById(id).value.trim();
   const room=get('refundRoom'),bank=get('refundBank'),account=get('refundAccount'),holder=get('refundHolder');
