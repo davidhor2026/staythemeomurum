@@ -2016,5 +2016,38 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  requestAnimationFrame(frame);
 })();
 </script>
+<style id="stay-contact-anchor-offset">
+#contact { scroll-margin-top: var(--stay-contact-offset, 160px); }
+</style>
+<script id="stay-contact-anchor-script">
+(function () {
+  var nav = document.querySelector('nav');
+  var contact = document.getElementById('contact');
+  if (!nav || !contact) return;
+  function updateOffset() {
+    document.documentElement.style.setProperty('--stay-contact-offset', (Math.ceil(nav.getBoundingClientRect().height) + 18) + 'px');
+  }
+  function alignContact() {
+    if (location.hash !== '#contact') return;
+    updateOffset();
+    contact.scrollIntoView({block:'start', behavior:'instant'});
+  }
+  updateOffset();
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(updateOffset).observe(nav);
+  window.addEventListener('resize', updateOffset);
+  window.addEventListener('hashchange', function () { requestAnimationFrame(alignContact); });
+  window.addEventListener('load', function () { requestAnimationFrame(alignContact); });
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search || url.hash !== '#contact') return;
+    event.preventDefault();
+    if (location.hash !== '#contact') history.pushState(null, '', '#contact');
+    alignContact();
+  });
+  if (location.hash === '#contact') requestAnimationFrame(alignContact);
+})();
+</script>
 </body>
 </html>
