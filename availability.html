@@ -964,6 +964,16 @@ document.addEventListener("DOMContentLoaded",()=>{
 .overall-occupancy strong,.overall-occupancy span{display:block}.overall-occupancy strong{font-size:15px}.overall-occupancy span{font-size:12px;color:#526858;margin-top:2px}.overall-occupancy.has-available strong{color:#238348}
 .vacancy-color-legend>span{max-width:100%;min-width:0;white-space:normal;align-items:flex-start}.vacancy-color-legend>span>span{display:block;min-width:0;white-space:normal;overflow-wrap:anywhere}.vacancy-color-legend .legend-dot{flex:0 0 9px;margin-top:.35em}
 </style>
+<style id="advance-booking-collapse">
+.advance-booking-guide{margin:10px 0 12px;border:1px solid #dce6de;border-radius:10px;background:#fbfdfb;color:#263b2d;word-break:keep-all}
+.advance-booking-guide>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;padding:10px 12px;font-size:14px;font-weight:750;color:#215e40}
+.advance-booking-guide>summary::-webkit-details-marker{display:none}
+.advance-booking-label{font-size:12px;font-weight:600;white-space:nowrap}
+.advance-booking-label:after{content:"펼쳐보기 ▾"}
+.advance-booking-guide[open] .advance-booking-label:after{content:"접기 ▴"}
+.advance-booking-body{padding:0 12px 12px;font-size:13px;line-height:1.65}
+@media(max-width:700px){.advance-booking-body{font-size:12.5px;line-height:1.6}}
+</style>
 </head><body><div id="inquiryReturnBar" style="display:none;position:sticky;top:0;z-index:9999;background:#eaf3ea;border-bottom:1px solid #bad4bf;padding:10px 14px;text-align:center;box-shadow:0 2px 8px #0001"><button type="button" onclick="returnToInquiry()" style="background:#205c3b;color:white;border:0;border-radius:9px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;width:min(100%,500px)">← 입주·예약 신청 안내로 돌아가기</button><div style="font-size:12px;color:#4a6451;margin-top:5px">이 창을 닫고 작성 중이던 문의 양식으로 돌아갑니다.</div></div><script>
 function returnToInquiry(){
   window.close();
@@ -993,7 +1003,7 @@ if(new URLSearchParams(location.search).get('from')==='inquiry'){
 <section class="overview">
  <div class="overview-head"><h3>⌕ 한눈에 보는 입실 가능 현황</h3><small>(<span id="availabilityToday">2026.08.19</span> 기준)</small></div>
  <div class="overall-occupancy" role="status"><strong id="overallOccupancy"></strong><span>향후 공실 일정 및 사전 문의는 아래를 확인해 주세요.</span></div>
- <p class="calendar-entry-guide"><strong>📌 사전 예약 안내</strong><br>일반적으로 입실 가능일 40일 전부터 예약을 받습니다.<br>다만, 기존 입주자의 퇴실 일정이 확정된 객실은 입실 가능일까지 40일 넘게 남아 있더라도 미리 예약하실 수 있습니다.<br>이 경우 계약금 취소·환불 조건은 일반 예약과 달리 별도로 협의합니다. <a class="booking-rules-link" href="#refund-calculator">계약금 취소·환불 규정 보기</a><br><b style="display:inline-block;margin-top:8px;color:#75602a">※ 12월 공실은 수시로 홈페이지를 확인해 주세요.</b></p>
+ <details class="advance-booking-guide"><summary>📌 사전 예약 안내 <span class="advance-booking-label"></span></summary><div class="advance-booking-body">일반적으로 입실 가능일 40일 전부터 예약을 받습니다.<br>다만, 기존 입주자의 퇴실 일정이 확정된 객실은 입실 가능일까지 40일 넘게 남아 있더라도 미리 예약하실 수 있습니다.<br>이 경우 계약금 취소·환불 조건은 일반 예약과 달리 별도로 협의합니다. <a class="booking-rules-link" href="#refund-calculator">계약금 취소·환불 규정 보기</a><br><b style="display:inline-block;margin-top:8px;color:#75602a">※ 12월 공실은 수시로 홈페이지를 확인해 주세요.</b></div></details>
  <div class="summary">
    <div class="sum" data-sum="standard"></div>
    <div class="sum" data-sum="deluxe"></div>
