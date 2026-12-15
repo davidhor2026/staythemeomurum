@@ -25,10 +25,11 @@ const VACANCY_MANAGER = {
   standard: {
     name: "스탠다드룸",
     now: 0,
-    dates: ["2027-01-16", "2027-02-01"],
-    compactAvailableDates: ["2027-01-16"],
-    compactBookedDates: ["2026-11-26"],
+    dates: ["2027-02-01"],
+    compactAvailableDates: [],
+    compactBookedDates: ["2026-11-26", "2027-01-16"],
     bookedDates: [
+      { date: "2027-01-16", bookedOn: "2026-12-15" },
       { date: "2026-12-28", bookedOn: "2026-12-09" },
       { date: "2027-01-12", bookedOn: "2026-12-04" },
       { date: "2026-12-02", bookedOn: "2026-11-23" },
@@ -53,10 +54,11 @@ const VACANCY_MANAGER = {
   deluxe: {
     name: "디럭스룸",
     now: 0,
-    dates: ["2027-01-06", "2027-01-28", "2027-01-31", "2027-02-18"],
+    dates: ["2027-01-17", "2027-01-28", "2027-01-31", "2027-02-18"],
     tentativeDates: ["2027-02-18"],
     compactBookedDates: ["2026-10-30", "2026-11-30"],
     bookedDates: [
+      { date: "2027-01-06", bookedOn: "2026-12-15" },
       { date: "2026-12-04", bookedOn: "2026-11-30", bookingOrder: 1 },
       { date: "2026-12-07", bookedOn: "2026-11-30" },
       { date: "2026-12-12", bookedOn: "2026-11-28" },
@@ -66,7 +68,7 @@ const VACANCY_MANAGER = {
       { date: "2026-11-08", bookedOn: "2026-10-19" },
       { date: "2026-11-29", bookedOn: "2026-10-17" }
     ],
-    tourDates: [{ date: "2026-12-15", forDate: "2027-01-06" }],
+    tourDates: [],
     reservable: true,
     fullLabel: "현재 만실",
     unknown: null
