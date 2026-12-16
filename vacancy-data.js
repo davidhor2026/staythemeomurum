@@ -25,7 +25,8 @@ const VACANCY_MANAGER = {
   standard: {
     name: "스탠다드룸",
     now: 0,
-    dates: ["2027-02-01"],
+    dates: ["2027-02-01", "2027-02-05", "2027-02-20", "2027-02-28"],
+    tentativeDates: ["2027-02-05", "2027-02-20", "2027-02-28"],
     compactAvailableDates: [],
     compactBookedDates: ["2026-11-26", "2027-01-16"],
     bookedDates: [
@@ -54,8 +55,9 @@ const VACANCY_MANAGER = {
   deluxe: {
     name: "디럭스룸",
     now: 0,
-    dates: ["2027-01-16", "2027-01-28", "2027-01-31", "2027-02-18"],
-    tentativeDates: ["2027-02-18"],
+    dates: ["2027-01-16", "2027-01-28", "2027-01-31", "2027-02-18", "2027-02-28"],
+    tentativeDates: ["2027-02-18", "2027-02-28"],
+    compactAvailableDates: ["2027-02-28"],
     compactBookedDates: ["2026-10-30", "2026-11-30"],
     bookedDates: [
       { date: "2027-01-06", bookedOn: "2026-12-15" },
