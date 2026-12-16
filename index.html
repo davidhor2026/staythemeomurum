@@ -1979,53 +1979,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  const flight=layer.querySelector('.stay-santa-flight');
  const bubbles=Array.from(document.querySelectorAll('.stay-character-dialogue .stay-dialogue'));
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const start=performance.now(); let y=null,last=0,velocity=0,angle=0,cycle=-1;
+ const duration=18000; let start=null,cycle=-1;
  function frame(now){
   requestAnimationFrame(frame);
   const r=layer.getBoundingClientRect(), w=flight.offsetWidth,h=flight.offsetHeight;
   if(!r.width||!h||reduced.matches){flight.style.opacity='0';return;}
-  const elapsed=(now-start)/1000, nextCycle=Math.floor(elapsed/22);
-  const t=elapsed%22;
+  if(start===null)start=now;
+  const elapsed=now-start, nextCycle=Math.floor(elapsed/duration), p=(elapsed%duration)/duration;
   if(nextCycle!==cycle){cycle=nextCycle;window.dispatchEvent(new CustomEvent('stay-santa-cycle',{detail:cycle}));}
-  if(t<1.2||t>19.2){flight.style.opacity='0';y=null;velocity=0;angle=0;return;}
-  const p=(t-1.2)/18, x=-w-8+(r.width+w+16)*p;
+  // Preserve the original 18-second horizontal flight; no idle interval.
+  const x=-w-8+(r.width+w+16)*p;
   const base=r.height*(.285+.018*Math.sin(p*Math.PI*4));
-  let target=base;
-  const obstacles=[];
-  for(const b of bubbles){
-   const q=b.getBoundingClientRect(), a=b.getAnimations?b.getAnimations()[0]:null;
-   const delay=parseFloat(getComputedStyle(b).animationDelay)*1000;
-   const clock=a&&typeof a.currentTime==='number'?a.currentTime:null;
-   const visible=Number(getComputedStyle(b).opacity)>.015;
-   let soon=visible;
-   if(clock!==null){for(let k=0;k<=2200;k+=50){const z=clock+k-delay;if(z>=0&&z%28000<4000){soon=true;break;}}}
-   else soon=true;
-   if(soon)obstacles.push({l:q.left-r.left,r:q.right-r.left,top:q.top-r.top,bottom:q.bottom-r.top+7,visible});
-  }
-  const margin=12+(r.width+w)*2.2/18;
-  // Use the closest safe height; prefer passing above, but allow passing below when nearer.
-  function safeHeight(v,pad,onlyVisible){
-   const active=obstacles.filter(o=>(!onlyVisible||o.visible)&&x+w+pad>o.l&&x-pad<o.r);
-   const candidates=[v,...active.flatMap(o=>[o.top-h-8,o.bottom+8])];
-   const valid=candidates.filter(c=>c>=3&&c+h<=r.height*.64&&active.every(o=>c+h<=o.top-8||c>=o.bottom+8));
-   return valid.length?valid.reduce((best,c)=>Math.abs(c-v)<Math.abs(best-v)?c:best):Math.max(0,Math.min(v,...active.map(o=>o.top-h-8)));
-  }
-  target=safeHeight(base,margin,false);
-  const dt=Math.min(50,now-last||16);last=now;
-  if(y===null){y=target;velocity=0;}
-  const seconds=dt/1000;
-  const desired=Math.max(-65,Math.min(65,(target-y)*1.7));
-  velocity+=(desired-velocity)*(1-Math.exp(-dt/420));
-  y+=velocity*seconds;
-  const desiredAngle=Math.max(-5,Math.min(5,velocity*.075));
-  angle+=(desiredAngle-angle)*(1-Math.exp(-dt/350));
-  flight.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+angle+'deg)';
-  // Keep the original flight speed and trajectory; suppress only an unavoidable overlap.
-  const f=flight.getBoundingClientRect(), sign=flight.querySelector('.santa-sign').getBoundingClientRect();
-  const bounds={left:Math.min(f.left,sign.left),right:Math.max(f.right,sign.right),top:Math.min(f.top,sign.top),bottom:Math.max(f.bottom,sign.bottom)};
-  const collision=bubbles.some(b=>{if(Number(getComputedStyle(b).opacity)<=.015)return false;const q=b.getBoundingClientRect();return bounds.left<q.right+4&&bounds.right>q.left-4&&bounds.top<q.bottom+10&&bounds.bottom>q.top-4;});
-  flight.style.opacity=collision?'0':'1';
-  flight.style.visibility=collision?'hidden':'visible';
+  // Reserve the entire dialogue band, including tails and SVG float/snow overflow.
+  const rects=bubbles.map(b=>b.getBoundingClientRect()).filter(q=>q.width&&q.height);
+  const ceiling=rects.length?Math.min(...rects.map(q=>q.top-r.top))-h-w*.12-12:base;
+  const floor=rects.length?Math.max(...rects.map(q=>q.bottom-r.top))+w*.06+16:base;
+  const upper=Math.min(base,ceiling);
+  const lower=Math.max(base,floor);
+  const y=upper>=w*.06+5?upper:lower;
+  flight.style.transform='translate3d('+x+'px,'+y+'px,0)';
+  flight.style.visibility='visible';flight.style.opacity='1';
  }
  requestAnimationFrame(frame);
 })();
