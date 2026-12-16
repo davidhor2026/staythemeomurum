@@ -1996,7 +1996,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const floor=rects.length?Math.max(...rects.map(q=>q.bottom-r.top))+w*.06+16:base;
   const upper=Math.min(base,ceiling);
   const lower=Math.max(base,floor);
-  const y=upper>=w*.06+5?upper:lower;
+  const topLimit=w*.06+5;
+  const bottomLimit=r.height-h-w*.06-5;
+  const above=upper>=topLimit;
+  // A gentle, continuous two-crest flight, confined to the existing safe lane.
+  const amplitude=Math.min(14,Math.max(7,r.height*.035));
+  const wave=(1-Math.cos(p*Math.PI*4))/2;
+  const room=above?Math.max(0,upper-topLimit):Math.max(0,bottomLimit-lower);
+  const lift=Math.min(amplitude*2,room)*wave;
+  const y=above?upper-lift:lower+lift;
   flight.style.transform='translate3d('+x+'px,'+y+'px,0)';
   flight.style.visibility='visible';flight.style.opacity='1';
  }
