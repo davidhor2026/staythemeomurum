@@ -162,7 +162,7 @@ function vacancyDaysUntil(iso){
   return Math.round((toDay(iso)-toDay(kstTodayISO()))/86400000);
 }
 function isAdvanceVacancy(iso,room){return vacancyIsAdvance(iso,room);}
-function vacancyDateLabel(iso,room){return vacancyDateStatus(iso,room);}
+function vacancyDateLabel(iso,room){const label=vacancyDateStatus(iso,room);return label === "공실 예정" ? "공실 예정(미확정)" : label;}
 function vacancyDateColor(iso,room){return isAdvanceVacancy(iso,room)?'mustard':'orange';}
 function dotClass(room){
   if(room.availableNow > 0) return "green";
