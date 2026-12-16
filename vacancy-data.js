@@ -55,9 +55,9 @@ const VACANCY_MANAGER = {
   deluxe: {
     name: "디럭스룸",
     now: 0,
-    dates: ["2027-01-16", "2027-01-28", "2027-01-31", "2027-02-18", "2027-02-28"],
-    tentativeDates: ["2027-02-28"],
-    compactAvailableDates: ["2027-02-28"],
+    dates: ["2027-01-16", "2027-01-28", "2027-01-31", "2027-02-18", "2027-03-07"],
+    tentativeDates: [],
+    compactAvailableDates: ["2027-03-07"],
     compactBookedDates: ["2026-10-30", "2026-11-30"],
     bookedDates: [
       { date: "2027-01-06", bookedOn: "2026-12-15" },
