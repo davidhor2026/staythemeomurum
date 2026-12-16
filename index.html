@@ -852,8 +852,10 @@ nav .home-review-petals i:nth-child(5){left:89%;background:#f5d39b;--drift:4px;a
 </style>
 <script>(function(){function clearAdmin(){try{sessionStorage.removeItem('stayAdminSessionV4');localStorage.removeItem('stayAdminPersistentV3')}catch(e){}}clearAdmin();window.addEventListener('pageshow',clearAdmin);document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(a&&/\/admin(?:-investment)?\.html$/.test(new URL(a.href,location.href).pathname))clearAdmin()},true)})();</script>
 <style id="stay-recruitment-20261216">
-.stay-recruitment-link{position:absolute;z-index:32;display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-align:center;text-decoration:none;background:#fff2d5;color:#69472d;border:1px solid #c4a36c;border-radius:10px;font-weight:800;font-size:12px;line-height:1.1;box-shadow:0 1px 4px #0002;animation:stayRecruitCycle 10s infinite;}
-@keyframes stayRecruitCycle{0%,45%{opacity:1;visibility:visible}50%,95%{opacity:0;visibility:hidden}96%{visibility:visible;opacity:0}100%{opacity:1;visibility:visible}}
+.stay-recruitment-link{position:absolute;z-index:32;display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-align:center;text-decoration:none;background:#fff2d5;color:#69472d;border:1px solid #c4a36c;border-radius:10px;font-weight:800;font-size:12px;line-height:1.1;box-shadow:0 1px 4px #0002;animation:stayRecruitCycle 13s steps(1,end) infinite;animation-play-state:paused;}
+@keyframes stayRecruitCycle{0%{opacity:1;visibility:visible}61.5384615385%{opacity:0;visibility:hidden}100%{opacity:1;visibility:visible}}
+html.stay-recruitment-ready .stay-recruitment-link{animation-play-state:running}
+html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-ready .stay-recruitment-link:focus-visible{animation-play-state:paused}
 .stay-recruitment-link:focus-visible,.stay-recruitment-link:hover{animation-play-state:paused;opacity:1;visibility:visible;outline:2px solid #69472d;outline-offset:2px}
 @media(max-width:700px){.stay-recruitment-link{top:calc(100vw * 1322 / 1190 - 105px);left:calc(82% - 1px);transform:translateX(-50%);width:calc((96% - 6px) / 3 * .8);height:30px;font-size:clamp(10px,2.8vw,15px)}}
 @media(min-width:701px){.stay-recruitment-link{width:140px;height:38px;right:4%;top:60%}}
@@ -2057,6 +2059,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   });
   if (location.hash === '#contact') requestAnimationFrame(alignContact);
 })();
+</script>
+<script id="stay-recruitment-start">
+(function(){function start(){document.documentElement.classList.add("stay-recruitment-ready");}if(document.readyState==="complete"){start();}else{window.addEventListener("load",start,{once:true});}})();
 </script>
 </body>
 </html>
