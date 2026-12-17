@@ -863,8 +863,10 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
 </style>
 <style id="stay-direct-inquiry-notice">
 .home-header>.stay-direct-inquiry-notice{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:9;text-align:center;background:transparent;border:0;padding:0;margin:0;pointer-events:none;font-size:11px;line-height:1.25;font-weight:600;color:#fff;text-shadow:0 1px 3px #17212e,0 0 2px #17212e;white-space:nowrap}
-.stay-direct-inquiry-notice strong{display:block;color:#ffe58a;font-weight:750}
-@media(max-width:700px){.home-header>.stay-direct-inquiry-notice{top:3px;left:35%;font-size:clamp(8px,2.3vw,11px);line-height:1.22}}
+.stay-direct-inquiry-notice strong{display:block;color:#ffe58a;font-weight:750;animation:stay-inquiry-soft-pulse 2.8s ease-in-out infinite}
+@keyframes stay-inquiry-soft-pulse{0%,100%{opacity:1}50%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){.stay-direct-inquiry-notice strong{animation:none}}
+@media(max-width:700px){.home-header>.stay-direct-inquiry-notice{top:3px;left:50%;font-size:clamp(8px,2.3vw,11px);line-height:1.22}}
 </style>
 </head>
 <body>
