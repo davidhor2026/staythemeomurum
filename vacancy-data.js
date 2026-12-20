@@ -46,7 +46,10 @@ const VACANCY_MANAGER = {
       { date: "2026-09-13", bookedOn: "2026-09-13" },
       { date: "2026-09-28", bookedOn: "2026-09-11" }
     ],
-    tourDates: [{ date: "2026-12-26", forDate: "2026-12-24" }],
+    tourDates: [
+      { date: "2026-12-21", forDate: "2026-12-24" },
+      { date: "2026-12-26", forDate: "2026-12-24" }
+    ],
     reservable: true,
     fullLabel: "현재 만실",
     unknown: null

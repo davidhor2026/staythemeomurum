@@ -191,6 +191,16 @@ function activeTourEvents(room, byRoom=false){
   return [...grouped.values()].sort((a,b)=>a.date.localeCompare(b.date));
 }
 function tourLabel(e){return DISPLAY_TEXT.roomTour+(e.count>1?` (${e.count}건)`:'')+' (입주 문의 가능)';}
+// 같은 입실 예정일에 연결된 룸투어는 날짜만 묶고 안내 문구는 한 번 표시합니다.
+function linkedTourDates(events, separator='·'){
+  return events.map(e=>e.date.slice(5).replace('-', '/')+(e.count>1?`(${e.count}건)`:'')).join(separator);
+}
+function linkedTourText(events){
+  return events.length ? linkedTourDates(events)+' '+tourLabel({count:1}) : '';
+}
+function linkedTourSummary(events){
+  return events.length ? `<span class="tour-inline tour-summary-linked"><span>↳ ${linkedTourDates(events,'·<wbr>')}</span><span>${DISPLAY_TEXT.roomTour}</span><span>(입주 문의 가능)</span></span>` : '';
+}
 function unknownInquiryText(room){
   const label=String(room.unknown?.label || '').trim();
   const note=String(room.unknown?.note || '예약 가능 여부 문의').trim();
@@ -228,7 +238,7 @@ function renderAvailability(){
         ? `<div class="main green availability-now-summary"><span class="availability-now-label">${DISPLAY_TEXT.availableNow}</span><span class="movein-inquiry-hint">(희망 입주일 예약 문의 가능)</span></div>`
         : `<div class="main gray">현재 만실</div>`;
       const hideEmptyFuture = room.availableNow > 0 && !room.events.length && !room.unknown;
-      const futureHtml = (hideEmptyFuture || (key === 'deluxe' && !room.events.length && !room.unknown)) ? '' : `<hr><div class="sub ${(room.events.length)?(room.events.length&&!room.events.some(e=>!isAdvanceVacancy(e.date,room))?'mustard':'orange'):'gray'}">${firstFutureText(room)}${activeTourEvents(room,true).filter(e=>e.forDate===room.events.map(v=>v.date).sort()[0]).map(e=>`<span class="tour-inline tour-summary-linked">↳ ${formatDate(e.date).slice(5)} ${tourLabel(e)}</span>`).join('')}</div>`;
+      const futureHtml = (hideEmptyFuture || (key === 'deluxe' && !room.events.length && !room.unknown)) ? '' : `<hr><div class="sub ${(room.events.length)?(room.events.length&&!room.events.some(e=>!isAdvanceVacancy(e.date,room))?'mustard':'orange'):'gray'}">${firstFutureText(room)}${linkedTourSummary(activeTourEvents(room,true).filter(e=>e.forDate===room.events.map(v=>v.date).sort()[0]))}</div>`;
       sum.innerHTML=`<h4>${room.name}</h4><div class="icon ${dotClass(room)}">●</div>${now}${key === 'deluxe' && room.availableNow === 0 ? suiteVacancyConfirmationHtml(key) : ''}${futureHtml || (key === 'deluxe' && room.availableNow === 0 && suiteVacancyConfirmationNote(key) ? '<hr><div class="sub gray">일정 미정</div>' : '')}${key === 'deluxe' ? '' : suiteVacancyConfirmationHtml(key)}`;
     }
     if(detail){
@@ -238,9 +248,10 @@ function renderAvailability(){
       if(key === 'deluxe' && room.availableNow === 0) lines += suiteVacancyConfirmationHtml(key);
       room.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
         lines += `<p class="${vacancyDateColor(e.date,room)} availability-row"><span class="availability-dot">●</span><span class="availability-row-date">${formatDate(e.date)}</span><span class="availability-row-status">· ${vacancyDateLabel(e.date,room)}${room.compactAvailableDates.includes(e.date) ? " · 컴팩트룸" : ""}</span></p>`;
-        activeTourEvents(room,true).filter(t=>t.forDate===e.date).forEach(t=>{
-          lines += `<p class="purple" style="padding-left:17px;font-size:.85em;white-space:normal;overflow-wrap:anywhere">↳ ${formatDate(t.date).slice(5)} ${tourLabel(t)}</p>`;
-        });
+        const linkedTours=activeTourEvents(room,true).filter(t=>t.forDate===e.date);
+        if(linkedTours.length){
+          lines += `<p class="purple" style="padding-left:17px;font-size:.85em;white-space:normal;overflow-wrap:anywhere">↳ ${linkedTourDates(linkedTours,'·<wbr>')} ${tourLabel({count:1})}</p>`;
+        }
       });
       activeTourEvents(room,true).filter(t=>!room.events.some(e=>e.date===t.forDate)).forEach(t=>{
         lines += `<p class="purple" style="padding-left:17px;font-size:.85em;white-space:normal">${formatDate(t.date)} ${tourLabel(t)}${t.forDate ? ' ('+formatDate(t.forDate)+' 입실 예정 객실)' : ''}</p>`;
@@ -390,9 +401,10 @@ function renderVacancyCalendar(){
       cell.classList.add(isAdvanceVacancy(iso,room)?'has-advance':'has-upcoming');
       cell.innerHTML += `<span class="calendar-mark ${vacancyDateColor(iso,room)}">${vacancyDateLabel(iso,room)}</span>`;
       if(room.compactAvailableDates.includes(iso)) cell.innerHTML += `<span class="calendar-mark" style="background:#edf4ee;color:#326447;font-size:11px;line-height:1.4;">컴팩트룸</span>`;
-      (linkedToursByMoveIn[iso] || []).forEach(e=>{
-        cell.innerHTML += `<span class="calendar-mark purple calendar-tour-linked" aria-hidden="true"><span>↳ ${formatDate(e.date).slice(5).replace('.', '/')}</span> <span>${tourLabel(e)}</span></span>`;
-      });
+      const linkedTours=linkedToursByMoveIn[iso] || [];
+      if(linkedTours.length){
+        cell.innerHTML += `<span class="calendar-mark purple calendar-tour-linked" aria-hidden="true"><span>↳ ${linkedTourDates(linkedTours,'·<wbr>')}</span> <span>${tourLabel({count:1})}</span></span>`;
+      }
     }
     if(toursByDate[iso]){
       cell.classList.add('has-tour');
@@ -401,8 +413,8 @@ function renderVacancyCalendar(){
     if(!bookedByDate[iso] && iso>=today && (eventsByDate[iso] || (room.availableNow>0 && iso===today))){
       cell.tabIndex=0;
       cell.setAttribute('role','button');
-      const linkedTourText=(linkedToursByMoveIn[iso] || []).map(e=>`${formatDate(e.date)} ${tourLabel(e)}`).join(' · ');
-      cell.setAttribute('aria-label',`${room.name} ${formatDate(iso)} ${vacancyDateLabel(iso,room)}${linkedTourText ? ' · '+linkedTourText : ''} · 입주 문의`);
+      const linkedText=linkedTourText(linkedToursByMoveIn[iso] || []);
+      cell.setAttribute('aria-label',`${room.name} ${formatDate(iso)} ${vacancyDateLabel(iso,room)}${linkedText ? ' · '+linkedText : ''} · 입주 문의`);
       cell.classList.add('booking-date');
       cell.innerHTML += `<span class="calendar-mark calendar-booking-link">입주문의 ›</span>`;
       cell.addEventListener('click',()=>openBookingInquiry(calendarRoomKey,iso,cell));
@@ -794,7 +806,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 .calendar-day.has-tour{box-shadow:inset 0 -3px 0 #bca5d5}
 .calendar-mark{display:block;font-size:9.5px;line-height:1.3;font-weight:800;word-break:keep-all}
 .calendar-tour-linked{margin-top:3px;overflow-wrap:anywhere}
-.calendar-tour-linked span:first-child{white-space:nowrap}
+.calendar-tour-linked span:first-child{white-space:normal;overflow-wrap:anywhere}
 .calendar-booking-link{white-space:nowrap;word-break:normal;font-size:clamp(7px,1.9vw,9.5px);letter-spacing:-.045em}
 .calendar-mark.mustard{color:#8a6000}.calendar-mark.green{color:#228341}.calendar-mark.orange{color:#df7100}.calendar-mark.blue{color:#286aa6}.calendar-mark.purple{color:#7952a3}
 .calendar-room-note{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:#5d655e}
