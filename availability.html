@@ -144,6 +144,7 @@ Object.entries(VACANCY_MANAGER).forEach(([key, room]) => {
   ROOM_AVAILABILITY[key] = {
     name: room.name,
     tentativeDates: room.tentativeDates || [],
+    confirmationNotes: room.confirmationNotes || {},
     availableNow: vacancyEffectiveNow(room),
     events: vacancyFutureDates(room).map(date => ({ date, rooms: 1 })),
     bookedEvents: (room.bookedDates || []).map(item => typeof item === 'string' ? { date:item, bookedOn:null } : item),
@@ -206,12 +207,20 @@ function unknownInquiryText(room){
   const note=String(room.unknown?.note || '예약 가능 여부 문의').trim();
   return `${label} ${note}`.trim();
 }
+// 날짜별 확정 안내는 해당 미확정 공실 날짜에만 연결합니다.
+function linkedVacancyConfirmationNote(room,date){
+  return vacancyIsTentative(date,room) ? (room.confirmationNotes?.[date] || '') : '';
+}
+function linkedVacancyConfirmationHtml(room,date){
+  const note=linkedVacancyConfirmationNote(room,date);
+  return note ? `<div class="suite-vacancy-confirmation vacancy-confirmation-linked">↳ ${note}</div>` : '';
+}
 function firstFutureText(room){
   const upcoming=(room.events || []).map(e=>({date:e.date,type:'upcoming'}));
   const first=upcoming.sort((a,b)=>a.date.localeCompare(b.date))[0];
   if(first){
     const label=first.type==='tour' ? DISPLAY_TEXT.roomTour : vacancyDateLabel(first.date,room);
-    return `<span class="availability-date">${formatDate(first.date)}</span><span class="availability-label ${first.type==='tour'?'purple':vacancyDateColor(first.date,room)}">${label}</span>${first.type==='tour'?' <span class="tour-inline">(예약 확정 전)</span>':''}`;
+    return `<span class="availability-date">${formatDate(first.date)}</span><span class="availability-label ${first.type==='tour'?'purple':vacancyDateColor(first.date,room)}">${label}</span>${first.type==='tour'?' <span class="tour-inline">(예약 확정 전)</span>':''}${linkedVacancyConfirmationHtml(room,first.date)}`;
   }
   if(room.unknown) return `${room.unknown.label}<br>${room.unknown.note}`;
   return "현재 예정 없음";
@@ -248,6 +257,7 @@ function renderAvailability(){
       if(key === 'deluxe' && room.availableNow === 0) lines += suiteVacancyConfirmationHtml(key);
       room.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).forEach(e=>{
         lines += `<p class="${vacancyDateColor(e.date,room)} availability-row"><span class="availability-dot">●</span><span class="availability-row-date">${formatDate(e.date)}</span><span class="availability-row-status">· ${vacancyDateLabel(e.date,room)}${room.compactAvailableDates.includes(e.date) ? " · 컴팩트룸" : ""}</span></p>`;
+        lines += linkedVacancyConfirmationHtml(room,e.date);
         const linkedTours=activeTourEvents(room,true).filter(t=>t.forDate===e.date);
         if(linkedTours.length){
           lines += `<p class="purple" style="padding-left:17px;font-size:.85em;white-space:normal;overflow-wrap:anywhere">↳ ${linkedTourDates(linkedTours,'·<wbr>')} ${tourLabel({count:1})}</p>`;
@@ -256,9 +266,7 @@ function renderAvailability(){
       activeTourEvents(room,true).filter(t=>!room.events.some(e=>e.date===t.forDate)).forEach(t=>{
         lines += `<p class="purple" style="padding-left:17px;font-size:.85em;white-space:normal">${formatDate(t.date)} ${tourLabel(t)}${t.forDate ? ' ('+formatDate(t.forDate)+' 입실 예정 객실)' : ''}</p>`;
       });
-      // Keep the suite 2 confirmation directly under its Jan 31 vacancy date.
       if(key === 'suite2'){
-        lines += suiteVacancyConfirmationHtml(key);
         activeBookedEvents(room).forEach(e=>{
           lines += `<p class="blue availability-row"><span class="availability-dot">●</span><span class="availability-row-date">${formatDate(e.date)}</span><span class="availability-row-status">· ${DISPLAY_TEXT.booked}</span></p>`;
         });
@@ -279,9 +287,9 @@ function renderRecentBookings(){
   if(!box) return;
   const items=[];
   Object.values(ROOM_AVAILABILITY).forEach(room=>{
-    activeBookedEvents(room).forEach(e=>items.push({room:room.name,date:e.date,bookedOn:e.bookedOn||'',bookingOrder:e.bookingOrder||0,compact:room.compactBookedDates.includes(e.date)}));
+    activeBookedEvents(room).forEach(e=>items.push({room:room.name,date:e.date,recentOn:e.recentOn||e.bookedOn||'',bookingOrder:e.bookingOrder||0,compact:room.compactBookedDates.includes(e.date)}));
   });
-  items.sort((a,b)=>b.bookedOn.localeCompare(a.bookedOn) || b.bookingOrder-a.bookingOrder || b.date.localeCompare(a.date));
+  items.sort((a,b)=>b.recentOn.localeCompare(a.recentOn) || b.bookingOrder-a.bookingOrder || b.date.localeCompare(a.date));
   if(!items.length){ box.hidden=true; box.innerHTML=''; return; }
   box.hidden=false;
   box.innerHTML='<strong>최근 예약 완료</strong>'+items.slice(0,1).map(x=>
@@ -401,6 +409,8 @@ function renderVacancyCalendar(){
       cell.classList.add(isAdvanceVacancy(iso,room)?'has-advance':'has-upcoming');
       cell.innerHTML += `<span class="calendar-mark ${vacancyDateColor(iso,room)}">${vacancyDateLabel(iso,room)}</span>`;
       if(room.compactAvailableDates.includes(iso)) cell.innerHTML += `<span class="calendar-mark" style="background:#edf4ee;color:#326447;font-size:11px;line-height:1.4;">컴팩트룸</span>`;
+      const confirmationNote=linkedVacancyConfirmationNote(room,iso);
+      if(confirmationNote) cell.innerHTML += `<span class="calendar-mark calendar-confirmation-linked" aria-hidden="true">↳ ${confirmationNote}</span>`;
       const linkedTours=linkedToursByMoveIn[iso] || [];
       if(linkedTours.length){
         cell.innerHTML += `<span class="calendar-mark purple calendar-tour-linked" aria-hidden="true"><span>↳ ${linkedTourDates(linkedTours,'·<wbr>')}</span> <span>${tourLabel({count:1})}</span></span>`;
@@ -413,7 +423,7 @@ function renderVacancyCalendar(){
     if(!bookedByDate[iso] && iso>=today && (eventsByDate[iso] || (room.availableNow>0 && iso===today))){
       cell.tabIndex=0;
       cell.setAttribute('role','button');
-      const linkedText=linkedTourText(linkedToursByMoveIn[iso] || []);
+      const linkedText=[linkedVacancyConfirmationNote(room,iso),linkedTourText(linkedToursByMoveIn[iso] || [])].filter(Boolean).join(' · ');
       cell.setAttribute('aria-label',`${room.name} ${formatDate(iso)} ${vacancyDateLabel(iso,room)}${linkedText ? ' · '+linkedText : ''} · 입주 문의`);
       cell.classList.add('booking-date');
       cell.innerHTML += `<span class="calendar-mark calendar-booking-link">입주문의 ›</span>`;
@@ -928,6 +938,9 @@ document.addEventListener("DOMContentLoaded",()=>{
 <style id="suite-vacancy-confirmation-style">
 .suite-vacancy-confirmation{font-size:11px;line-height:1.45;color:#75602a;font-weight:650;margin-top:5px;word-break:keep-all;text-align:center}
 .roomrow .suite-vacancy-confirmation{text-align:left;margin:3px 0 0 0;font-size:12px}
+.summary .sum .vacancy-confirmation-linked{width:100%;margin-top:4px;font-size:10px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.roomrow .vacancy-confirmation-linked{padding-left:17px;margin:2px 0 4px;font-size:.85em;line-height:1.45;font-weight:600;white-space:normal;overflow-wrap:anywhere}
+.calendar-confirmation-linked{color:#75602a;margin-top:3px;overflow-wrap:anywhere}
 </style>
 
 <style id="availability-now-summary-mobile-fix-20261111">

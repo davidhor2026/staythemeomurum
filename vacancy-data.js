@@ -14,7 +14,9 @@
    dates      : 앞으로 입실 가능 예정 날짜
    bookedDates: 예약이 완료된 입실 예정일과 예약 완료일
    tentativeDates : 미확정 공실 날짜 (확정 시 해당 날짜만 제거)
-   confirmationNote : 공실 확정 안내 문구 (확정 시 삭제)
+   confirmationNote : 객실 전체 공실 안내 문구
+   confirmationNotes : 입실 예정일별 공실 확정 안내 (미확정 해제 시 자동 숨김)
+   recentOn : 최근 예약 표시 갱신일 (최초 bookedOn 유지가 필요한 경우)
    tourDates  : 룸투어 예정일과 확인할 입실 가능일
    reservable : 현재 만실이어도 예약 가능하면 true
    fullLabel  : 만실일 때 화면에 공통으로 표시할 문구 (예: "8월 만실")
@@ -81,7 +83,7 @@ const VACANCY_MANAGER = {
     now: 0,
     dates: ["2027-01-27"],
     tentativeDates: ["2027-01-27"],
-    confirmationNote: "12월 말 공실 여부 확정 예정",
+    confirmationNotes: { "2027-01-27": "12월 29일 공실 여부 확정 예정" },
     bookedDates: [],
     tourDates: [],
     reservable: true,
@@ -94,8 +96,8 @@ const VACANCY_MANAGER = {
     now: 0,
     dates: ["2027-01-31"],
     tentativeDates: ["2027-01-31"],
-    confirmationNote: "12월 말 공실 여부 확정 예정",
-    bookedDates: [{ date: "2027-01-06", bookedOn: "2026-11-11" }],
+    confirmationNotes: { "2027-01-31": "12월 29일 공실 여부 확정 예정" },
+    bookedDates: [{ date: "2027-01-06", bookedOn: "2026-11-11", recentOn: "2026-12-21" }],
     tourDates: [],
     reservable: true,
     fullLabel: "현재 만실",
