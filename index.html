@@ -862,7 +862,7 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
 @media(prefers-reduced-motion:reduce){.stay-recruitment-link{animation:none}}
 </style>
 <style id="stay-booking-guide-style">
-#stayBookingGuide{box-sizing:border-box;max-width:760px;margin:10px auto;padding:12px;border:1px solid #d9e3dc;border-radius:12px;background:#fff;color:#263b30;text-align:left;line-height:1.4}#stayBookingGuide[hidden],#sbgRecent[hidden],.sbg-room[hidden]{display:none!important}#stayBookingGuide h2{font-size:clamp(16px,4vw,21px);margin:0 0 4px;color:#234d38}#stayBookingGuide p{margin:4px 0;font-size:12px}#sbgRooms{margin:0 0 6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sbg-room{display:grid;grid-template-columns:1fr;gap:2px;align-items:center;border:1px solid #e4e8e4;border-radius:8px;padding:7px 9px;min-height:48px;animation:sbgFade .35s ease}.sbg-room strong{font-size:14px}.sbg-room span{font-size:14px;font-weight:800;color:#a65312}.sbg-room[data-state=now] span{color:#22743c}.sbg-room[data-state=tentative] span{color:#86631a}.sbg-room[data-state=none] span{color:#6b706d}.sbg-room small{grid-column:1/-1;font-size:12px;color:#526359}.sbg-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 6px}.sbg-controls button{border:1px solid #d9e3dc;background:white;color:#345c4c;border-radius:6px;padding:2px 10px;font-size:14px;cursor:pointer}.sbg-controls span{font-size:12px;color:#526359}#sbgRecent{padding:6px 8px;background:#f1f6fb;border-radius:8px;color:#245b89;font-size:12px}#sbgRecentList{margin-top:2px}.sbg-primary{display:block;text-align:right;text-decoration:none;font-weight:700;color:#345c4c;font-size:13px;margin-top:6px}@keyframes sbgFade{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.sbg-room{animation:none}}@media(max-width:767px){#stayBookingGuide{margin:8px 10px;padding:10px}}
+#stayBookingGuide{box-sizing:border-box;max-width:760px;margin:10px auto;padding:12px;border:1px solid #d9e3dc;border-radius:12px;background:#fff;color:#263b30;text-align:left;line-height:1.4}#stayBookingGuide[hidden],.sbg-room[hidden]{display:none!important}#stayBookingGuide h2{font-size:clamp(16px,4vw,21px);margin:0 0 4px;color:#234d38}#stayBookingGuide p{margin:4px 0;font-size:12px}#sbgRooms{margin:0 0 6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sbg-room{display:grid;grid-template-columns:1fr;gap:2px;align-items:center;border:1px solid #e4e8e4;border-radius:8px;padding:7px 9px;min-height:48px;animation:sbgFade .35s ease}.sbg-room strong{font-size:14px}.sbg-room span{font-size:14px;font-weight:800;color:#a65312}.sbg-room[data-state=now] span{color:#22743c}.sbg-room[data-state=tentative] span{color:#86631a}.sbg-room[data-state=none] span{color:#6b706d}.sbg-room small{grid-column:1/-1;font-size:12px;color:#526359}.sbg-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 6px}.sbg-controls button{border:1px solid #d9e3dc;background:white;color:#345c4c;border-radius:6px;padding:2px 10px;font-size:14px;cursor:pointer}.sbg-controls span{font-size:12px;color:#526359}.sbg-primary{display:block;text-align:right;text-decoration:none;font-weight:700;color:#345c4c;font-size:13px;margin-top:6px}@keyframes sbgFade{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.sbg-room{animation:none}}@media(max-width:767px){#stayBookingGuide{margin:8px 10px;padding:10px}}
 </style><style id="sbg-banner-style">
 #sbgBanner[hidden]{display:none!important}
 #sbgBanner{position:relative!important;display:flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;width:100%;min-height:34px;margin:0;padding:7px 10px;background:radial-gradient(circle at 1px 1px,rgba(255,195,77,.11) .55px,transparent .8px) 0 0/4px 4px,#194638;color:#ffdc8b;text-decoration:none;font-size:clamp(11px,3.3vw,15px);font-weight:750;line-height:1.3;text-align:center;border-bottom:1px solid #12382c;flex:none;order:.5;white-space:nowrap;overflow:hidden;isolation:isolate;box-shadow:inset 0 1px 0 #ffffff12,inset 0 -1px 0 #0009}
@@ -997,7 +997,6 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
 <a id="sbgBanner" href="availability.html" hidden aria-label="예약 가능 객실 확인"><span id="sbgBannerText"></span><span aria-hidden="true">›</span></a>
 <section id="stayBookingGuide" aria-label="입실 예약 현황" hidden>
   <div id="sbgRooms"></div>
-  <div id="sbgRecent" hidden><strong>최근 예약 완료 소식</strong><div id="sbgRecentList"></div></div>
   <a class="sbg-primary" href="availability.html">예약 가능한 객실 확인하기 →</a>
 </section>
 
@@ -2083,7 +2082,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
  if(typeof VACANCY_MANAGER==='undefined')return;
  const el=id=>document.getElementById(id), fmt=d=>Number(d.slice(5,7))+'월 '+Number(d.slice(8,10))+'일';
- let recent=[], bannerItems=[], cursor=0, mistTimer=null;
+ let bannerItems=[], cursor=0, mistTimer=null;
  const mobile=matchMedia('(max-width:700px)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
  function placeBanner(){
   const banner=el('sbgBanner'), hero=document.querySelector('.home-header'), content=hero&&hero.querySelector('.hero-content');
@@ -2105,7 +2104,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
  function render(){
   const today=vacancyKstToday();
-  const rows=Object.entries(VACANCY_MANAGER);recent=[];bannerItems=[];
+  const rows=Object.entries(VACANCY_MANAGER);bannerItems=[];
   el('sbgRooms').replaceChildren();
   rows.forEach(([key,room])=>{
    const now=vacancyEffectiveNow(room), dates=vacancyFutureDates(room).sort(), eligible=dates.filter(d=>!vacancyIsAdvance(d,room)&&!vacancyIsTentative(d,room)), future=dates.filter(d=>!vacancyIsTentative(d,room)), pending=dates.filter(d=>vacancyIsTentative(d,room));
@@ -2120,11 +2119,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    else if(pending.length){card.dataset.state='tentative';status.textContent='공실 예정 (미확정)';note.textContent=fmt(pending[0])+' 예정';}
    else{card.dataset.state='none';status.textContent='현재 만실';note.textContent='입실 일정 문의';}
    card.append(title,status,note);el('sbgRooms').append(card);
-   (room.bookedDates||[]).forEach(raw=>{const b=typeof raw==='string'?{date:raw}:raw;if(!b.date||Date.now()>=Date.parse(b.date+'T15:00:00+09:00')||!b.bookedOn||b.bookedOn>today) return;recent.push({name:room.name+((room.compactBookedDates||[]).includes(b.date)?' 컴팩트룸':''),date:b.date,bookedOn:b.bookedOn,recentOn:b.recentOn||b.bookedOn,order:b.bookingOrder||0});});
   });
-  recent.sort((a,b)=>b.bookedOn.localeCompare(a.bookedOn)||b.order-a.order||b.date.localeCompare(a.date));recent=recent.slice(0,1);
   paintBanner();
-  el('sbgRecent').hidden=!recent.length;el('sbgRecentList').replaceChildren();recent.forEach(b=>{const row=document.createElement('div');row.textContent=b.name+' · '+fmt(b.date)+' 입실 예약 완료 ('+fmt(b.bookedOn)+' 예약)';el('sbgRecentList').append(row);});
   el('stayBookingGuide').hidden=false;
  }
  placeBanner();
