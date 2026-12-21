@@ -287,13 +287,13 @@ function renderRecentBookings(){
   if(!box) return;
   const items=[];
   Object.values(ROOM_AVAILABILITY).forEach(room=>{
-    activeBookedEvents(room).filter(e=>e.bookedOn&&e.bookedOn<=kstTodayISO()).forEach(e=>items.push({room:room.name,date:e.date,bookedOn:e.bookedOn,bookingOrder:e.bookingOrder||0,compact:room.compactBookedDates.includes(e.date)}));
+    activeBookedEvents(room).filter(e=>(e.recentOn||e.bookedOn)&&(e.recentOn||e.bookedOn)<=kstTodayISO()).forEach(e=>items.push({room:room.name,date:e.date,recentOn:e.recentOn||e.bookedOn,bookingOrder:e.bookingOrder||0,compact:room.compactBookedDates.includes(e.date)}));
   });
-  items.sort((a,b)=>b.bookedOn.localeCompare(a.bookedOn) || b.bookingOrder-a.bookingOrder || b.date.localeCompare(a.date));
+  items.sort((a,b)=>b.recentOn.localeCompare(a.recentOn) || b.bookingOrder-a.bookingOrder || b.date.localeCompare(a.date));
   if(!items.length){ box.hidden=true; box.innerHTML=''; return; }
   box.hidden=false;
   box.innerHTML='<strong>최근 예약 완료</strong>'+items.slice(0,1).map(x=>
-    `<span>${x.room}${x.compact?' 컴팩트룸':''} ${formatDate(x.date)} 입실 예약 완료 <small>(${formatDate(x.bookedOn)} 예약)</small></span>`
+    `<span>${x.room}${x.compact?' 컴팩트룸':''} ${formatDate(x.date)} 입실 예약 완료</span>`
   ).join('');
 }
 
@@ -342,11 +342,19 @@ function openVacancyCalendar(key, scroll=true){
   [calendarYear,calendarMonth]=selectInitialCalendarMonth(room);
   document.querySelectorAll('.calendar-type-btn').forEach(btn=>{
     btn.classList.toggle('active',btn.dataset.room===key);
+    btn.setAttribute('aria-expanded',String(btn.dataset.room===key));
   });
   const panel=document.getElementById('vacancyCalendarPanel');
   panel.hidden=false;
   renderVacancyCalendar();
   if(scroll) setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'start'}),40);
+}
+function closeVacancyCalendar(){
+  document.getElementById('vacancyCalendarPanel').hidden=true;
+  document.querySelectorAll('.calendar-type-btn').forEach(btn=>{
+    btn.classList.remove('active');
+    btn.setAttribute('aria-expanded','false');
+  });
 }
 function changeCalendarMonth(delta){
   calendarMonth+=delta;
@@ -461,7 +469,6 @@ function renderVacancyCalendar(){
 
 document.addEventListener("DOMContentLoaded",()=>{
   renderAvailability();
-  openVacancyCalendar("standard",false);
   // 페이지를 열어 둔 경우에도 예약 완료·룸투어 표시가 만료되면 갱신합니다.
   const scheduleSnapshot=()=>Object.values(ROOM_AVAILABILITY).map(room=>
     activeBookedEvents(room).map(e=>e.date).join(',')+';'+
@@ -1015,13 +1022,14 @@ document.addEventListener("DOMContentLoaded",()=>{
 @media(max-width:700px){.advance-booking-body{font-size:12.5px;line-height:1.6}}
 </style>
 <style id="vacancy-compact-calendar-update">
-.recent-bookings[hidden]{display:none!important}
+.recent-bookings[hidden],#vacancyCalendarPanel[hidden]{display:none!important}
 .recent-bookings small{display:inline;font-size:.9em;color:#526f87;font-weight:500}
 .vacancy-legend-collapse,.vacancy-inquiry-collapse{margin:8px 0;padding:8px 10px;border:1px solid #dce6de;border-radius:9px;background:#fbfdfb;color:#345c4c;font-size:12px}
 .vacancy-legend-collapse>summary,.vacancy-inquiry-collapse>summary{cursor:pointer;font-weight:750}
 .vacancy-inquiry-collapse .calendar-entry-guide{margin:8px 0 0!important;padding:0!important}
 #vacancy-calendar-area{scroll-margin-top:90px}
 #vacancy-calendar-area .calendar-main-title{margin:0 0 6px}
+#vacancy-calendar-area .calendar-type-hint{margin:0 0 7px;color:#526b59;font-size:12px;line-height:1.4;word-break:keep-all}
 #vacancy-calendar-area .calendar-type-switch{margin-top:5px}
 #vacancy-calendar-area .vacancy-calendar-panel{scroll-margin-top:90px}
 #room-details>#roomSectionTitle{margin-top:16px}
@@ -1077,11 +1085,12 @@ if(new URLSearchParams(location.search).get('from')==='inquiry'){
 
 <section class="details" id="room-details">
 <div id="vacancy-calendar-area"><h3 class="calendar-main-title">공실 캘린더</h3>
+<p class="calendar-type-hint">원하시는 객실 타입을 누르면 해당 공실 캘린더가 펼쳐집니다.</p>
 <div class="calendar-type-switch" aria-label="객실 타입별 공실 캘린더">
-  <button type="button" class="calendar-type-btn" data-room="standard">스탠다드</button>
-  <button type="button" class="calendar-type-btn" data-room="deluxe">디럭스</button>
-  <button type="button" class="calendar-type-btn" data-room="suite1">스위트 1</button>
-  <button type="button" class="calendar-type-btn" data-room="suite2">스위트 2</button>
+  <button type="button" class="calendar-type-btn" aria-expanded="false" aria-controls="vacancyCalendarPanel" data-room="standard">스탠다드</button>
+  <button type="button" class="calendar-type-btn" aria-expanded="false" aria-controls="vacancyCalendarPanel" data-room="deluxe">디럭스</button>
+  <button type="button" class="calendar-type-btn" aria-expanded="false" aria-controls="vacancyCalendarPanel" data-room="suite1">스위트 1</button>
+  <button type="button" class="calendar-type-btn" aria-expanded="false" aria-controls="vacancyCalendarPanel" data-room="suite2">스위트 2</button>
 </div>
 
 <div class="vacancy-calendar-panel" id="vacancyCalendarPanel" hidden>
@@ -1090,7 +1099,7 @@ if(new URLSearchParams(location.search).get('from')==='inquiry'){
       <strong id="calendarRoomTitle">공실 캘린더</strong>
       <small>입실 가능일과 예약 현황을 월별로 확인하세요.</small>
     </div>
-    <button type="button" class="calendar-close-btn" onclick="document.getElementById('vacancyCalendarPanel').hidden=true">닫기</button>
+    <button type="button" class="calendar-close-btn" onclick="closeVacancyCalendar()">닫기</button>
   </div>
   <div class="calendar-nav">
     <button type="button" onclick="changeCalendarMonth(-1)" aria-label="이전 달">‹</button>
