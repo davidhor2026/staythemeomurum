@@ -1960,7 +1960,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
  // 새 소식 직접 설정: null 대신 {lines:['첫째 줄','둘째 줄','셋째 줄'], href:'availability.html'} 입력.
  // 링크가 필요 없으면 href 생략. null로 되돌리면 자동 문구 사용.
- var messages=[{lines:['스탠다드룸 1실','12월 공실 예정'],href:'availability.html'},{lines:['12월 24일 이후','공실 예정'],href:'availability.html'},{lines:['1월 입주','예약 접수 중'],href:'availability.html'}];
+ var messages=[{lines:['스탠다드룸 1실','12월 예약 가능'],href:'availability.html'},{lines:['12월 24일 이후','예약 가능'],href:'availability.html'},{lines:['1월 입주','예약 접수 중'],href:'availability.html'}];
  var link=document.querySelector('#staySantaVacancy .stay-santa-flight');
  function sync(index){
   var message=messages[index%messages.length];
