@@ -287,13 +287,13 @@ function renderRecentBookings(){
   if(!box) return;
   const items=[];
   Object.values(ROOM_AVAILABILITY).forEach(room=>{
-    activeBookedEvents(room).forEach(e=>items.push({room:room.name,date:e.date,recentOn:e.recentOn||e.bookedOn||'',bookingOrder:e.bookingOrder||0,compact:room.compactBookedDates.includes(e.date)}));
+    activeBookedEvents(room).filter(e=>e.bookedOn&&e.bookedOn<=kstTodayISO()).forEach(e=>items.push({room:room.name,date:e.date,bookedOn:e.bookedOn,bookingOrder:e.bookingOrder||0,compact:room.compactBookedDates.includes(e.date)}));
   });
-  items.sort((a,b)=>b.recentOn.localeCompare(a.recentOn) || b.bookingOrder-a.bookingOrder || b.date.localeCompare(a.date));
+  items.sort((a,b)=>b.bookedOn.localeCompare(a.bookedOn) || b.bookingOrder-a.bookingOrder || b.date.localeCompare(a.date));
   if(!items.length){ box.hidden=true; box.innerHTML=''; return; }
   box.hidden=false;
-  box.innerHTML='<strong>최근 예약 완료</strong>'+items.slice(0,3).map(x=>
-    `<span>${x.room}${x.compact?' 컴팩트룸':''} ${formatDate(x.date)} 예약 완료</span>`
+  box.innerHTML='<strong>최근 예약 완료</strong>'+items.slice(0,1).map(x=>
+    `<span>${x.room}${x.compact?' 컴팩트룸':''} ${formatDate(x.date)} 입실 예약 완료 <small>(${formatDate(x.bookedOn)} 예약)</small></span>`
   ).join('');
 }
 
@@ -336,7 +336,7 @@ function selectInitialCalendarMonth(room){
   const [y,m]=today.split('-').map(Number);
   return [y,m];
 }
-function openVacancyCalendar(key){
+function openVacancyCalendar(key, scroll=true){
   calendarRoomKey=key;
   const room=ROOM_AVAILABILITY[key];
   [calendarYear,calendarMonth]=selectInitialCalendarMonth(room);
@@ -346,7 +346,7 @@ function openVacancyCalendar(key){
   const panel=document.getElementById('vacancyCalendarPanel');
   panel.hidden=false;
   renderVacancyCalendar();
-  setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'start'}),40);
+  if(scroll) setTimeout(()=>panel.scrollIntoView({behavior:'smooth',block:'start'}),40);
 }
 function changeCalendarMonth(delta){
   calendarMonth+=delta;
@@ -461,6 +461,7 @@ function renderVacancyCalendar(){
 
 document.addEventListener("DOMContentLoaded",()=>{
   renderAvailability();
+  openVacancyCalendar("standard",false);
   // 페이지를 열어 둔 경우에도 예약 완료·룸투어 표시가 만료되면 갱신합니다.
   const scheduleSnapshot=()=>Object.values(ROOM_AVAILABILITY).map(room=>
     activeBookedEvents(room).map(e=>e.date).join(',')+';'+
@@ -1013,6 +1014,23 @@ document.addEventListener("DOMContentLoaded",()=>{
 .advance-booking-body{padding:0 12px 12px;font-size:13px;line-height:1.65}
 @media(max-width:700px){.advance-booking-body{font-size:12.5px;line-height:1.6}}
 </style>
+<style id="vacancy-compact-calendar-update">
+.recent-bookings[hidden]{display:none!important}
+.recent-bookings small{display:inline;font-size:.9em;color:#526f87;font-weight:500}
+.vacancy-legend-collapse,.vacancy-inquiry-collapse{margin:8px 0;padding:8px 10px;border:1px solid #dce6de;border-radius:9px;background:#fbfdfb;color:#345c4c;font-size:12px}
+.vacancy-legend-collapse>summary,.vacancy-inquiry-collapse>summary{cursor:pointer;font-weight:750}
+.vacancy-inquiry-collapse .calendar-entry-guide{margin:8px 0 0!important;padding:0!important}
+#vacancy-calendar-area{scroll-margin-top:90px}
+#vacancy-calendar-area .calendar-main-title{margin:0 0 6px}
+#vacancy-calendar-area .calendar-type-switch{margin-top:5px}
+#vacancy-calendar-area .vacancy-calendar-panel{scroll-margin-top:90px}
+#room-details>#roomSectionTitle{margin-top:16px}
+#vacancyReserveFloat{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:80;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 12px;border:1px solid #ffffff80;border-radius:24px;background:#345c4c;color:#fff;text-decoration:none;font-size:13px;font-weight:750;box-shadow:0 3px 12px #152f2850;white-space:nowrap}
+#vacancyReserveFloat[hidden]{display:none!important}
+#vacancyReserveFloat:focus-visible{outline:2px solid #c59b42;outline-offset:2px}
+.page{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:700px){#vacancyReserveFloat{right:9px;bottom:calc(9px + env(safe-area-inset-bottom,0px));padding:7px 10px;font-size:12px}}
+</style>
 </head><body><div id="inquiryReturnBar" style="display:none;position:sticky;top:0;z-index:9999;background:#eaf3ea;border-bottom:1px solid #bad4bf;padding:10px 14px;text-align:center;box-shadow:0 2px 8px #0001"><button type="button" onclick="returnToInquiry()" style="background:#205c3b;color:white;border:0;border-radius:9px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;width:min(100%,500px)">← 입주·예약 신청 안내로 돌아가기</button><div style="font-size:12px;color:#4a6451;margin-top:5px">이 창을 닫고 작성 중이던 문의 양식으로 돌아갑니다.</div></div><script>
 function returnToInquiry(){
   window.close();
@@ -1044,29 +1062,21 @@ if(new URLSearchParams(location.search).get('from')==='inquiry'){
    <div class="sum" data-sum="suite1"></div>
    <div class="sum" data-sum="suite2"></div>
  </div>
- <p style="margin:9px 2px 5px;font-size:12px;line-height:1.55;color:#365b45;word-break:keep-all">※ 위 날짜는 객실 유형별 가장 빠른 입주 예정일입니다. 추가 예약 가능 일정은 <a href="#room-details" style="color:inherit;font-weight:700;text-decoration:underline">아래 공실 캘린더</a>를 확인해 주세요.</p>
+ <p style="margin:9px 2px 5px;font-size:12px;line-height:1.55;color:#365b45;word-break:keep-all">※ 위 날짜는 객실 유형별 가장 빠른 입주 예정일입니다. 추가 예약 가능 일정은 <a href="#vacancy-calendar-area" style="color:inherit;font-weight:700;text-decoration:underline">아래 공실 캘린더</a>를 확인해 주세요.</p>
  <div class="recent-bookings" id="recentBookings" hidden></div>
- <p style="font-size:13px;color:#526359;margin:8px 0">희망 입실일이 정해졌다면 미리 예약 가능 여부를 확인하세요. 룸투어 신청만으로 객실이 확보되지는 않습니다.</p>
- <a href="inquiry.html" style="display:inline-block;background:#345c4c;color:#fff;padding:10px 16px;border-radius:9px;text-decoration:none;font-weight:700">입실 예약 신청하기</a>
- <div class="vacancy-color-legend">
+ <details class="vacancy-legend-collapse"><summary>공실 상태별 색상 안내</summary><div class="vacancy-color-legend">
 <span><i class="legend-dot legend-green"></i><span id="greenLegendText"></span></span>
 <span><i class="legend-dot legend-orange"></i><span id="orangeLegendText"></span></span>
 <span><i class="legend-dot legend-mustard"></i><span>황금색 = 사전 예약 가능 (환불 조건 별도 협의) / 공실 예정 (퇴실 여부 미확정)</span></span>
 <span><i class="legend-dot legend-blue"></i><span id="blueLegendText"></span></span>
 
 <span><i class="legend-dot legend-gray"></i><span id="grayLegendText"></span></span>
-</div><p class="notice" id="scheduleNotice"></p>
+</div></details><p class="notice" id="scheduleNotice"></p>
 </section>
 
 
 <section class="details" id="room-details">
- <p class="calendar-entry-guide"><strong>입주 문의 안내</strong><br><b style="color:#bd8a12">사전 예약</b>과 <b style="color:#e56d0a">일반 예약</b>은 모두 예약이 가능하며, 입주까지 남은 기간에 따라 계약금 취소·환불 조건이 다릅니다. 퇴실 여부가 미확정된 객실은 사전 문의가 가능합니다.<br>캘린더의 <b>입주문의</b>를 누르면 문자 앱으로 연결됩니다. 예약 가능 여부는 상담 후 확인됩니다.<br>룸투어는 객실 예약과 별개이며, 룸투어 예정 객실도 입주 문의가 가능합니다.</p>
- <h3 id="roomSectionTitle"></h3>
- <div class="roomrow"><div class="roomicon">🛏</div><div><h4>스탠다드룸</h4><div data-detail="standard"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('standard')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#standard"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
- <div class="roomrow"><div class="roomicon">🛏</div><div><h4>디럭스룸</h4><div data-detail="deluxe"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('deluxe')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#deluxe"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
- <div class="roomrow"><div class="roomicon">🛋</div><div><h4>스위트룸 1</h4><div data-detail="suite1"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('suite1')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#suite1"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
- <div class="roomrow"><div class="roomicon">🛋</div><div><h4>스위트룸 2</h4><div data-detail="suite2"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('suite2')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#suite2"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
-
+<div id="vacancy-calendar-area"><h3 class="calendar-main-title">공실 캘린더</h3>
 <div class="calendar-type-switch" aria-label="객실 타입별 공실 캘린더">
   <button type="button" class="calendar-type-btn" data-room="standard">스탠다드</button>
   <button type="button" class="calendar-type-btn" data-room="deluxe">디럭스</button>
@@ -1082,7 +1092,6 @@ if(new URLSearchParams(location.search).get('from')==='inquiry'){
     </div>
     <button type="button" class="calendar-close-btn" onclick="document.getElementById('vacancyCalendarPanel').hidden=true">닫기</button>
   </div>
-  <p class="calendar-booking-guide" role="note"><strong>입주 문의 안내</strong><br><b style="color:#bd8a12">사전 예약</b>과 <b style="color:#e56d0a">일반 예약</b>은 모두 예약이 가능하며, 입주까지 남은 기간에 따라 계약금 취소·환불 조건이 다릅니다. 퇴실 여부가 미확정된 객실은 사전 문의가 가능합니다.<br>캘린더의 <b>입주문의</b>를 누르면 문자 앱으로 연결됩니다. 예약 가능 여부는 상담 후 확인됩니다.</p>
   <div class="calendar-nav">
     <button type="button" onclick="changeCalendarMonth(-1)" aria-label="이전 달">‹</button>
     <strong id="calendarMonthLabel"></strong>
@@ -1091,6 +1100,16 @@ if(new URLSearchParams(location.search).get('from')==='inquiry'){
   <div class="calendar-grid" id="calendarGrid"></div>
   <div class="calendar-room-note" id="calendarRoomNote"></div>
 </div>
+</div>
+<details class="vacancy-inquiry-collapse"><summary>입주 문의 안내</summary> <p class="calendar-entry-guide"><b style="color:#bd8a12">사전 예약</b>과 <b style="color:#e56d0a">일반 예약</b>은 모두 예약이 가능하며, 입주까지 남은 기간에 따라 계약금 취소·환불 조건이 다릅니다. 퇴실 여부가 미확정된 객실은 사전 문의가 가능합니다.<br>캘린더의 <b>입주문의</b>를 누르면 문자 앱으로 연결됩니다. 예약 가능 여부는 상담 후 확인됩니다.<br>룸투어는 객실 예약과 별개이며, 룸투어 예정 객실도 입주 문의가 가능합니다.</p></details>
+
+
+ <h3 id="roomSectionTitle"></h3>
+ <div class="roomrow"><div class="roomicon">🛏</div><div><h4>스탠다드룸</h4><div data-detail="standard"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('standard')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#standard"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
+ <div class="roomrow"><div class="roomicon">🛏</div><div><h4>디럭스룸</h4><div data-detail="deluxe"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('deluxe')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#deluxe"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
+ <div class="roomrow"><div class="roomicon">🛋</div><div><h4>스위트룸 1</h4><div data-detail="suite1"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('suite1')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#suite1"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
+ <div class="roomrow"><div class="roomicon">🛋</div><div><h4>스위트룸 2</h4><div data-detail="suite2"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('suite2')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#suite2"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
+
 </section>
 
 <section id="refund-calculator" class="refund-panel" aria-label="계약금 취소 규정 및 환불계산기">
@@ -1306,4 +1325,6 @@ if(new URLSearchParams(location.search).get('inquiry')==='1')openGeneralInquiry(
 
 <link rel="stylesheet" href="stay-music.css?v=20261122a">
 <script defer src="stay-music.js?v=20261122a"></script>
+<a id="vacancyReserveFloat" href="inquiry.html" aria-label="입실 예약 신청하기"><span aria-hidden="true">✓</span> 입실 예약</a>
+<script>if(new URLSearchParams(location.search).get("from")==="inquiry")document.getElementById("vacancyReserveFloat").hidden=true;</script>
 </body></html>
