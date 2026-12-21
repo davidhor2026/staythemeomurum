@@ -861,7 +861,9 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
 @media(min-width:701px){.stay-recruitment-link{width:140px;height:38px;right:4%;top:60%}}
 @media(prefers-reduced-motion:reduce){.stay-recruitment-link{animation:none}}
 </style>
-</head>
+<style id="stay-booking-guide-style">
+#stayBookingGuide{box-sizing:border-box;max-width:760px;margin:18px auto;padding:18px;border:1px solid #d9e3dc;border-radius:16px;background:#fff;color:#263b30;text-align:left;line-height:1.5;box-shadow:0 4px 16px #233b2910}#stayBookingGuide[hidden],#sbgRecent[hidden],#sbgToast[hidden]{display:none!important}.sbg-kicker{font-size:12px;font-weight:700;color:#57715e}#stayBookingGuide h2{font-size:clamp(18px,4.5vw,24px);margin:6px 0;color:#234d38}#stayBookingGuide p{margin:8px 0;font-size:13px}#sbgRooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.sbg-room{border:1px solid #e4e8e4;border-radius:10px;padding:10px;min-width:0}.sbg-room strong,.sbg-room span,.sbg-room small{display:block}.sbg-room strong{font-size:14px}.sbg-room span{font-size:14px;font-weight:800;color:#a65312}.sbg-room[data-state=now] span{color:#22743c}.sbg-room[data-state=tentative] span{color:#86631a}.sbg-room[data-state=none] span{color:#6b706d}.sbg-room small{font-size:12px;color:#526359}#sbgRecent{padding:10px 12px;background:#f1f6fb;border-radius:10px;color:#245b89;font-size:13px}#sbgRecentList div{margin-top:4px}#stayBookingGuide .sbg-note{font-size:12px;color:#626b65}.sbg-primary,#sbgBar a{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:9px;padding:11px;background:#345c4c;color:white}#sbgBar{display:none}#sbgToast{position:fixed;right:14px;bottom:20px;z-index:90;max-width:min(330px,calc(100vw - 28px));box-sizing:border-box;background:#fff;border:1px solid #c8d9e8;border-radius:12px;padding:10px 36px 10px 12px;color:#245b89;box-shadow:0 4px 18px #0002;font-size:13px}#sbgToast button{position:absolute;right:6px;top:5px;border:0;background:transparent;color:#526359;font-size:22px;cursor:pointer}#sbgToast strong,#sbgToast span{display:block}@media(max-width:767px){#stayBookingGuide{margin:12px 10px;padding:14px}body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}#sbgBar{display:block;position:fixed;bottom:0;left:0;right:0;z-index:95;background:#fff;border-top:1px solid #d9e3dc;padding:7px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -3px 14px #0001}#sbgBar p{text-align:center;font-size:12px;margin:0 0 5px;color:#345c4c}#sbgBar div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#sbgBar a{font-size:14px;padding:10px 4px}#sbgBar a:first-child{background:#fff;color:#345c4c;border:1px solid #345c4c}#sbgToast{bottom:calc(92px + env(safe-area-inset-bottom))}}
+</style></head>
 <body>
 <header class="home-header">
 <div class="home-sns-links" aria-label="스테이The머무름 SNS 바로가기">
@@ -978,6 +980,16 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
 <a href="international.html">English</a>
 <a href="index.html#contact">문의</a>
 </nav>
+<section id="stayBookingGuide" aria-label="입실 예약 현황" hidden>
+  <div class="sbg-kicker">스테이The머무름 · 입실 예약 현황</div>
+  <h2>공부에 집중할 공간, 미리 확보하세요.</h2>
+  <p id="sbgSummary"></p><div id="sbgRooms"></div>
+  <div id="sbgRecent" hidden><strong>최근 예약 완료 소식</strong><div id="sbgRecentList"></div></div>
+  <p id="sbgExam">학원 개강과 시험 준비에 맞춰 입실 일정을 미리 계획하세요.</p>
+  <p class="sbg-note">룸투어 신청만으로 객실이 확보되지는 않습니다. 계약금 입금 확인 순으로 예약이 확정됩니다.</p>
+  <a class="sbg-primary" href="availability.html">예약 가능한 객실 확인하기 →</a>
+</section>
+
 <div aria-label="방문자수" class="visitor-counter" id="visitorCounter">
 <span class="visitor-counter-label">방문현황</span>
 <span id="visitorLoadingText">방문현황 불러오는 중...</span>
@@ -2056,5 +2068,41 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script id="stay-recruitment-start">
 (function(){function start(){document.documentElement.classList.add("stay-recruitment-ready");}if(document.readyState==="complete"){start();}else{window.addEventListener("load",start,{once:true});}})();
 </script>
-</body>
+<aside id="sbgToast" hidden aria-label="최근 예약 소식"><button type="button" aria-label="예약 알림 닫기">×</button><strong>최근 예약 완료</strong><span></span></aside>
+<aside id="sbgBar" aria-label="입실 신청 바로가기"><p>원하는 입실일, 미리 확보하세요.</p><div><a href="tour.html">룸투어 신청</a><a href="inquiry.html">입실 예약 신청</a></div></aside>
+<script id="stay-booking-guide-script">
+(function(){
+ if(typeof VACANCY_MANAGER==='undefined')return;
+ const el=id=>document.getElementById(id), fmt=d=>Number(d.slice(5,7))+'월 '+Number(d.slice(8,10))+'일';
+ let recent=[], cursor=0, dismissed=false, hideTimer;
+ function render(){
+  const today=vacancyKstToday(), month=today.slice(0,7), next=new Date(Date.UTC(+today.slice(0,4),+today.slice(5,7),1)).toISOString().slice(0,7);
+  const rows=Object.entries(VACANCY_MANAGER);let immediate=0, confirmed=0;recent=[];
+  el('sbgRooms').replaceChildren();
+  rows.forEach(([key,room])=>{
+   const now=vacancyEffectiveNow(room), dates=vacancyFutureDates(room).sort(), eligible=dates.filter(d=>!vacancyIsAdvance(d,room)), future=dates.filter(d=>!vacancyIsTentative(d,room)), pending=dates.filter(d=>vacancyIsTentative(d,room));
+   immediate+=now;confirmed+=eligible.length;
+   const card=document.createElement('div');card.className='sbg-room';
+   const title=document.createElement('strong');title.textContent=room.name;
+   const status=document.createElement('span'), note=document.createElement('small');
+   if(now){card.dataset.state='now';status.textContent='즉시 입실 '+now+'실';note.textContent=eligible.length?'추가 예약 가능 '+eligible.length+'실':'';}
+   else if(eligible.length){card.dataset.state='available';status.textContent='예약 가능 '+eligible.length+'실';note.textContent='가장 빠른 입실 '+fmt(eligible[0]);}
+   else if(future.length){card.dataset.state='tentative';status.textContent='사전 예약 가능 '+future.length+'실';note.textContent='가장 빠른 입실 '+fmt(future[0]);}
+   else if(pending.length){card.dataset.state='tentative';status.textContent='공실 예정 (미확정)';note.textContent=fmt(pending[0])+' 예정';}
+   else{card.dataset.state='none';status.textContent='현재 만실';note.textContent='입실 일정 문의';}
+   card.append(title,status,note);el('sbgRooms').append(card);
+   (room.bookedDates||[]).forEach(raw=>{const b=typeof raw==='string'?{date:raw}:raw;if(!b.date||Date.now()>=Date.parse(b.date+'T15:00:00+09:00')||!b.bookedOn||b.bookedOn>today) return;recent.push({name:room.name+((room.compactBookedDates||[]).includes(b.date)?' 컴팩트룸':''),date:b.date,bookedOn:b.bookedOn,recentOn:b.recentOn||b.bookedOn,order:b.bookingOrder||0});});
+  });
+  recent.sort((a,b)=>b.recentOn.localeCompare(a.recentOn)||b.order-a.order||b.date.localeCompare(a.date));recent=recent.slice(0,3);
+  el('sbgSummary').textContent=(immediate?'현재 즉시 입실 '+immediate+'실':'현재 즉시 입실 가능한 객실 없음')+' · 40일 이내 확정 예약 가능 '+confirmed+'실';
+  el('sbgRecent').hidden=!recent.length;el('sbgRecentList').replaceChildren();recent.forEach(b=>{const row=document.createElement('div');row.textContent=b.name+' · '+fmt(b.date)+' 입실 예약 완료 ('+fmt(b.bookedOn)+' 예약)';el('sbgRecentList').append(row);});
+  const exams=(window.EXAM_HOME_DATA?.countdowns||[]).filter(x=>x.date>=today&&/필기시험/.test(x.title)).sort((a,b)=>a.date.localeCompare(b.date));
+  el('sbgExam').textContent=exams.length?exams[0].category+' '+fmt(exams[0].date)+' '+exams[0].title+' · 학원 개강과 시험 준비에 맞춰 입실 일정을 미리 계획하세요.':'학원 개강과 시험 준비에 맞춰 입실 일정을 미리 계획하세요.';
+  el('stayBookingGuide').hidden=false;
+ }
+ function toast(){if(dismissed||!recent.length||document.hidden)return;const b=recent[cursor++%recent.length];el('sbgToast').querySelector('span').textContent=b.name+' · '+fmt(b.date)+' 입실 ('+fmt(b.bookedOn)+' 예약)';el('sbgToast').hidden=false;clearTimeout(hideTimer);hideTimer=setTimeout(()=>el('sbgToast').hidden=true,5000);}
+ el('sbgToast').querySelector('button').addEventListener('click',()=>{dismissed=true;el('sbgToast').hidden=true;});
+ render();setInterval(render,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});setTimeout(toast,8000);setInterval(toast,18000);
+})();
+</script></body>
 </html>

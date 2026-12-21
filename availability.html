@@ -292,7 +292,7 @@ function renderRecentBookings(){
   items.sort((a,b)=>b.recentOn.localeCompare(a.recentOn) || b.bookingOrder-a.bookingOrder || b.date.localeCompare(a.date));
   if(!items.length){ box.hidden=true; box.innerHTML=''; return; }
   box.hidden=false;
-  box.innerHTML='<strong>최근 예약 완료</strong>'+items.slice(0,1).map(x=>
+  box.innerHTML='<strong>최근 예약 완료</strong>'+items.slice(0,3).map(x=>
     `<span>${x.room}${x.compact?' 컴팩트룸':''} ${formatDate(x.date)} 예약 완료</span>`
   ).join('');
 }
@@ -1046,6 +1046,8 @@ if(new URLSearchParams(location.search).get('from')==='inquiry'){
  </div>
  <p style="margin:9px 2px 5px;font-size:12px;line-height:1.55;color:#365b45;word-break:keep-all">※ 위 날짜는 객실 유형별 가장 빠른 입주 예정일입니다. 추가 예약 가능 일정은 <a href="#room-details" style="color:inherit;font-weight:700;text-decoration:underline">아래 공실 캘린더</a>를 확인해 주세요.</p>
  <div class="recent-bookings" id="recentBookings" hidden></div>
+ <p style="font-size:13px;color:#526359;margin:8px 0">희망 입실일이 정해졌다면 미리 예약 가능 여부를 확인하세요. 룸투어 신청만으로 객실이 확보되지는 않습니다.</p>
+ <a href="inquiry.html" style="display:inline-block;background:#345c4c;color:#fff;padding:10px 16px;border-radius:9px;text-decoration:none;font-weight:700">입실 예약 신청하기</a>
  <div class="vacancy-color-legend">
 <span><i class="legend-dot legend-green"></i><span id="greenLegendText"></span></span>
 <span><i class="legend-dot legend-orange"></i><span id="orangeLegendText"></span></span>
