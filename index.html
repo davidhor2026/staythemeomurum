@@ -2108,10 +2108,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   el('sbgRooms').replaceChildren();
   rows.forEach(([key,room])=>{
    const now=vacancyEffectiveNow(room), dates=vacancyFutureDates(room).sort(), eligible=dates.filter(d=>!vacancyIsAdvance(d,room)&&!vacancyIsTentative(d,room)), future=dates.filter(d=>!vacancyIsTentative(d,room)), pending=dates.filter(d=>vacancyIsTentative(d,room));
-   if(now>0)bannerItems.push(room.name+' '+now+'실 · 즉시 입실 가능');
+   if(now>0)bannerItems.push(room.name+' · 즉시 입실 가능');
    const eligibleByDate=new Map();
    eligible.forEach(date=>eligibleByDate.set(date,(eligibleByDate.get(date)||0)+1));
-   eligibleByDate.forEach((count,date)=>bannerItems.push(room.name+' '+count+'실 · '+fmt(date)+' 입실 가능'));
+   eligibleByDate.forEach((count,date)=>bannerItems.push(room.name+' · '+fmt(date)+' 입실 가능'));
    const card=document.createElement('div');card.className='sbg-room';
    const title=document.createElement('strong');title.textContent=room.name;
    const status=document.createElement('span'), note=document.createElement('small');
