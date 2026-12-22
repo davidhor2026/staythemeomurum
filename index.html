@@ -911,10 +911,12 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
     height:24px!important;
     min-width:0!important;
     padding:1px 2px!important;
-    border:none!important;
-    box-shadow:none!important;
-    border-radius:6px!important;
-    background:transparent!important;
+    border:1px solid #91b59d!important;
+    box-shadow:0 1px 3px rgba(33,86,56,.13)!important;
+    border-radius:8px!important;
+    background:#e3f2e7!important;
+    color:#205538!important;
+    box-sizing:border-box!important;
     backdrop-filter:none!important;
     -webkit-backdrop-filter:none!important;
     flex-direction:row!important;
@@ -922,8 +924,9 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
     transform:none!important;
     justify-self:stretch;
   }
-  .home-header+nav>#stayScrollCue .stay-scroll-cue__text{font-size:9px!important;}
-  .home-header+nav>#stayScrollCue .stay-scroll-cue__arrow{font-size:15px!important;}
+  .home-header+nav>#stayScrollCue .stay-scroll-cue__text{font-size:clamp(9px,2.7vw,11px)!important;font-weight:800!important;}
+  .home-header+nav>#stayScrollCue .stay-scroll-cue__arrow{font-size:16px!important;font-weight:800!important;}
+  .home-header+nav>#stayScrollCue.is-visible{opacity:1!important;}
 }
 @media (max-width:700px) and (orientation:portrait) and (max-height:640px){
   .home-header>#sbgBanner{min-height:24px!important;padding-block:2px!important;}
