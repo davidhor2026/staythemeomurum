@@ -1053,14 +1053,18 @@ document.addEventListener("DOMContentLoaded",()=>{
 .refund-panel .delay-waiver>div{padding:5px 12px 12px}
 @media(max-width:380px){.refund-panel .delay-waiver>summary{padding:9px 8px;gap:6px}.delay-waiver-action{padding:8px 7px}}
 </style>
-</head><body><div id="inquiryReturnBar" style="display:none;position:sticky;top:0;z-index:9999;background:#eaf3ea;border-bottom:1px solid #bad4bf;padding:10px 14px;text-align:center;box-shadow:0 2px 8px #0001"><button type="button" onclick="returnToInquiry()" style="background:#205c3b;color:white;border:0;border-radius:9px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;width:min(100%,500px)">← 입주·예약 신청 안내로 돌아가기</button><div style="font-size:12px;color:#4a6451;margin-top:5px">이 창을 닫고 작성 중이던 문의 양식으로 돌아갑니다.</div></div><script>
+</head><body><div id="inquiryReturnBar" style="display:none;position:sticky;top:0;z-index:9999;background:#eaf3ea;border-bottom:1px solid #bad4bf;padding:10px 14px;text-align:center;box-shadow:0 2px 8px #0001"><button type="button" id="returnToFormButton" onclick="returnToInquiry()" style="background:#205c3b;color:white;border:0;border-radius:9px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;width:min(100%,500px)">← 입주·예약 신청 안내로 돌아가기</button><div style="font-size:12px;color:#4a6451;margin-top:5px"><span id="returnToFormHint">이 창을 닫고 작성 중이던 문의 양식으로 돌아갑니다.</span></div></div><script>
+const vacancyReturnFrom = new URLSearchParams(location.search).get('from');
 function returnToInquiry(){
   window.close();
-  // If the browser blocks closing this tab, provide a same-tab fallback.
-  setTimeout(function(){location.href='inquiry.html';},200);
+  // Do not navigate away from the original form or create a second empty form.
+  setTimeout(function(){document.getElementById('returnToFormHint').textContent='창이 닫히지 않으면 이 탭을 닫고 기존 신청 양식 탭으로 돌아가 주세요.';},200);
 }
-if(new URLSearchParams(location.search).get('from')==='inquiry'){
- document.addEventListener('DOMContentLoaded',function(){document.getElementById('inquiryReturnBar').style.display='block';});
+if(vacancyReturnFrom==='inquiry'||vacancyReturnFrom==='tour'){
+ document.addEventListener('DOMContentLoaded',function(){
+  if(vacancyReturnFrom==='tour')document.getElementById('returnToFormButton').textContent='← 룸투어 신청으로 돌아가기';
+  document.getElementById('inquiryReturnBar').style.display='block';
+ });
 }
 </script><div class="page">
 <section class="brand">
