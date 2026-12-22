@@ -9,7 +9,7 @@ state.volume=Number.isFinite(Number(saved.volume))?Math.max(0,Math.min(1,Number(
 }}catch(e){}
 var root=document.createElement('div');root.id='stay-bgm';root.setAttribute('role','group');root.setAttribute('aria-label','홈페이지 배경음악');
 root.innerHTML='<button id="stay-bgm-toggle" type="button" aria-label="배경음악 재생">♫ 음악 듣기</button>';
-var audio=document.createElement('audio');audio.src='christmas-piano-bgm.mp3';audio.preload='auto';audio.loop=true;audio.volume=state.volume;
+var audio=document.createElement('audio');audio.src='christmas-three-track-bgm.mp3';audio.preload='auto';audio.loop=true;audio.volume=state.volume;
 root.appendChild(audio);
 // Put the control inside the existing representative hero/header, never above it.
 var hero=document.querySelector('header.home-header, header.sub-header, header.exam-header, header.quiz-hero, main header.hero, header.hero, main > header, body > header');
