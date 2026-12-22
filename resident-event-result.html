@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>추첨 결과</title><style>
 body{margin:0;background:#f7f3ee;color:#2f2a26;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:680px;margin:0 auto;padding:40px 18px}.card{background:#fff;border-radius:22px;padding:30px;box-shadow:0 8px 30px rgba(0,0,0,.06);text-align:center}h1{font-size:25px;margin:0 0 14px}p{line-height:1.7;color:#6f655d}.btn{display:inline-block;margin-top:12px;padding:13px 18px;border-radius:12px;background:#5f493d;color:#fff;text-decoration:none;font-weight:800}.notice{padding:14px;border-radius:14px;background:#f6efe8;color:#6f655d;margin-top:14px}
-</style><script>document.write('<script src="resident-event-config.js?v='+Date.now()+'"><\/script>')</script><script>document.write('<script src="resident-event-api.js?v='+Date.now()+'"><\/script>')</script></head><body><main class="wrap"><section class="card"><h1 id="title">추첨 결과</h1><div id="content"><p>결과를 확인하는 중입니다.</p></div><a class="btn" href="resident-event-user.html">이벤트 페이지로 돌아가기</a></section></main><script>
+</style><script>document.write('<script src="resident-event-config.js?v='+Date.now()+'"><\/script>')</script><script>document.write('<script src="resident-event-api.js?v='+Date.now()+'"><\/script>')</script><script src="resident-event-presets.js?v=20261222b"></script><script src="resident-event-history.js?v=20261222b"></script></head><body><main class="wrap"><section class="card"><h1 id="title">추첨 결과</h1><div id="content"><p>결과를 확인하는 중입니다.</p></div><a class="btn" id="backToEvent" href="resident-event-user.html">이벤트 페이지로 돌아가기</a></section></main><script>
 (async function(){
   try {
     const server = await StayEventApi.getPublicConfig();
@@ -10,15 +10,17 @@ body{margin:0;background:#f7f3ee;color:#2f2a26;font-family:-apple-system,BlinkMa
     document.body.innerHTML = '<main style="max-width:650px;margin:48px auto;padding:24px;font-family:sans-serif"><h2>이벤트 정보를 불러오지 못했습니다.</h2><p>잘못된 이벤트로 응모하지 않도록 화면을 중단했습니다. 잠시 후 새로고침해 주세요.</p><a href="index.html">홈으로 돌아가기</a></main>';
     return;
   }
-(function(){
- const C=Object.assign({eventId:'movie-ticket-202608',eventTitle:'입주자 이벤트'},window.STAY_EVENT_PUBLIC_CONFIG||{});
+(async function(){
+ const requested=new URLSearchParams(location.search).get('eventId');
+ let chosen=window.STAY_EVENT_PUBLIC_CONFIG;
+ if(requested){document.getElementById('backToEvent').href='resident-event.html#past';const archive=await StayEventHistory.read(chosen);const item=archive.find(e=>e.published&&e.eventId===requested);if(!item){document.getElementById('content').textContent='공개된 지난 이벤트 결과가 없습니다.';return;}chosen=item;}
+ const C=Object.assign({eventId:'movie-ticket-202608',eventTitle:'입주자 이벤트'},chosen||{});
  document.getElementById('title').textContent=(C.eventTitle||'입주자 이벤트')+' 추첨 결과';
  const box=document.getElementById('content');
- if(!window.StayEventApi||!StayEventApi.configured()){box.innerHTML='<div class="notice">추첨 결과 서버에 연결할 수 없습니다.</div>';return;}
- StayEventApi.getResult(C.eventId||'movie-ticket-202608').then(function(data){
-   if(data.resultUrl){ location.replace(data.resultUrl); return; }
-   box.innerHTML='<p><b>현재 공개된 추첨 결과가 없습니다.</b><br>응모 마감 후 원장님 확인을 거쳐 당첨자를 공개합니다.</p>';
- }).catch(function(err){box.innerHTML='<div class="notice">결과 확인 실패: '+String(err.message||err)+'</div>';});
+ if(!window.StayEventApi||!StayEventApi.configured()){box.textContent='추첨 결과 서버에 연결할 수 없습니다.';return;}
+ async function showResult(password){try{const data=await StayEventApi.getResult(C.eventId,password);if(data.resultUrl){location.replace(data.resultUrl);return;}box.textContent='현재 공개된 추첨 결과가 없습니다.';}catch(err){if(requested){note.textContent='비밀번호 또는 서버 상태를 확인해 주세요.';btn.disabled=false;}else box.textContent='결과 확인 실패: '+String(err.message||err);}}
+ let note,btn;
+ if(requested){box.replaceChildren();const p=document.createElement('p');p.textContent='지난 이벤트 당첨 결과는 입주자 비밀번호 확인 후 볼 수 있습니다.';const inp=document.createElement('input');inp.type='password';inp.inputMode='numeric';inp.placeholder='입주자 비밀번호';inp.autocomplete='off';inp.style.cssText='width:100%;box-sizing:border-box;padding:13px;border:1px solid #d9d0c7;border-radius:10px;font-size:16px;margin:8px 0';btn=document.createElement('button');btn.className='btn';btn.style.border='0';btn.textContent='추첨 결과 확인';note=document.createElement('p');note.setAttribute('aria-live','polite');btn.onclick=()=>{if(!inp.value.trim()){note.textContent='비밀번호를 입력해 주세요.';return;}btn.disabled=true;showResult(inp.value.trim())};inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!btn.disabled)btn.click()});box.append(p,inp,btn,note);}else showResult();
 })();
 })();
 </script></body></html>

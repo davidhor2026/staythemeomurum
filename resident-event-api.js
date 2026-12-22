@@ -45,13 +45,14 @@ window.StayEventApi = (function () {
     saveResult: function (eventId, resultUrl, adminPassword) {
       return call({ action: 'saveResult', eventId: eventId, resultUrl: resultUrl, adminPassword: adminPassword });
     },
-    getResult: function (eventId) {
-      return call({ action: 'getResult', eventId: eventId });
+    getResult: function (eventId, residentPassword) {
+      return call({ action: 'getResult', eventId: eventId, residentPassword: residentPassword });
     },
     count: function (eventId) { return call({ action:'count', eventId:eventId }); },
     publicList: function (eventId, residentPassword) { return call({ action:'publicList', eventId:eventId, residentPassword:residentPassword }); },
     verifyMine: function (eventId, room, name, residentPassword) { return call({action:'verifyMine',eventId:eventId,room:room,name:name,residentPassword:residentPassword}); },
     registerEvent: function (config, adminPassword) { return call({action:'registerEvent',eventId:config.eventId,start:config.start,end:config.end,status:config.status,prizeCount:config.prizeCount,prizeLabel:config.prizeLabel,adminPassword:adminPassword}); },
+    getEventHistory: function () { return call({action:'getEventHistory'}); },
     getPublicConfig: function () { return call({action:'getPublicConfig'}); },
     savePublicConfig: function (config, adminPassword) { return call({action:'savePublicConfig',configJson:JSON.stringify(config),adminPassword:adminPassword}); },
     ping: function () { return call({ action: 'ping' }); }
