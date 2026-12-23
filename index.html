@@ -1242,6 +1242,18 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
  #stayUpcomingCheer .stay-cheer-footnote{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){#stayUpcomingCheer .stay-cheer-landscape:before,#stayUpcomingCheer .stay-cheer-landscape:after{animation:none}}
+/* Temporary police congratulations: the existing winter artwork and snowfall remain unchanged. */
+#stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-heading{font-size:clamp(18px,3.2vw,34px)!important}
+#stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-message{font-weight:850!important;font-size:clamp(17px,3.1vw,30px)!important;color:#a82335!important}
+#stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-name{font-weight:850!important;font-size:clamp(19px,3vw,28px)!important;white-space:nowrap;margin:4px 0 0!important}
+#stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-card{padding-bottom:11px!important;grid-template-rows:auto auto!important}
+#stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-date{font-size:clamp(13px,2.15vw,21px)!important}
+#stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-footnote{font-weight:700}
+@media(max-width:700px){
+  #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-heading{font-size:clamp(16px,4.5vw,25px)!important}
+  #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-message{font-size:clamp(15px,4vw,22px)!important}
+  #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-name{font-size:clamp(17px,5vw,23px)!important}
+}
 </style>
 <div class="stay-cheer-panel">
   <div class="stay-cheer-snow" aria-hidden="true"><i style="--x:3%;--sz:15px;--dur:8s;--delay:-2s">❄</i><i style="--x:9%;--sz:10px;--dur:12s;--delay:-8s">❅</i><i style="--x:16%;--sz:19px;--dur:11s;--delay:-4s">❄</i><i style="--x:22%;--sz:12px;--dur:9s;--delay:-7s">❆</i><i style="--x:28%;--sz:16px;--dur:13s;--delay:-1s">❄</i><i style="--x:34%;--sz:11px;--dur:10s;--delay:-5s">❅</i><i style="--x:41%;--sz:20px;--dur:12s;--delay:-9s">❄</i><i style="--x:47%;--sz:13px;--dur:8s;--delay:-4s">❆</i><i style="--x:53%;--sz:16px;--dur:11s;--delay:-7s">❄</i><i style="--x:59%;--sz:11px;--dur:13s;--delay:-3s">❅</i><i style="--x:65%;--sz:19px;--dur:10s;--delay:-8s">❄</i><i style="--x:71%;--sz:13px;--dur:9s;--delay:-2s">❆</i><i style="--x:77%;--sz:17px;--dur:12s;--delay:-5s">❄</i><i style="--x:83%;--sz:11px;--dur:10s;--delay:-6s">❅</i><i style="--x:89%;--sz:20px;--dur:13s;--delay:-10s">❄</i><i style="--x:95%;--sz:14px;--dur:9s;--delay:-3s">❆</i><i style="--x:12%;--sz:8px;--dur:15s;--delay:-11s">❄</i><i style="--x:37%;--sz:9px;--dur:14s;--delay:-6s">❅</i><i style="--x:62%;--sz:8px;--dur:16s;--delay:-13s">❄</i><i style="--x:87%;--sz:9px;--dur:15s;--delay:-7s">❅</i></div>
@@ -1256,7 +1268,81 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
 /* The cheer banner reads the SAME exam countdown list as exam-schedule.html.
    Run after the shared data script at the bottom of this page has loaded. */
 (function(){
+  // KST fixed window, exactly 72 hours. No original full names are stored.
+  var policeStart=Date.parse('2026-12-23T18:00:00+09:00');
+  var policeEnd=Date.parse('2026-12-26T18:00:00+09:00');
+  var policeNames=['조○서','박○영','윤○인'];
+  var policeBanner=document.getElementById('stayUpcomingCheer');
+  var policeOriginalMarker=document.createComment('original exam cheer banner position');
+  policeBanner.parentNode.insertBefore(policeOriginalMarker,policeBanner);
+  var policeHeading=policeBanner.querySelector('.stay-cheer-heading');
+  var policeMessage=policeBanner.querySelector('.stay-cheer-message');
+  var policeFootnote=policeBanner.querySelector('.stay-cheer-footnote');
+  var policeOriginal={
+    heading:policeHeading.firstChild.nodeValue,
+    message:policeMessage.textContent,
+    footnote:policeFootnote.textContent,
+    label:policeBanner.getAttribute('aria-label')
+  };
+  var policeTimer;
+  function policeIsActive(){
+    var now=Date.now();
+    return now>=policeStart && now<policeEnd;
+  }
+  function applyPoliceCongrats(){
+    var active=policeIsActive();
+    var wasActive=policeBanner.getAttribute('data-police-congrats')==='true';
+    var root=document.getElementById('stayUpcomingCheerCards');
+    if(active){
+      // Keep the mobile header ticker, visitor counter and all booking data unchanged.
+      var booking=document.getElementById('stayBookingGuide');
+      var ticker=document.getElementById('sbgBanner');
+      var priorityAnchor=booking && ticker && ticker.parentNode===booking.parentNode ? ticker : booking;
+      if(priorityAnchor && policeBanner.nextElementSibling!==priorityAnchor){
+        priorityAnchor.parentNode.insertBefore(policeBanner,priorityAnchor);
+      }
+      policeBanner.hidden=false;
+      if(!wasActive){
+        policeBanner.setAttribute('data-police-congrats','true');
+        policeBanner.setAttribute('aria-label','2026년 제2차 순경 공채 최종 합격 축하');
+        policeHeading.firstChild.nodeValue='2026년 제2차 순경 공채 ';
+        policeMessage.textContent='최종 합격을 진심으로 축하합니다!';
+        policeFootnote.textContent='세 분의 새로운 출발과 멋진 경찰 생활을 응원합니다.';
+        root.replaceChildren();
+        root.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';
+        policeNames.forEach(function(name){
+          var card=document.createElement('div');card.className='stay-cheer-card';
+          var nameEl=document.createElement('div');nameEl.className='stay-cheer-name';nameEl.textContent=name;
+          var result=document.createElement('div');result.className='stay-cheer-date';result.textContent='최종 합격';
+          card.appendChild(nameEl);card.appendChild(result);root.appendChild(card);
+        });
+      }
+      return true;
+    }
+    if(wasActive){
+      policeBanner.removeAttribute('data-police-congrats');
+      policeBanner.setAttribute('aria-label',policeOriginal.label);
+      policeHeading.firstChild.nodeValue=policeOriginal.heading;
+      policeMessage.textContent=policeOriginal.message;
+      policeFootnote.textContent=policeOriginal.footnote;
+      root.replaceChildren();
+      root.style.removeProperty('grid-template-columns');
+      // Return to the exact original DOM position, not just a visual CSS order.
+      policeOriginalMarker.parentNode.insertBefore(policeBanner,policeOriginalMarker.nextSibling);
+    }
+    return false;
+  }
+  function syncPolicePeriod(){
+    clearTimeout(policeTimer);
+    var wasActive=policeBanner.getAttribute('data-police-congrats')==='true';
+    var active=applyPoliceCongrats();
+    if(!active && wasActive)renderCheerFromSharedData();
+    var now=Date.now();
+    var next=now<policeStart?policeStart:now<policeEnd?policeEnd:null;
+    if(next!==null)policeTimer=setTimeout(syncPolicePeriod,Math.max(1,next-now));
+  }
   function renderCheerFromSharedData(){
+    if(applyPoliceCongrats())return;
     var root=document.getElementById('stayUpcomingCheerCards');
     var banner=document.getElementById('stayUpcomingCheer');
     if(!root||!banner)return;
@@ -1294,9 +1380,17 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
     });
   }
   window.renderCheerFromSharedData=renderCheerFromSharedData;
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncPolicePeriod,{once:true});
+  else syncPolicePeriod();
+  // Recheck when a sleeping mobile browser resumes, including cached/back pages.
   window.addEventListener('pageshow',function(e){
+    syncPolicePeriod();
     if(e.persisted)renderCheerFromSharedData();
   });
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden)syncPolicePeriod();
+  });
+  window.addEventListener('focus',syncPolicePeriod);
 })();
 </script>
 </section>
@@ -1578,10 +1672,7 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
 <footer>
 <p>© <span id="year"></span> 스테이The머무름. All rights reserved.</p>
 <p>노량진 여성전용 고시원</p>
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;text-align:center;padding:12px;font-size:12px;line-height:1.6">
-<a href="admin.html" style="font-size:12px;color:inherit;text-decoration:underline;white-space:nowrap">🔒 관리자 페이지</a>
-<span style="max-width:100%;min-width:0;overflow-wrap:anywhere;opacity:.85">본 홈페이지의 콘텐츠·디자인·소스코드 무단 복제·배포 및 상업적 이용을 금합니다.</span>
-</div></footer>
+<div style="text-align:center;padding:12px"><a href="admin.html" style="font-size:12px;color:inherit;text-decoration:underline">🔒 관리자 페이지</a></div></footer>
 <script>
   document.write('<script src="exam-home-data.js?v=' + window.__STAY_CACHE_V + '"><\/script>');
 </script>
