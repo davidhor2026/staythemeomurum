@@ -18,14 +18,14 @@ window.SITE_UPDATES = {
     'korean-history-advanced-quiz.html': { key: 'historyQuiz', updated: '2026-07-15' },
     'foreign-service-interview-quiz.html': { key: 'foreignInterviewQuiz', updated: '2026-07-15' },
     'exam-insight.html': { key: 'examInsight', updated: '2026-09-06', expires: '2026-09-13' },
-    'exam-schedule.html': { key: 'examSchedule', updated: '2026-12-17' },
+    'exam-schedule.html': { key: 'examSchedule', updated: '2026-12-29' },
     'games.html': { key: 'games', updated: '' },
     'fortune.html': { key: 'fortune', updated: '' },
     'knowledge.html': { key: 'knowledge', updated: '' },
-    'current-issues.html': { key: 'currentIssues', updated: '2026-08-22', expires: '2026-08-29' },
+    'current-issues.html': { key: 'currentIssues', updated: '2026-12-29' },
     'word-roots.html': { key: 'wordRoots', updated: '' },
-    'career-benefits.html': { key: 'careerBenefits', updated: '2026-09-06', expires: '2026-09-13' },
-    'rent-support.html': { key: 'rentSupport', updated: '2026-12-04', expires: '2026-12-10' },
+    'career-benefits.html': { key: 'careerBenefits', updated: '2026-12-29' },
+    'rent-support.html': { key: 'rentSupport', updated: '2026-12-29' },
     'admin-investment.html': { key: 'adminInvestment', updated: '2026-10-08', expires: '2026-10-15' },
     'resident-event.html': { key: 'residentEvent', updated: '' },
     'checkin-guide.html': { key: 'checkinGuide', updated: '' },
@@ -54,6 +54,8 @@ window.SITE_UPDATES = {
    * 실제 해당 직렬/섹션에 새 소식이 있을 때만 날짜를 넣습니다.
    */
   sections: {
+    'exam-schedule.html#labor-attorney': { key: 'examScheduleLabor', updated: '2026-12-29' },
+    'exam-schedule.html#national9': { key: 'examScheduleNational9', updated: '2026-12-29' },
     'exam-schedule.html#csat': { key: 'examScheduleCsat', updated: '2026-12-11' },
     'exam-schedule.html#local9': { key: 'examScheduleLocal9', updated: '2026-12-10' },
     'exam-schedule.html#local7': { key: 'examScheduleLocal7', updated: '2026-12-10' },
