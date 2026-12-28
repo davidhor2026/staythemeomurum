@@ -11,7 +11,7 @@
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>오늘의 사주 운세 | 스테이The머무름</title>
-  <meta name="description" content="생년월일과 일진·십성·절기 관계로 풀이하는 스테이The머무름 오늘의 사주 운세. 수험생활에 활용하는 학업·시험·일상 조언.">
+  <meta name="description" content="생년월일로 쉽게 보는 스테이The머무름 오늘의 사주 운세. 공부, 시험, 금전, 인간관계와 일상 조언.">
   <script>
   document.write('<link rel="stylesheet" href="style.css?v=' + window.__STAY_CACHE_V + '">');
 </script>
@@ -21,7 +21,7 @@
 <body class="fortune-page">
   <header class="sub-header sub-header--fortune">
     <h1>오늘의 사주 운세</h1>
-    <p>나의 사주와 오늘의 일진을 만나보세요</p>
+    <p>생년월일로 알아보는 오늘의 나</p>
   
     <a class="header-home-button" href="index.html">메인페이지로 돌아가기</a>
 </header>
@@ -59,7 +59,7 @@
     <div class="fortune-intro">
       <div class="f-date"><span id="dateNow"></span><span id="dailyCalendar"></span></div>
       <h2>오늘, 나에게 어떤 흐름이 있을까?</h2>
-      <p>나의 일간과 오늘의 일진을 중심으로 풀이하는 전통 명리 운세. 공부와 일상에 적용할 수 있는 조언을 함께 확인해 보세요.</p>
+      <p>태어난 날과 오늘 날짜를 바탕으로 전통 사주를 쉽게 풀어 드립니다. 공부부터 금전, 인간관계까지 오늘의 조언을 확인해 보세요.</p>
     </div>
     <form class="fortune-form" id="fortuneForm">
       <h2>내 사주 운세 확인</h2>
@@ -72,7 +72,7 @@
       <div class="form-split"><div><label for="birthTime">태어난 시간 (선택)</label><input type="time" id="birthTime"><small>모르면 입력하지 않아도 됩니다.</small></div><div><label for="focus">관심 분야</label><select id="focus"><option value="study">공부·학업</option><option value="exam">시험·면접</option><option value="money">금전·생활</option><option value="relation">인간관계</option><option value="health">컨디션 관리</option><option value="work">일과·직업</option><option value="love">애정·연애</option></select></div></div>
       <button type="submit">오늘의 운세 보기</button>
       <p id="formError" role="alert"></p>
-      <p class="f-muted privacy">입력 정보는 이 화면에서만 계산하며 저장하거나 전송하지 않습니다. 출생지는 한국, 시각은 KST 기준입니다.</p>
+      <p class="f-muted privacy">입력 정보는 이 화면에서만 계산하며 저장하거나 전송하지 않습니다. 한국에서 태어난 경우를 기준으로 합니다.</p>
     </form>
     <div id="result" hidden>
       <div class="theme-card">
@@ -81,25 +81,25 @@
         <p id="themeLead"></p>
         <div class="theme-focus"><span id="focusTitle"></span><p id="focusTip"></p></div>
         <p class="theme-avoid"><b>오늘 피할 것</b> <span id="avoid"></span></p>
-        <details><summary>왜 이런 풀이가 나왔을까요?</summary><p id="themeReason"></p></details>
+        <details><summary>왜 이런 풀이가 나왔을까요?</summary><p id="themeReason"></p><details><summary>명리학 계산 내용 자세히 보기</summary><p id="themeTechnical"></p></details></details>
       </div>
       <h2 class="section-title">분야별 오늘의 운세</h2>
       <div id="focusGrid" class="f-grid"></div>
-      <p class="f-muted">표시는 전통 해석을 바탕으로 한 활동 추천 정도입니다. 합격 확률이나 실제 건강 상태를 뜻하지 않습니다.</p>
+      <p class="f-muted">표시는 오늘 참고할 만한 활동을 알려 드리는 것으로, 실제 시험 합격이나 건강 상태를 예측하지 않습니다.</p>
       <div class="f-grid spaced">
-        <article class="f-panel"><h2>시간대별 흐름</h2><p id="timeTip"></p><div id="timeGrid"></div><small class="f-muted">시주의 십성으로 분류한 참고 테마이며 실제 행운의 시각을 보장하지 않습니다.</small></article>
-        <article class="f-panel"><h2>오늘의 합·충 관계</h2><div id="relations"></div><p class="f-muted">합이라고 모두 길하고 충이라고 모두 흉한 것은 아닙니다.</p><div class="lucky" id="lucky"></div><p class="f-muted">색·숫자·방위는 오행의 전통적 상징입니다.</p></article>
+        <article class="f-panel"><h2>시간대별 흐름</h2><p id="timeTip"></p><div id="timeGrid"></div><small class="f-muted">시간대별 조언은 참고용입니다. 실제로 좋은 일이 일어나는 시간을 뜻하지 않습니다.</small></article>
+        <article class="f-panel"><h2>오늘 신경 쓰면 좋은 점</h2><div id="relations"></div><details><summary>사주에서 본 관계 자세히 보기</summary><div id="relationsTechnical"></div><p class="f-muted">합은 서로 어울리는 관계, 충은 서로 부딪치는 관계를 뜻합니다. 어느 쪽도 무조건 좋거나 나쁘다고 단정할 수 없습니다.</p></details><div class="lucky" id="lucky"></div><p class="f-muted">색·숫자·방향은 전통 사주에서 사용하는 상징으로, 재미로 참고하세요.</p></article>
       </div>
       <h2 class="section-title">이번 주 · 이번 달 · 올해</h2>
-      <article class="f-panel"><h3>이번 주 — 매일의 일진</h3><div id="weekRows"></div></article>
+      <article class="f-panel"><h3>이번 주 — 하루하루의 운세</h3><div id="weekRows"></div></article>
       <div class="f-grid spaced"><article class="f-panel"><p class="period-label" id="monthLabel"></p><div id="monthTheme"></div></article><article class="f-panel"><p class="period-label" id="yearLabel"></p><div id="yearTheme"></div><div id="yearDetails" class="year-details"></div></article></div>
-      <details class="f-panel natal"><summary>나의 사주 원국과 오행 자세히 보기</summary>
+      <details class="f-panel natal"><summary>내 사주와 다섯 가지 기운 자세히 보기</summary>
         <p id="birthReport"></p><div id="pillars"></div><p id="todayReport"></p><p id="boundary" class="boundary"></p>
-        <p id="samjae" class="f-muted"></p><h3>오행 구성</h3><div id="elementBars"></div><p id="elementNote" class="f-muted"></p>
-        <p class="f-muted">천간과 지장간의 구성비에 단순 가중치를 적용했습니다. 종합적인 신강·신약, 용신·대운은 산정하지 않습니다.</p>
+        <p id="samjae" class="f-muted"></p><h3>다섯 가지 기운 (오행)</h3><div id="elementBars"></div><p id="elementNote" class="f-muted"></p>
+        <p class="f-muted">태어난 해·달·날·시간에서 다섯 가지 기운을 계산한 참고 비율입니다. 전문가가 보는 종합 사주나 장기간의 운세까지 판단하지는 않습니다.</p>
       </details>
     </div>
-    <details class="f-panel methodology"><summary>계산 기준 및 참고 자료</summary>
+    <details class="f-panel methodology"><summary>운세 계산 방법과 참고 자료</summary>
       <p>달력 계산과 운세 해석은 별개입니다. 달력은 한국식 음력(윤달 포함), 입춘 기준 연주, 절기 기준 월주, 육십갑자 일진, 자정 기준 일주 및 시두법에 따라 계산합니다. 출생시간 미입력 시 시주는 제외하고 절기 경계 판단은 낮 12시를 기준으로 합니다.</p>
       <p>2024~2027년 절기 시각은 한국천문연구원 공개 자료를 적용했습니다. 다른 해는 미국 해군천문대 태양황경 근사식을 사용하며 절기 경계 부근에서는 오차가 있을 수 있습니다. 음력 월 시작은 ICU Dangi 달력 기반의 사전 계산표(1900~2100년)입니다. 과거 일광절약시간제·표준시 변경과 출생지별 진태양시는 반영하지 않습니다.</p>
       <p>해석은 일간과 오늘 천간의 십성, 지장간 본기, 지지 간 합·충·형·파·해 및 삼합 구성을 활용한 자체 작성 콘텐츠입니다. 전통 역술 학파마다 해석이 다를 수 있습니다. 추천 강도는 해석상 활동 우선순위이지 확률이 아닙니다.</p>
@@ -110,7 +110,7 @@
 
 <script src="fortune-lunar-data-v2.js?v=20261229"></script>
 <script src="fortune-engine-v2.js?v=20261229"></script>
-<script src="fortune-ui-v2.js?v=20261229"></script>
+<script src="fortune-ui-v2.js?v=20261229-easy2"></script>
 <script>
 (function() {
   var VISITOR_API = 'https://script.google.com/macros/s/AKfycbydwR3nD5BpVPD5iKqPXtVQnhikBriLrshk3iIiKlBWWHooio6hDBfYbAdO-T_3nptVLg/exec';
