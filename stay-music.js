@@ -2,11 +2,12 @@
 'use strict';
 if(document.getElementById('stay-bgm'))return;
 var KEY='staySiteMusicV2',OLD_KEY='staySiteMusicV1';
-var TRACKS=['christmas-piano-bgm.mp3','christmas-leberch-bgm.mp3','christmas-atlasaudio-bgm.mp3'];
+var TRACKS=['yearend-clair-de-lune.mp3','yearend-nocturne-op9-no2.mp3'];
+var PLAYLIST_ID=TRACKS.join('|');
 function shuffle(previous){
- var order=[0,1,2];
+ var order=TRACKS.map(function(_,i){return i;});
  for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),v=order[i];order[i]=order[j];order[j]=v;}
- if(order[0]===previous){var k=1+Math.floor(Math.random()*(order.length-1)),t=order[0];order[0]=order[k];order[k]=t;}
+ if(order.length>1&&order[0]===previous){var k=1+Math.floor(Math.random()*(order.length-1)),t=order[0];order[0]=order[k];order[k]=t;}
  return order;
 }
 function validOrder(o){return Array.isArray(o)&&o.length===TRACKS.length&&o.every(function(n){return Number.isInteger(n)&&n>=0&&n<TRACKS.length;})&&new Set(o).size===TRACKS.length;}
@@ -19,7 +20,7 @@ try{
   state.playing=pref.playing===true;
   state.volume=Number.isFinite(Number(pref.volume))?Math.max(0,Math.min(1,Number(pref.volume))):.35;
  }
- if(saved&&validOrder(saved.order)&&Number.isInteger(saved.index)&&saved.index>=0&&saved.index<TRACKS.length){
+ if(saved&&saved.playlist===PLAYLIST_ID&&validOrder(saved.order)&&Number.isInteger(saved.index)&&saved.index>=0&&saved.index<TRACKS.length){
   state.order=saved.order;state.index=saved.index;
   state.time=Number.isFinite(Number(saved.time))?Math.max(0,Number(saved.time)):0;
  }
@@ -38,7 +39,7 @@ var toggle=root.querySelector('#stay-bgm-toggle');
 var wantsPlayback=state.playing,pendingSeek=state.time,failedTracks=0;
 function store(){
  var time=pendingSeek!==null?pendingSeek:audio.currentTime;
- try{sessionStorage.setItem(KEY,JSON.stringify({playing:wantsPlayback,time:Number.isFinite(time)?Math.max(0,time):0,volume:audio.volume,order:state.order.slice(),index:state.index}));}catch(e){}
+ try{sessionStorage.setItem(KEY,JSON.stringify({playlist:PLAYLIST_ID,playing:wantsPlayback,time:Number.isFinite(time)?Math.max(0,time):0,volume:audio.volume,order:state.order.slice(),index:state.index}));}catch(e){}
 }
 function label(){var on=!audio.paused&&!audio.ended;toggle.textContent=on?'Ⅱ 음악 일시정지':wantsPlayback?'♫ 이어 듣기':'♫ 음악 듣기';toggle.setAttribute('aria-label',on?'배경음악 일시정지':wantsPlayback?'배경음악 이어 듣기':'배경음악 재생');toggle.setAttribute('aria-pressed',String(on));}
 function seek(){
