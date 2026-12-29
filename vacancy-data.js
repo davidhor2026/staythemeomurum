@@ -81,12 +81,12 @@ const VACANCY_MANAGER = {
   suite1: {
     name: "스위트룸 1",
     now: 0,
-    dates: ["2027-01-27"],
-    tentativeDates: ["2027-01-27"],
-    confirmationNotes: { "2027-01-27": "12월 29일 공실 여부 확정 예정" },
+    dates: [],
+    tentativeDates: [],
+    confirmationNotes: {},
     bookedDates: [],
     tourDates: [],
-    reservable: true,
+    reservable: false,
     fullLabel: "현재 만실",
     unknown: null
   },
@@ -94,7 +94,7 @@ const VACANCY_MANAGER = {
   suite2: {
     name: "스위트룸 2",
     now: 0,
-    dates: ["2027-02-02"],
+    dates: ["2027-01-02"],
     tentativeDates: [],
     confirmationNotes: {},
     bookedDates: [{ date: "2027-01-06", bookedOn: "2026-11-11", recentOn: "2026-12-21" }],
