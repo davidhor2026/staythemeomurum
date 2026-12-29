@@ -71,11 +71,11 @@ body{background:#f7f5f0;color:#2f332d;}
 <div class="guide-content" id="guideContent">
 <section class="quick-box">
 <h2>퇴실 전 핵심 안내</h2>
-<p class="refund-intro">아래 퇴실 전 확인사항을 모두 확인하고 이행해 주세요. 퇴실을 완료한 뒤 페이지 맨 아래에서 확인란에 체크하고 환불 계좌를 입력해 <strong>‘보증금 환불 요청’</strong> 문자를 보내주세요. 원장이 1~2일 이내 객실을 확인하고 이상이 없으면 보증금을 환불합니다. 미정리·훼손 등이 있으면 관련 비용이 차감될 수 있습니다.</p>
+<p class="refund-intro">아래 퇴실 전 확인사항을 모두 확인하고 이행해 주세요. 퇴실을 완료한 뒤 페이지 맨 아래 확인란에 체크하고 <strong>퇴실 완료 문자</strong>를 보내주세요. 보증금 환불을 요청하는 경우에만 환불 계좌 정보를 입력해 주세요. 환불 대상인 경우 원장이 객실 상태 등을 확인한 후 1~2일 이내 보증금을 환불합니다. 미정리·훼손 등이 있으면 관련 비용이 차감될 수 있습니다.</p>
 <div class="quick-grid">
 <div class="quick-item"><strong>퇴실 시간 및 기준</strong><span>퇴실일 오전 11시까지 퇴실해 주세요.</span><span>입주일자 하루 전입니다. 예: 입실일 4일 → 퇴실일 3일</span></div>
 <div class="quick-item"><strong>객실 정리 및 전출신고</strong><span>방 비번과 신발장 비밀번호는 초기화해 주세요.</span><span>객실 냉장고 안의 음식물·개인 물품과 주방 공용 냉동고의 배정받은 칸을 모두 비워주세요. 객실 냉장고 전원은 끄지 마세요.</span><span>전입신고를 했다면 퇴실 후 전출신고를 해주세요.</span></div>
-<div class="quick-item"><strong>보증금 및 중도퇴실</strong><span>퇴실 문자 후 방 상태 확인, 1~2일 안에 반환됩니다.</span><span>퇴실 예정일 보다 일찍 퇴실하여도 별도의 환불은 없습니다.</span></div>
+<div class="quick-item"><strong>보증금 및 중도퇴실</strong><span>환불 대상인 경우 퇴실 문자 후 방 상태 확인, 1~2일 안에 반환됩니다.</span><span>퇴실 예정일 보다 일찍 퇴실하여도 별도의 환불은 없습니다.</span></div>
 </div>
 </section>
 <div class="checkout-progress" role="status"><strong>퇴실 안내 확인 현황 <span id="checkoutCount">0 / 9</span></strong><progress id="checkoutProgress" value="0" max="9" aria-label="퇴실 안내 확인 현황"></progress><p style="margin:8px 0 0">각 항목을 열어 읽고 확인했습니다를 눌러주세요.</p></div>
@@ -87,7 +87,7 @@ body{background:#f7f5f0;color:#2f332d;}
 <li>방 비밀번호와 신발장 비밀번호는 초기화해 주세요.</li>
 <li>방 안에 쓰레기나 개인물품을 남기지 말고 기본적인 방 정리를 해주세요.</li>
 <li>객실 냉장고 안의 음식물과 개인 물품을 모두 비우고, 전원은 끄지 마세요.</li>
-<li>퇴실 후 문자를 남겨주시면 방 상태 확인 후 1~2일 안에 보증금을 보내드립니다.</li>
+<li>퇴실 후 문자를 남겨주세요. 환불 대상인 경우 방 상태 확인 후 1~2일 안에 보증금을 보내드립니다.</li>
 <li>전입신고를 하셨다면 퇴실 후 다시 전출신고를 해주세요.</li></ul>
 <button type="button" class="checkout-ack">확인했습니다</button></div>
 </section>
@@ -173,21 +173,21 @@ body{background:#f7f5f0;color:#2f332d;}
 <li>개인 쓰레기가 많으면 종량제 봉투로 직접 처리</li>
 <li>이불·쿠션·가구류는 대형폐기물로 분리 처리</li>
 <li>전입신고를 했다면 전출신고 진행</li>
-<li>퇴실 후 맨 아래에서 보증금 환불 요청 문자 보내기</li></ul>
+<li>퇴실 후 맨 아래에서 퇴실 완료 문자 보내기(환불 계좌 정보는 선택)</li></ul>
 <div class="warning-card">주방 공용 냉동고 배정 칸의 잔여 음식물, 대형폐기물, 심한 오염·훼손은 보증금에서 처리 비용이 차감될 수 있습니다.</div>
 <button type="button" class="checkout-ack">확인했습니다</button></div>
 </section>
 <section class="guide-section" id="refundRequestSection">
-<h2><span class="num">✓</span>보증금 환불 요청</h2>
-<p style="line-height:1.7;color:#514d46">퇴실을 완료한 후 아래 내용을 입력하고 문자 전송을 진행해 주세요. 객실 확인 후 이상이 없으면 1~2일 이내 보증금을 환불합니다.</p>
+<h2><span class="num">✓</span>퇴실 완료 및 보증금 환불 요청</h2>
+<p style="line-height:1.7;color:#514d46">퇴실을 완료한 후 확인란과 객실 번호를 입력하고 문자를 보내주세요. <strong>환불 계좌 정보는 선택사항입니다.</strong> 환불을 요청할 경우 은행명·계좌번호·예금주를 모두 입력해 주세요. 계좌 정보를 입력하지 않아도 퇴실 완료 문자를 보낼 수 있습니다.</p>
 <form id="refundForm" class="refund-form">
 <label class="refund-consent"><input id="refundConfirm" type="checkbox" required><span>위의 퇴실 전 확인항목을 모두 확인하고 이행한 후 퇴실을 완료했습니다. <strong>(필수)</strong></span></label>
 <div><label class="field-label" for="refundRoom">퇴실 객실 번호 (필수)</label><input id="refundRoom" type="text" maxlength="30" placeholder="예: 201호" autocomplete="off" required></div>
-<div><label class="field-label" for="refundBank">은행명 (필수)</label><input id="refundBank" type="text" maxlength="40" placeholder="예: 국민은행" autocomplete="off" required></div>
-<div><label class="field-label" for="refundAccount">보증금 환불 계좌번호 (필수)</label><input id="refundAccount" type="text" maxlength="60" inputmode="numeric" placeholder="계좌번호 입력" autocomplete="off" required></div>
-<div><label class="field-label" for="refundHolder">예금주 이름 (필수)</label><input id="refundHolder" type="text" maxlength="50" placeholder="계좌주 이름 입력" autocomplete="off" required></div>
+<div><label class="field-label" for="refundBank">은행명 (선택)</label><input id="refundBank" type="text" maxlength="40" placeholder="예: 국민은행" autocomplete="off"></div>
+<div><label class="field-label" for="refundAccount">보증금 환불 계좌번호 (선택)</label><input id="refundAccount" type="text" maxlength="60" inputmode="numeric" placeholder="계좌번호 입력" autocomplete="off"></div>
+<div><label class="field-label" for="refundHolder">예금주 이름 (선택)</label><input id="refundHolder" type="text" maxlength="50" placeholder="계좌주 이름 입력" autocomplete="off"></div>
 <p id="checkoutLockHelp" class="refund-help" role="status">모든 퇴실 안내 항목을 확인하면 문자 전송 버튼이 활성화됩니다.</p>
-<button type="submit" class="refund-button" disabled aria-describedby="checkoutLockHelp">보증금 환불 요청 · 문자 전송</button>
+<button type="submit" class="refund-button" disabled aria-describedby="checkoutLockHelp">퇴실 완료 · 문자 전송</button>
 <p class="refund-help">버튼을 누르면 휴대전화의 문자 앱이 열립니다. <strong>문자 앱에서 전송 버튼까지 눌러야</strong> 원장에게 접수됩니다. 입력 정보는 이 페이지에 저장되지 않습니다.</p>
 </form>
 </section>
@@ -205,7 +205,7 @@ function checkoutRefresh(){
  document.getElementById('checkoutCount').textContent=checkoutDone.size+' / '+checkoutItems.length;
  document.getElementById('checkoutProgress').value=checkoutDone.size;
  document.querySelector('.refund-button').disabled=!checkoutReady();
- document.getElementById('checkoutLockHelp').textContent=checkoutReady()?'모든 안내를 확인했습니다. 퇴실 완료 확인 및 계좌 정보를 입력한 후 문자를 보내주세요.':'모든 퇴실 안내 항목을 확인하면 문자 전송 버튼이 활성화됩니다. (남은 항목 '+(checkoutItems.length-checkoutDone.size)+'개)';
+ document.getElementById('checkoutLockHelp').textContent=checkoutReady()?'모든 안내를 확인했습니다. 퇴실 완료 확인과 객실 번호를 입력한 후 문자를 보내주세요. 환불 계좌 정보는 선택입니다.':'모든 퇴실 안내 항목을 확인하면 문자 전송 버튼이 활성화됩니다. (남은 항목 '+(checkoutItems.length-checkoutDone.size)+'개)';
 }
 function checkoutOpen(item,open){item.querySelector('.checkout-panel').hidden=!open;item.querySelector('.checkout-toggle').setAttribute('aria-expanded',String(open));item.querySelector('.checkout-arrow').textContent=open?'▴':'▾';}
 checkoutItems.forEach((item,i)=>{
@@ -219,8 +219,10 @@ document.getElementById('refundForm').addEventListener('submit',function(event){
   if(!this.reportValidity())return;
   const get=id=>document.getElementById(id).value.trim();
   const room=get('refundRoom'),bank=get('refundBank'),account=get('refundAccount'),holder=get('refundHolder');
-  if(!room||!bank||!account||!holder){alert('객실 번호와 환불 계좌 정보를 모두 입력해 주세요.');return;}
-  const msg=['[스테이The머무름 보증금 환불 요청]','퇴실 객실: '+room,'퇴실 전 확인사항: 모두 확인 및 이행, 퇴실 완료','은행명: '+bank,'환불 계좌번호: '+account,'예금주: '+holder,'객실 확인 후 보증금 환불을 요청합니다.'].join('\n');
+  if(!room){alert('퇴실 객실 번호를 입력해 주세요.');return;}
+  const refundRequested=Boolean(bank||account||holder);
+  if(refundRequested&&!(bank&&account&&holder)){alert('환불을 요청하는 경우 은행명·계좌번호·예금주를 모두 입력해 주세요. 퇴실 완료 문자만 보내려면 계좌 정보 세 칸을 모두 비워주세요.');return;}
+  const msg=(refundRequested?['[스테이The머무름 보증금 환불 요청]','퇴실 객실: '+room,'퇴실 전 확인사항: 모두 확인 및 이행, 퇴실 완료','은행명: '+bank,'환불 계좌번호: '+account,'예금주: '+holder,'객실 확인 후 보증금 환불을 요청합니다.']:['[스테이The머무름 퇴실 완료 안내]','퇴실 객실: '+room,'퇴실 전 확인사항: 모두 확인 및 이행, 퇴실 완료','환불 계좌 정보: 미입력']).join('\n');
   const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
   window.location.href='sms:01028779447'+(isIOS?'&':'?')+'body='+encodeURIComponent(msg);
 });
