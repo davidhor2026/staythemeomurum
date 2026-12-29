@@ -17,7 +17,7 @@ window.SITE_UPDATES = {
     'psat-ncs-quiz.html': { key: 'psatNcsQuiz', updated: '2026-07-15' },
     'korean-history-advanced-quiz.html': { key: 'historyQuiz', updated: '2026-07-15' },
     'foreign-service-interview-quiz.html': { key: 'foreignInterviewQuiz', updated: '2026-07-15' },
-    'exam-insight.html': { key: 'examInsight', updated: '2026-09-06', expires: '2026-09-13' },
+    'exam-insight.html': { key: 'examInsight', updated: '2026-12-29' },
     'exam-schedule.html': { key: 'examSchedule', updated: '2026-12-29' },
     'games.html': { key: 'games', updated: '' },
     'fortune.html': { key: 'fortune', updated: '' },
@@ -62,7 +62,7 @@ window.SITE_UPDATES = {
     'exam-schedule.html#fire': { key: 'examScheduleFire', updated: '2026-12-08' },
     'exam-schedule.html#foreign-service7': { key: 'examScheduleForeign7', updated: '2026-08-18', expires: '2026-08-26' },
     'exam-schedule.html#national7': { key: 'examScheduleNational7', updated: '2026-08-18', expires: '2026-08-26' },
-    'exam-schedule.html#teacher': { key: 'examScheduleTeacher', updated: '2026-10-23', expires: '2026-10-30' },
+    'exam-schedule.html#teacher': { key: 'examScheduleTeacher', updated: '2026-12-29' },
     'exam-schedule.html#police': { key: 'examSchedulePolice', updated: '2026-12-17' },
     'exam-schedule.html#court': { key: 'examScheduleCourt', updated: '2026-08-07' }
   }

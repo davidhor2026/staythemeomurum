@@ -1,5 +1,5 @@
 window.EXAM_HOME_DATA = {
-  updatedLabel: '2026년 12월 29일 공인노무사 사전 일정·한능검 접수 안내 반영',
+  updatedLabel: '2026년 12월 29일 중등 임용 1차 결과·2차 안내 반영',
   countdowns: [
     { category: "한능검 제82회", title: "서울 시험장 정기접수", date: "2027-01-15", status: "10:00~12:00 · 전국 13시부터" },
     { category: "한능검 제82회", title: "심화 시험", date: "2027-02-13", status: "국가직 9급 3급 미취득자 마지막 예정 회차" },
@@ -57,7 +57,7 @@ window.EXAM_HOME_DATA = {
     { category: '경찰 2차 순경 공채', title: '최종합격자 발표', date: '2026-12-11', status: '시·도경찰청 공고 확인' },
     { category: '국가직 7급', title: '최종 합격자 발표', date: '2026-12-11' },
     { category: '경기 지방직 7급', title: '최종합격자 발표', date: '2026-12-21' },
-    { category: '서울 중등교원 임용', title: '1차 합격자 발표', date: '2026-12-29' },
+    { category: '서울·경기 중등교원 임용', title: '1차 합격자 발표', date: '2026-12-29', status: '발표 완료 · 본인 조회' },
     { category: '서울 중등교원 임용', title: '최종 합격자 발표', date: '2027-02-05' }
   ],
   cutlineUpdatedLabel: '2026 국가직 9급·법원직 9급 기준',
@@ -70,6 +70,7 @@ window.EXAM_HOME_DATA = {
     { category: '일반행정', score: '90점', note: '국가직 9급 전국 일반모집' }
   ],
   news: [
+    { category: "중등 임용", title: "서울·경기 2027학년도 1차 합격 결과 공개", summary: "공립 1차 서울 1,033명·경기 2,680명. 과목별 합격선 및 12월 31일까지의 필수 서류 안내는 시험분석·시험 일정에서 확인하세요." },
     {"category": "공인노무사", "title": "2027년 제36회 공인노무사 사전 일정 공개", "summary": "1차 5월 15일, 2차 8월 28~29일, 3차 11월 26일 예정. 정기접수 3/29~4/1, 세부 시행계획 확인.", "url": "exam-schedule.html#labor-attorney", "date": "2026-12-29"},
     {"category": "국가직 9급", "title": "한능검 제82회 심화, 마지막 예정 응시 기회", "summary": "서울 시험장 1월 15일 10~12시, 전국 1월 15일 13시~19일 17시. 2월 13일 시험. 국가직 9급 성적 인정은 3월 26일까지 발표된 등급.", "url": "exam-schedule.html#national9-history-82", "date": "2026-12-29"},
 
