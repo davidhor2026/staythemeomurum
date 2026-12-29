@@ -1244,7 +1244,7 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
  #stayUpcomingCheer .stay-cheer-footnote{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){#stayUpcomingCheer .stay-cheer-landscape:before,#stayUpcomingCheer .stay-cheer-landscape:after{animation:none}}
-/* Temporary police congratulations: the existing winter artwork and snowfall remain unchanged. */
+/* Temporary teacher congratulations: the existing winter artwork and snowfall remain unchanged. */
 #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-heading{font-size:clamp(18px,3.2vw,34px)!important}
 #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-message{font-weight:850!important;font-size:clamp(17px,3.1vw,30px)!important;color:#a82335!important}
 /* Small name-only labels keep the winter illustration visible. */
@@ -1275,10 +1275,10 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
 /* The cheer banner reads the SAME exam countdown list as exam-schedule.html.
    Run after the shared data script at the bottom of this page has loaded. */
 (function(){
-  // KST fixed window, exactly 72 hours. No original full names are stored.
-  var policeStart=Date.parse('2026-12-23T18:00:00+09:00');
-  var policeEnd=Date.parse('2026-12-26T18:00:00+09:00');
-  var policeNames=['조○서','박○영','윤○인'];
+  // KST fixed window through January 3. Only masked names are stored.
+  var policeStart=Date.parse('2026-12-29T10:00:00+09:00');
+  var policeEnd=Date.parse('2027-01-04T00:00:00+09:00');
+  var policeNames=['이○은','권○현','정○진'];
   var policeBanner=document.getElementById('stayUpcomingCheer');
   var policeOriginalMarker=document.createComment('original exam cheer banner position');
   policeBanner.parentNode.insertBefore(policeOriginalMarker,policeBanner);
@@ -1311,10 +1311,10 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
       policeBanner.hidden=false;
       if(!wasActive){
         policeBanner.setAttribute('data-police-congrats','true');
-        policeBanner.setAttribute('aria-label','2026년 제2차 순경 공채 최종 합격 축하');
-        policeHeading.firstChild.nodeValue='2026년 제2차 순경 공채 ';
-        policeMessage.textContent='최종 합격을 진심으로 축하합니다!';
-        policeFootnote.textContent='세 분의 새로운 출발과 멋진 경찰 생활을 응원합니다.';
+        policeBanner.setAttribute('aria-label','2027학년도 중등 임용 1차 필기시험 합격 축하');
+        policeHeading.firstChild.nodeValue='2027학년도 중등 임용 ';
+        policeMessage.textContent='1차 필기시험 합격을 진심으로 축하합니다!';
+        policeFootnote.textContent='세 분 모두 2차 시험에서도 좋은 결과가 있기를 응원합니다.';
         root.replaceChildren();
         root.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';
         policeNames.forEach(function(name){
