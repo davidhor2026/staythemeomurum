@@ -24,7 +24,7 @@ window.SITE_UPDATES = {
     'knowledge.html': { key: 'knowledge', updated: '' },
     'current-issues.html': { key: 'currentIssues', updated: '2026-12-29' },
     'word-roots.html': { key: 'wordRoots', updated: '' },
-    'career-benefits.html': { key: 'careerBenefits', updated: '2026-12-29' },
+    'career-benefits.html': { key: 'careerBenefits', updated: '2026-12-30' },
     'rent-support.html': { key: 'rentSupport', updated: '2026-12-29' },
     'admin-investment.html': { key: 'adminInvestment', updated: '2026-10-08', expires: '2026-10-15' },
     'resident-event.html': { key: 'residentEvent', updated: '' },
