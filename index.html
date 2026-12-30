@@ -1249,7 +1249,7 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
 #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-message{font-weight:850!important;font-size:clamp(14.96px,2.728vw,26.4px)!important;color:#a82335!important;transform:translateY(clamp(-20px,-4vw,-12px));text-shadow:0 0 3px rgba(255,255,255,.98),1px 0 1px #fff,-1px 0 1px #fff,0 1px 1px #fff,0 -1px 1px #fff}
 /* Small name-only labels keep the winter illustration visible. */
 #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-panel{display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-height:clamp(190px,22vw,250px)!important}
-#stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-cards{width:56%!important;max-width:340px!important;gap:8px!important;margin:0 auto!important}
+#stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-cards{width:72%!important;max-width:450px!important;gap:8px!important;margin:0 auto!important}
 #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-name{font-weight:800!important;font-size:clamp(13px,1.55vw,16px)!important;white-space:nowrap;margin:0!important;min-height:0!important;line-height:1.3!important}
 #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-card{padding:6px 4px!important;grid-template-rows:auto!important;align-content:center!important;border-radius:9px!important;background:rgba(255,255,255,.66)!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 1px 5px rgba(25,69,55,.12)!important}
 #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-footnote{font-weight:700}
@@ -1257,7 +1257,7 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
   #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-heading{font-size:clamp(16px,4.5vw,25px)!important}
   #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-message{font-size:clamp(13.2px,3.52vw,19.36px)!important}
   #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-panel{min-height:clamp(185px,55vw,235px)!important}
-  #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-cards{width:56%!important;gap:6px!important}
+  #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-cards{width:78%!important;gap:6px!important}
   #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-name{font-size:clamp(12px,3.4vw,14px)!important}
   #stayUpcomingCheer[data-police-congrats="true"] .stay-cheer-card{padding:5px 3px!important}
 }
@@ -1278,7 +1278,7 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
   // KST fixed window through January 3. Only masked names are stored.
   var policeStart=Date.parse('2026-12-29T10:00:00+09:00');
   var policeEnd=Date.parse('2027-01-04T00:00:00+09:00');
-  var policeNames=['이○은','권○현','정○진'];
+  var policeNames=['이○은','권○현','정○진','김○민'];
   var policeBanner=document.getElementById('stayUpcomingCheer');
   var policeOriginalMarker=document.createComment('original exam cheer banner position');
   policeBanner.parentNode.insertBefore(policeOriginalMarker,policeBanner);
@@ -1314,9 +1314,9 @@ html.stay-recruitment-ready .stay-recruitment-link:hover,html.stay-recruitment-r
         policeBanner.setAttribute('aria-label','2027학년도 중등 임용 1차 필기시험 합격 축하');
         policeHeading.firstChild.nodeValue='2027학년도 중등 임용 ';
         policeMessage.textContent='1차 필기시험 합격을 진심으로 축하합니다!';
-        policeFootnote.textContent='세 분 모두 2차 시험에서도 좋은 결과가 있기를 응원합니다.';
+        policeFootnote.textContent='네 분 모두 2차 시험에서도 좋은 결과가 있기를 응원합니다.';
         root.replaceChildren();
-        root.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';
+        root.style.gridTemplateColumns='repeat('+policeNames.length+',minmax(0,1fr))';
         policeNames.forEach(function(name){
           var card=document.createElement('div');card.className='stay-cheer-card';
           var nameEl=document.createElement('div');nameEl.className='stay-cheer-name';nameEl.textContent=name;
