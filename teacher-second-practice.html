@@ -13,7 +13,7 @@ header{background:#234438;color:#fff;padding:26px max(20px,calc((100% - 940px)/2
 .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}label.control{display:block;font-weight:700}select,textarea{width:100%;border:1px solid #afc1b3;border-radius:10px;background:#fff;color:var(--ink);font:inherit;padding:10px;min-height:48px}textarea{min-height:132px;resize:vertical}button,a.btn{font:inherit;cursor:pointer;border:1px solid var(--green);border-radius:12px;padding:12px 17px;font-weight:750;background:var(--green);color:white;text-decoration:none;min-height:48px;display:inline-flex;align-items:center;justify-content:center}button.secondary,a.secondary{background:#fff;color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d09e52;outline-offset:3px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.actions>*{flex:1 1 140px}.callout{padding:12px 15px;background:var(--pale);border-radius:12px;border-left:4px solid var(--green)}.warn{background:#fff1dc;color:#734d22;border-left-color:#aa743a}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 15px;margin:9px 0}summary{cursor:pointer;font-weight:750;color:var(--green)}.timing{background:#f0f4ed;padding:10px 14px;border-radius:12px;font-size:.95rem;margin:14px 0}.progress{display:flex;justify-content:space-between;gap:10px;align-items:center}.clock{font-variant-numeric:tabular-nums;font-size:clamp(32px,7vw,49px);color:#214d38;font-weight:800;letter-spacing:-.04em}.clock.expired{color:#9a4130}.question{margin:14px 0;padding:14px;background:#f6f8f5;border-radius:12px;border:1px solid #e0e8df;overflow-wrap:anywhere}.material{white-space:pre-wrap;background:#fff;border-left:3px solid #93ad9b;padding:10px 13px;margin:10px 0}.question ol{margin:4px 0;padding-left:24px}.question p{white-space:pre-wrap}.ref a{color:#27513c;overflow-wrap:anywhere}footer{text-align:center;color:#68796f;padding:15px}.review label{display:flex;align-items:flex-start;gap:10px;margin:10px 0}.review input{width:21px;height:21px;flex:0 0 auto;accent-color:var(--green);margin-top:3px}.result{font-weight:700;background:var(--pale);padding:12px;border-radius:12px;margin:12px 0}[hidden]{display:none!important}.notes{margin-top:14px}.question h3{margin:0 0 10px}.muted{color:#52665b}.pill{display:inline-block;padding:3px 10px;background:#e7ede2;border-radius:9px;font-size:.84rem;font-weight:700}.kbd{font-size:.9rem}.jump{color:var(--green);font-weight:700}.scope{display:grid;grid-template-columns:1fr 1fr;gap:10px}.scope div{background:#f3f7f1;padding:12px;border-radius:10px}
 @media(max-width:620px){.controls,.scope{grid-template-columns:1fr}main{padding:12px 10px 32px}header{padding:23px 16px}.card{border-radius:15px}.progress{align-items:flex-start}.clock{font-size:37px}.actions>*{flex-basis:120px}.question{padding:12px}h2{font-size:22px}}
-.audio-options{border:1px solid var(--line);background:#f4f7f2;border-radius:14px;padding:14px;margin:14px 0}.audio-options label{display:flex;align-items:flex-start;gap:9px;margin:8px 0;font-weight:650}.audio-options input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--green);margin-top:4px}.audio-panel{margin:15px 0;border:1px solid #d3dfd4;background:#f2f6f1;border-radius:14px;padding:12px}.audio-status{margin:5px 0;font-size:.9rem;font-weight:700;color:#315744}.audio-status.recording{color:#a42529}.audio-status.error{color:#855526}.audio-clip{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f7faf6;overflow-wrap:anywhere}.audio-clip strong{display:block;font-size:.9rem}.audio-clip audio{width:100%;display:block;margin:8px 0}.audio-clip a{display:inline-block;font-size:.9rem;padding:5px 0}#recordingReview{border-top:1px solid var(--line);padding-top:16px;margin-top:14px}#questionProgress{display:inline-block;color:var(--green);font-weight:700}.audio-panel button{flex:1 1 156px}@media(max-width:620px){.audio-panel{padding:10px}}
+.audio-options{border:1px solid var(--line);background:#f4f7f2;border-radius:14px;padding:14px;margin:14px 0}.audio-options label{display:flex;align-items:flex-start;gap:9px;margin:8px 0;font-weight:650}.audio-options input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--green);margin-top:4px}.audio-panel{margin:15px 0;border:1px solid #d3dfd4;background:#f2f6f1;border-radius:14px;padding:12px}.audio-status{margin:5px 0;font-size:.9rem;font-weight:700;color:#315744}.audio-status.recording{color:#a42529}.audio-status.error{color:#855526}.audio-clip{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f7faf6;overflow-wrap:anywhere}.audio-clip strong{display:block;font-size:.9rem}.audio-clip audio{width:100%;display:block;margin:8px 0}.audio-clip a{display:inline-block;font-size:.9rem;padding:5px 0}#recordingReview{border-top:1px solid var(--line);padding-top:16px;margin-top:14px}#questionProgress{display:inline-block;color:var(--green);font-weight:700}.audio-panel button{flex:1 1 156px}@media(max-width:620px){.audio-panel{padding:10px}}.phase-mode{font-weight:800;font-size:1.04rem;margin:0 0 8px;color:#234438}.mic-button{background:#275b45;color:white;border-color:#275b45}.mic-button.is-recording{background:#a42529;border-color:#a42529}.mic-button:disabled{opacity:.65}.audio-panel .actions{margin-top:10px}.audio-panel .small{margin-bottom:5px}
 </style></head>
 <body>
 <header><a href="quiz.html">← 시험대비 퀴즈</a><h1>중등임용 2차<br>수업실연 · 심층면접 실전연습</h1><p>제시문을 읽고, 시간 안에 구상하고, 직접 말해 보세요.<br>스테이The머무름 수험생 실전 연습실</p></header>
@@ -21,19 +21,19 @@ details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 <section class="card" id="setup"><span class="badge">2027학년도 · 서울·경기 공립 기준</span><h2>나의 실전 모의연습 선택</h2><p class="small">실제 기출을 복제한 자료가 아닌 자체 창작 모의문제입니다. 일반응시자 시험시간과 문항 유형을 반영했으며, 교과·지역별 시험 방식 및 편의제공은 공식 공고가 우선입니다.</p>
 <div class="controls"><label class="control">지원 지역<select id="region"><option value="seoul">서울</option><option value="gg">경기</option></select></label><label class="control">응시 교과<select id="subject"></select></label><label class="control">연습 종목<select id="mode"></select></label></div>
 <div id="flow" class="timing"></div><fieldset class="audio-options"><legend><b>실전 음성 연습 설정</b></legend>
-<label><input id="enableSpeech" type="checkbox" checked><span>면접관 음성 질문 자동 듣기 <span class="small">(기기의 한국어·영어 음성 기능)</span></span></label>
+<label><input id="enableSpeech" type="checkbox" checked><span>면접관 음성 질문 자동 듣기 <span class="small">(기기의 한국어·영어 음성 기능)</span></span></label><label for="koreanRate" style="display:block">한국어 질문 낭독 속도<select id="koreanRate"><option value="0.88" selected>자연스럽게 (기본)</option><option value="0.80">천천히</option><option value="0.96">보통 속도</option></select></label><p class="small">화면 문항과 같은 내용으로, 상황 설명과 질문 사이를 구분하여 낭독합니다. 실제 음색은 기기의 음성 엔진에 따라 다릅니다.</p>
 <label><input id="enableMic" type="checkbox" checked><span>마이크를 사용하여 나의 답변 녹음</span></label>
 <p class="small">모의연습 시작 시 브라우저의 마이크 허용을 선택하세요. 녹음은 답변 단계에서만 진행하며 현재 페이지의 메모리에만 저장합니다. 서버 업로드·자동 채점은 하지 않습니다. 필요시 기기에 저장할 수 있으며 페이지를 나가거나 새 연습을 시작하면 기존 녹음과 메모가 삭제됩니다.</p>
-<p class="audio-status" id="setupAudioStatus" role="status"></p></fieldset>
+<p class="audio-status" id="setupAudioStatus" role="status"></p><p class="small"><b>진행 순서:</b> 구상·메모 → <b>구상 완료 · 답변 단계</b> → 질문 음성 → 마이크로 말하기 → 녹음 복기. 구상 단계에서 녹음하지 않는 것이 정상입니다.</p></fieldset>
 <div class="actions"><button id="start">모의연습 시작</button></div>
 <p class="small">질문은 단계별로 공개되며, 여러 평가 문항은 한 문항씩 음성으로 제시됩니다. 낭독 시간도 모의시간에 포함됩니다. 질문 낭독 뒤 녹음이 시작되며 녹음·음성 안내를 각각 끌 수 있습니다. 답변 참고자료는 연습 종료 후 열립니다. 실제 시험의 평가관 진행과는 차이가 있는 연습용 시뮬레이션입니다.</p>
 <details><summary>지원 과목 및 문제 수</summary><p>수업실연 8개 교과(영어·지리·역사·기술·수학·정보·컴퓨터·국어·특수(중등))별 각 2개 과제. 심층면접은 공통 12개, 보건·영양·사서·전문상담 각 4개, 영어 별도 2개 문항 풀로 구성합니다. 기타 교과는 공통 면접으로 연습할 수 있습니다.</p><p class="small">교과별 실기·실험은 별도 연습 대상입니다. 과목별 실제 평가내용 및 외국어 면접 언어 배분은 공고를 확인하세요.</p></details>
 </section>
 <section id="session" class="card" hidden aria-live="off">
 <div class="progress"><div><span id="stageNum" class="badge"></span><h2 id="stageTitle" tabindex="-1"></h2><span id="stageInfo" class="small"></span></div><div id="clock" class="clock" role="timer"></div></div><p id="notice" class="small" role="status"></p><div id="audioControls" class="audio-panel" hidden>
-<div id="questionProgress"></div><p id="speakStatus" class="small" role="status"></p><p id="micStatus" class="audio-status" role="status"></p>
-<div class="actions"><button id="hearQuestion" class="secondary" type="button">🔊 질문 음성 듣기</button><button id="recordToggle" class="secondary" type="button">🎙 마이크 답변 녹음</button></div><p class="small">질문을 다시 들으면 녹음이 잠시 중지됩니다. 이어폰을 사용하면 음성 질문이 답변에 섞이는 것을 줄일 수 있습니다. 사파리·크롬을 권장합니다.</p></div>
-<div id="questionArea"></div><div id="noteReference" hidden></div><div id="noteBox" class="notes"><label for="notes"><b>연습 메모</b> <span class="small">· 실제 시험에서는 공고상 허용되는 용지와 도구만 사용</span></label><textarea id="notes" placeholder="핵심 개념, 발문, 답변 순서 등 연습 메모"></textarea></div>
+<div id="phaseMode" class="phase-mode" role="status"></div><div id="questionProgress"></div><p id="speakStatus" class="small" role="status"></p><p id="micStatus" class="audio-status" role="status"></p>
+<div class="actions"><button id="hearQuestion" class="secondary" type="button">🔊 질문 음성 듣기</button><button id="recordToggle" class="mic-button" type="button">🎙 마이크 연결 · 답변 녹음</button></div><p class="small">질문을 다시 들으면 녹음이 잠시 중지됩니다. 이어폰을 사용하면 음성 질문이 답변에 섞이는 것을 줄일 수 있습니다. 사파리·크롬을 권장합니다.</p></div>
+<div id="questionArea"></div><div id="noteReference" hidden></div><div id="noteBox" class="notes"><label for="notes"><b>구상 메모 (답변 입력란 아님)</b> <span class="small">· 실제 시험에서는 공고상 허용되는 용지와 도구만 사용</span></label><textarea id="notes" placeholder="핵심 개념, 발문, 답변 순서 등 연습 메모"></textarea></div>
 <div class="actions"><button id="pause" class="secondary">일시정지</button><button id="next">다음 단계</button><button id="stop" class="secondary">연습 종료</button></div><p class="small" id="stageHint"></p>
 </section>
 <section id="review" class="card review" hidden><span class="badge">연습 결과</span><h2 tabindex="-1" id="reviewTitle">답변 복기 · 자체 체크리스트</h2><p>실제 채점표가 아닙니다. 아래 항목을 확인하고 말한 내용을 다시 떠올려 부족한 부분을 체크하세요. 답변 예시는 정답이 아니며 여러 타당한 접근이 가능합니다.</p><div id="coverage" class="result" role="status"></div><div id="recordingReview" hidden></div><div id="reviewItems"></div><div class="actions"><button id="again">같은 조건으로 새 문제</button><button id="settings" class="secondary">조건 다시 선택</button></div></section>
@@ -92,7 +92,7 @@ $('start').onclick=start;$('again').onclick=start;$('settings').onclick=reset;
 
 // Voice guidance and local recording. No network transmission or speech recognition.
 (() => {
- const state={stream:null,rec:null,stopPromise:null,clips:[],session:0,epoch:0,q:0,items:[],active:false,reading:false,transition:false,retry:0,speechEnabled:false,wantsMic:false,voiceTimer:0,utterance:null,pending:false};
+ const state={stream:null,rec:null,stopPromise:null,clips:[],session:0,epoch:0,q:0,items:[],active:false,reading:false,transition:false,retry:0,speechEnabled:false,wantsMic:false,voiceTimer:0,utterance:null,pending:false,micPending:false,micProblem:""};
  const speechAvailable=typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance!=='undefined';
  const recorderAvailable=typeof window.MediaRecorder!=='undefined'&&!!navigator.mediaDevices?.getUserMedia;
  const micStatus=(msg,cls='')=>{$('micStatus').textContent=msg;$('micStatus').className='audio-status '+cls};
@@ -104,13 +104,16 @@ $('start').onclick=start;$('again').onclick=start;$('settings').onclick=reset;
  function showControls(){
   const evaluating=state.active&&!stages[at]?.note;
   $('audioControls').hidden=!state.active;
-  $('micStatus').hidden=!state.wantsMic;
-  $('recordToggle').hidden=!evaluating||!state.wantsMic;
-  $('recordToggle').disabled=!state.stream||paused||remaining===0||state.reading||state.transition;
+  $('micStatus').hidden=false;
+  $('recordToggle').hidden=false;
+  $('phaseMode').textContent=evaluating?'🎙 답변 단계 · 마이크에 직접 말하세요':'📝 구상·작성 단계 · 메모 후 답변 단계로 이동';
+  const micButton=$('recordToggle');
+  micButton.disabled=!recorderAvailable||state.micPending||paused||remaining===0||state.transition||state.reading||(!evaluating&&!!state.stream);
   $('hearQuestion').disabled=!speechAvailable||state.transition||state.reading||paused||remaining===0;
-  $('recordToggle').textContent=state.rec?'녹음 일시정지':'마이크 답변 녹음';
+  micButton.className='mic-button'+(state.rec?' is-recording':'');
+  micButton.textContent=!recorderAvailable?'마이크 미지원 · 사파리/크롬으로 열기':state.micPending?'마이크 연결 중…':state.rec?'⏹ 녹음 중 · 녹음 멈추기':state.reading?'🎙 질문 낭독 중 · 녹음 대기':!state.stream?'🎙 마이크 연결'+(evaluating?' · 답변 녹음':''):!evaluating?'✓ 마이크 연결됨 · 답변 단계에서 녹음':'🎙 답변 녹음 시작';
   $('questionProgress').textContent=(evaluating&&state.items.length>1)?'문항 '+(state.q+1)+' / '+state.items.length:'';
-  $('next').textContent=evaluating&&state.q<state.items.length-1&&remaining>0?'다음 질문':at===stages.length-1?'연습 완료 · 복기':'다음 단계';
+  $('next').textContent=!evaluating?(stages[at+1]?.note?'작성 완료 · 다음 구상':'구상 완료 · 마이크 답변 단계'):state.q<state.items.length-1&&remaining>0?'다음 질문':at===stages.length-1?'연습 완료 · 녹음 복기':'다음 단계';
  }
  function label(){const el=state.items[state.q];const name=el?.querySelector('h3')?.textContent?.trim()||stages[at]?.title||'답변';return stages[at]?.title+(state.items.length>1?' · 문항 '+(state.q+1):'')+' · '+name}
  function startRec(){
@@ -147,12 +150,23 @@ $('start').onclick=start;$('again').onclick=start;$('settings').onclick=reset;
   const evalPhase=!stages[at]?.note;
   state.items.forEach((x,i)=>x.hidden=evalPhase&&i!==state.q);
  }
+ const spokenReadings={"모둠 활동 중 A 학생이 B 학생의 발언을 비웃고 B가 활동을 거부했다. 교사로서 즉각 조치 2가지와 재발 예방 방법 1가지를 말하라.":["모둠 활동 중, 에이 학생이 비 학생의 발언을 비웃었고, 비 학생은 활동을 거부했습니다.","교사로서 즉각 취할 조치 두 가지와, 재발을 예방할 방법 한 가지를 말씀해 주십시오."],"같은 반에서 개념을 빠르게 이해하는 학생과 읽기·학습 속도가 느린 학생 간 격차가 커졌다. 수업 설계 방안 2가지와 효과 확인 방법을 제시하라.":["같은 반에서 개념을 빠르게 이해하는 학생과 읽기 및 학습 속도가 느린 학생 사이의 격차가 커졌습니다.","수업 설계 방안 두 가지와, 그 효과를 확인할 방법을 제시해 주십시오."],"학생이 생성형 AI의 답을 그대로 제출했다. 교육적 지도 방안 2가지와 평가 공정성을 확보하는 방안을 말하라.":["학생이 생성형 에이아이의 답을 그대로 제출했습니다.","교육적 지도 방안 두 가지와 평가의 공정성을 확보할 방안을 말씀해 주십시오."],"학부모가 평가 결과 항의하며 다른 학생 점수 공개를 요구한다. 어떤 절차로 대응할지 설명하라.":["학부모가 평가 결과에 항의하며 다른 학생의 점수 공개를 요구합니다.","어떤 절차로 대응할지 설명해 주십시오."],"학생이 반복적으로 역할을 떠넘긴다. 역할 책임과 학생의 참여 기회를 함께 보장할 방법 2가지를 말하라.":["학생이 반복적으로 역할을 떠넘깁니다.","역할에 대한 책임과 학생의 참여 기회를 함께 보장할 방법 두 가지를 말씀해 주십시오."],"동료가 학급의 공동 수행평가 기준을 각 반 상황에 맞게 임의로 바꾸자고 한다. 자신의 판단과 협력 방법을 말하라.":["동료 교사가 공동 수행 평가 기준을 각 반의 상황에 맞게 임의로 바꾸자고 합니다.","자신의 판단과 동료 교사와의 협력 방법을 말씀해 주십시오."],"학습 성과가 낮은 학생이 '해도 안 돼요'라고 한다. 어떤 교직관으로 접근하고 실제 행동 두 가지를 할 것인가?":["학습 성과가 낮은 학생이 이렇게 말합니다. 해도 안 돼요.","어떤 교직관을 바탕으로 접근하시겠습니까?","그리고 실제로 취할 행동 두 가지를 말씀해 주십시오."],"교실 게시판에 친구의 얼굴이 나온 활동 사진을 허락 없이 올리자는 제안이 나왔다. 지도 방안을 설명하라.":["교실 게시판에 친구의 얼굴이 나온 활동 사진을, 허락 없이 올리자는 제안이 나왔습니다.","지도 방안을 설명해 주십시오."],"학생이 단체 채팅에서 반복적으로 모욕당했다고 조용히 알렸다. 자신의 초기 대응과 학교 내부 협력을 말하라.":["한 학생이 단체 채팅에서 반복적으로 모욕을 당했다고 조용히 알렸습니다.","교사로서 초기 대응과 학교 내부의 협력 방법을 말씀해 주십시오."],"학생들이 새 휴대전화 사용 규칙이 일방적이라 불만을 제기한다. 수업 집중과 참여를 함께 고려한 해결 방안을 말하라.":["학생들이 새로운 휴대 전화 사용 규칙이 일방적이라며 불만을 제기합니다.","수업 집중과 학생 참여를 함께 고려한 해결 방안을 말씀해 주십시오."],"새로 전학 온 학생이 수업 언어에 익숙하지 않아 소외되고 있다. 학습·관계 지원 방안을 구체적으로 설명하라.":["새로 전학 온 학생이 수업에 쓰이는 언어에 익숙하지 않아 소외되고 있습니다.","학습과 또래 관계를 지원할 방안을 구체적으로 설명해 주십시오."],"교내 공동 프로젝트에서 역할 분담이 불균형하고 동료의 피로가 높다. 갈등 조정 방법을 말하라.":["교내 공동 프로젝트에서 역할 분담이 불균형하고, 동료 교사들의 피로도가 높습니다.","갈등을 조정할 방법을 말씀해 주십시오."],"수업 중 학생이 갑자기 매우 힘들어하며 호흡이 불편하다고 한다. 보건교사로서 초기 대응과 연계, 사후 관리를 말하라.":["수업 중 학생이 갑자기 매우 힘들어하며 호흡이 불편하다고 합니다.","보건교사로서 초기 대응, 연계, 그리고 사후 관리 방안을 말씀해 주십시오."],"학생들이 수면 부족을 당연하게 여기고 있다. 수면 교육과 학생이 자신의 행동을 점검하도록 하는 방안을 말하라.":["학생들이 수면 부족을 당연하게 여기고 있습니다.","수면 교육을 어떻게 진행하고, 학생들이 자신의 행동을 점검하도록 할지 말씀해 주십시오."],"학급 교사가 특정 학생의 건강 상담 기록 전체를 요구한다. 어떻게 협력할 것인가?":["학급 교사가 특정 학생의 건강 상담 기록 전체를 요구합니다.","어떻게 협력하시겠습니까?"],"여러 학생이 비슷한 감염 증상을 호소하자 학생들이 특정 친구를 탓한다. 보건교사로서 대응을 설명하라.":["여러 학생이 비슷한 감염 증상을 호소하자, 학생들이 특정 친구를 탓합니다.","보건교사로서 대응 방안을 설명해 주십시오."],"급식 중 식품 알레르기를 가진 학생이 표시를 혼동했다고 말한다. 영양교사로서 당장 조치와 재발 예방 방안을 말하라.":["급식 중 식품 알레르기가 있는 학생이 표시를 혼동했다고 말합니다.","영양교사로서 즉각 취할 조치와 재발 예방 방안을 말씀해 주십시오."],"채소 반찬 잔반이 늘고 있다. 학생 비난 없이 영양교육과 조리·운영 개선을 제안하라.":["채소 반찬의 잔반이 늘고 있습니다.","학생을 비난하지 않으면서 진행할 영양 교육과, 조리 및 운영 개선 방안을 제안해 주십시오."],"학생이 특정 식사 습관 때문에 또래의 놀림을 받고 있다. 영양교사로서 교육·협력을 말하라.":["학생이 특정 식사 습관 때문에 또래에게 놀림을 받고 있습니다.","영양교사로서 교육과 협력 방안을 말씀해 주십시오."],"급식 만족도 조사에서 서로 반대되는 의견이 많다. 개선안을 어떻게 결정할 것인가?":["급식 만족도 조사에서 서로 반대되는 의견이 많습니다.","개선안을 어떻게 결정하시겠습니까?"],"학생들이 검색 결과 첫 번째 글을 무조건 신뢰한다. 도서관 연계 수업을 설계하라.":["학생들이 검색 결과의 첫 번째 글을 무조건 신뢰합니다.","도서관과 연계한 수업을 설계해 주십시오."],"독서 활동을 하지 않는 학생이 많고 읽기 속도의 차이도 크다. 독서 프로그램을 제안하라.":["독서 활동을 하지 않는 학생이 많고, 읽기 속도의 차이도 큽니다.","독서 프로그램을 제안해 주십시오."],"방과후 도서관 이용 공간이 특정 동아리에 집중된다는 민원이 들어왔다. 운영 방안을 설명하라.":["방과 후 도서관 이용 공간이 특정 동아리에 집중된다는 민원이 들어왔습니다.","운영 방안을 설명해 주십시오."],"학부모가 자신이 불편하게 느낀 책을 즉시 모두 폐기하라고 요구한다. 응대 방안을 말하라.":["학부모가 자신이 불편하게 느낀 책을 즉시 모두 폐기하라고 요구합니다.","응대 방안을 말씀해 주십시오."],"학생이 '아무것도 의미 없고 자신을 해치고 싶다'고 말한다. 전문상담교사의 초기 대응을 말하라.":["학생이 아무것도 의미 없고, 자신을 해치고 싶다고 말합니다.","전문상담교사로서 초기 대응을 말씀해 주십시오."],"친구의 상담 내용을 알려 달라는 또 다른 학생이 있다. 어떻게 대응할 것인가?":["친구의 상담 내용을 알려 달라는 또 다른 학생이 있습니다.","어떻게 대응하시겠습니까?"],"친구 갈등 후 한 학생이 등교를 꺼린다. 상담 목표와 학교 협력 방법을 말하라.":["친구와 갈등을 겪은 뒤, 한 학생이 등교를 꺼립니다.","상담 목표와 학교 내 협력 방법을 말씀해 주십시오."],"상담받는 친구에게 편견을 보이는 분위기가 있다. 예방 프로그램과 평가 방법을 말하라.":["상담을 받는 친구에게 편견을 보이는 분위기가 있습니다.","예방 프로그램과 평가 방법을 말씀해 주십시오."],"Use could / should / Why don't we...? to propose solutions. Ask students to identify one problem, negotiate a solution in pairs, and give evidence from the text. Respond to 'We should to open later.' Check every student's suggestion.":["Use the expressions could, should, and Why don't we, to propose solutions.","Ask students to identify one problem, negotiate a solution in pairs, and give evidence from the text.","Respond to the sentence We should to open later. Check every student's suggestion."],"Teach students to distinguish opinion and supporting reason. Model an opinion with because; provide a speaking scaffold for a reluctant student; address 'I agree because reducing waste.' and have learners produce an exit response.":["Teach students to distinguish an opinion from a supporting reason.","Model an opinion with because, provide a speaking scaffold for a reluctant student, and address the sentence I agree because reducing waste.","Have learners produce an exit response."],"자료에서 통근순유입을 비교하고 도심·주거지 가능성을 근거로 추론하게 한다. 'C는 외곽이니 일자리가 없다'는 학생의 주장을 검토한다. 교통 개선의 대안과 한계도 다룬다.":["자료에서 통근 순유입을 비교하고, 도심과 주거지일 가능성을 근거를 바탕으로 추론하도록 지도해 주십시오.","씨는 외곽이니 일자리가 없다는 학생의 주장을 검토해 주십시오.","교통 개선 대안과 그 한계도 다뤄 주십시오."],"두 지역 연교차를 계산하고 기후 특성에 맞는 생활 사례를 자료로 추론한다. 'B 사람은 모두 같은 농업을 한다'는 일반화를 교정하고 자료 한계를 말하게 한다.":["두 지역의 연교차를 계산하고, 기후 특성에 맞는 생활 사례를 자료를 바탕으로 추론해 주십시오.","비 지역 사람은 모두 같은 농업을 한다는 일반화를 교정해 주십시오.","자료의 한계도 학생이 말하도록 지도해 주십시오."],"두 자료의 작성 주체·관점을 비교하고 개항의 영향을 복수의 근거로 설명한다. 'A가 긍정적이니 모두 이득을 보았다'는 의견을 논박하게 한다.":["두 자료의 작성 주체와 관점을 비교하고, 개항의 영향을 여러 근거로 설명해 주십시오.","에이 자료가 긍정적이니 모두 이득을 보았다는 의견을 논박하도록 지도해 주십시오."],"서술자의 위치와 목적을 비교하고 산업화의 장점·문제를 동시에 설명하게 한다. 역사적 맥락을 고려해 당시 노동환경 개선 방안을 토론시킨다.":["서술자의 위치와 목적을 비교하고, 산업화의 장점과 문제를 함께 설명하도록 지도해 주십시오.","역사적 맥락을 고려하여 당시 노동 환경의 개선 방안을 토론하도록 해 주십시오."],"문제 정의→아이디어→시험·개선을 실연한다. '삼각 단면은 언제나 가장 강하다'는 학생 발언을 자료 한계로 교정한다. 안전한 소형 모형을 가정하고 평가 기준을 제시한다.":["문제 정의, 아이디어 도출, 시험과 개선의 과정을 실연해 주십시오.","삼각 단면은 언제나 가장 강하다는 학생의 발언을 자료의 한계를 근거로 교정해 주십시오.","안전한 소형 모형을 가정하고, 평가 기준을 제시해 주십시오."],"하루 소비전력량을 비교하고 대안의 조건을 토론하게 한다. 'W가 작으면 언제나 좋다'는 오개념에 피드백한다. 설계 평가 기준을 도출한다.":["하루 소비 전력량을 비교하고, 대안의 조건을 토론하도록 지도해 주십시오.","와트가 작으면 언제나 좋다는 오개념에 피드백해 주십시오.","설계 평가 기준도 도출해 주십시오."],"식·표·그래프로 만나는 지점을 추론하게 하고 '기울기가 큰 쪽이 처음부터 더 비싸다'는 발언을 교정한다. 비교 조건을 확인한다.":["식과 표, 그래프를 사용해 두 요금이 만나는 지점을 추론하도록 지도해 주십시오.","기울기가 큰 쪽이 처음부터 더 비싸다는 발언을 교정해 주십시오.","비교 조건을 확인해 주십시오."],"표본공간을 만들고 각 경우의 가능성을 비교한다. A의 오류를 질문으로 수정하고 최소 한 번 앞면인 확률까지 학생에게 추론시키다.":["표본 공간을 만들고, 각 경우의 가능성을 비교하도록 지도해 주십시오.","에이 학생의 오류를 질문으로 수정하고, 최소 한 번 앞면이 나올 확률까지 추론하도록 지도해 주십시오."],"변수의 변화표를 만들고 결과를 예상한다. '조건이 거짓이면 반복이 종료된다'는 오개념에 대응하고, 60이라는 경계값을 시험한다.":["변수의 변화표를 만들고 결과를 예상하도록 지도해 주십시오.","조건이 거짓이면 반복이 종료된다는 오개념에 대응해 주십시오.","육십이라는 경계값을 시험해 주십시오."],"비율을 계산하고 대표성 문제를 설명한다. '전교생의 60%가 코딩을 원한다'는 주장을 검토한다. 개인정보 최소 수집과 공정한 조사 방법을 제안한다.":["비율을 계산하고, 대표성 문제를 설명해 주십시오.","전교생의 육십 퍼센트가 코딩을 원한다는 주장을 검토해 주십시오.","개인정보를 최소한으로 수집하는 공정한 조사 방법을 제안해 주십시오."],"주장과 근거·반론을 구별하고 C의 조정안을 평가하게 한다. 'B는 이기적이다'라는 인신공격을 근거 있는 반론으로 바꾸게 한다.":["주장과 근거, 반론을 구별하고, 씨의 조정안을 평가하도록 지도해 주십시오.","비는 이기적이다, 라는 인신공격성 표현을 근거 있는 반론으로 바꾸도록 지도해 주십시오."],"핵심 내용을 요약하고 해결책의 이유를 추론하게 한다. '낭독회가 없어졌다'는 학생에게 글 근거를 찾게 한다. 개별 요약문을 확인한다.":["핵심 내용을 요약하고, 해결책의 이유를 추론하도록 지도해 주십시오.","낭독회가 없어졌다고 말한 학생에게 글의 근거를 찾도록 해 주십시오.","개별 요약문을 확인해 주십시오."],"두 학생의 목표와 지원을 구분하고 가격 선택 역할극을 실연한다. 선택·의사표현을 보장하면서 이해도 점검과 지원 감소 계획을 제시한다.":["두 학생의 목표와 지원 방법을 구분하고, 가격을 선택하는 역할극을 실연해 주십시오.","선택과 의사 표현을 보장하면서, 이해도 점검 및 지원 감소 계획을 제시해 주십시오."],"접근 가능한 의사소통 수단을 제공하고 강제 발표 없이 역할 선택을 유도한다. 동료 지원 및 개별 참여 성취를 확인한다.":["접근 가능한 의사소통 수단을 제공하고, 강제 발표 없이 역할을 선택하도록 지도해 주십시오.","동료 지원과 개별 참여 성취를 확인해 주십시오."],"앞서 답변한 첫 번째 구상형 상황에서 제안한 조치가 학생/관계자의 협조 부족으로 실행되지 않는다면, 어떻게 보완하고 효과를 확인하겠습니까?":["앞서 답변하신 첫 번째 구상형 상황을 생각해 보십시오.","제안한 조치가 학생이나 관계자의 협조 부족으로 실행되지 않는다면, 어떻게 보완하시겠습니까?","또한 그 효과를 어떻게 확인하시겠습니까?"],"방금 즉답형에서 제시한 방안을 실행할 때 가장 우려되는 문제 하나와 이를 줄일 방법 하나를 말하세요.":["방금 즉답형에서 제시한 방안을 실행한다고 가정해 보십시오.","가장 우려되는 문제 한 가지와, 이를 줄일 방법 한 가지를 말씀해 주십시오."],"아래 가상 자료와 요구 조건을 바탕으로 학습목표, 도입·전개·정리, 발문 및 학습 평가 방법을 포함한 지도안을 작성하세요.":["화면에 제시된 가상 자료와 요구 조건을 확인해 주십시오.","학습 목표, 도입과 전개 및 정리, 발문과 학습 평가 방법을 포함하여 지도안을 작성해 주십시오."],"학습 목표와 제시 자료의 연결, 학생 참여 및 이해 확인 방법을 설명하고, 해당 오개념/오답의 지도 방법을 근거와 함께 제시하세요.":["학습 목표와 제시된 자료의 연결을 설명해 주십시오.","학생 참여와 이해를 확인할 방법을 설명하고, 오개념이나 오답을 지도할 방법을 근거와 함께 제시해 주십시오."],"아래 요구 조건이 반영되도록 학생이 앞에 있다고 가정하고 실제 발화와 판서를 연습하세요. 영어 과목은 영어로 실연하세요.":["화면의 요구 조건을 확인해 주십시오.","학생이 앞에 있다고 가정하고 실제로 말하며 판서를 연습해 주십시오.","영어 과목은 영어로 실연해 주십시오."]};
  function getSegments(){
   const items=stages[at]?.note?state.items:[state.items[state.q]];
-  // Question text only: never include a candidate's notes or answers in speech.
-  return items.filter(Boolean).flatMap(item=>{const segments=Array.from(item.querySelectorAll('p')).map(e=>e.textContent.trim()).filter(Boolean);return segments.length?segments:[item.textContent.trim()].filter(Boolean)})
+  // Only questions; candidate notes, answers, and on-screen technical data are not narrated.
+  return items.filter(Boolean).flatMap((item,i)=>{
+   const paragraphs=Array.from(item.querySelectorAll('p')).map(e=>e.textContent.trim()).filter(Boolean);
+   const source=paragraphs.length?paragraphs:[item.textContent.trim()].filter(Boolean);
+   const readings=source.flatMap(t=>spokenReadings[t]||[t]);
+   if(items.length>1)readings.unshift(['첫 번째 문항입니다.','두 번째 문항입니다.','세 번째 문항입니다.','네 번째 문항입니다.'][i]||'다음 문항입니다.');
+   return readings.filter(Boolean)
+  })
  }
- function voiceFor(lang){try{const a=window.speechSynthesis.getVoices(),matched=a.filter(v=>v.lang.toLowerCase().startsWith(lang.toLowerCase().split('-')[0]));return matched.find(v=>v.localService)||matched[0]||null}catch{return null}}
+ function voiceFor(lang){try{
+  const a=window.speechSynthesis.getVoices(),matched=a.filter(v=>v.lang.toLowerCase().startsWith(lang.toLowerCase().split('-')[0]));
+  const score=v=>(v.localService?8:0)+(v.lang.toLowerCase().replace('_','-')===lang.toLowerCase()?4:0)+(/natural|premium|enhanced|neural|향상|고품질/i.test(v.name||'')?2:0)+(v.default?1:0);
+  return matched.sort((a,b)=>score(b)-score(a))[0]||null
+ }catch{return null}}
  function readQuestion(){
   if(!state.active||paused||!remaining||state.transition||state.reading)return;
   const evaluating=!stages[at]?.note;
@@ -173,11 +187,17 @@ $('start').onclick=start;$('again').onclick=start;$('settings').onclick=reset;
     clearTimeout(state.voiceTimer);
     if(idx===segments.length){speakStatus(evaluating?'질문 낭독 완료 · 답변을 시작하세요.':'질문 낭독 완료');finishRead();return}
     const text=segments[idx++], en=(text.match(/[A-Za-z]/g)||[]).length>(text.match(/[가-힣]/g)||[]).length*2,lang=en?'en-US':'ko-KR';
-    const u=new SpeechSynthesisUtterance(text);state.utterance=u;u.lang=lang;let v=voiceFor(lang);if(v)u.voice=v;u.rate=.93;
-    u.onend=advance;
+    const u=new SpeechSynthesisUtterance(text);state.utterance=u;u.lang=lang;let v=voiceFor(lang);if(v)u.voice=v;u.rate=en?.93:(Number($('koreanRate').value)||.88);u.pitch=1;
+    u.onend=()=>{
+     if(epoch!==state.epoch||finished||!state.active)return;
+     clearTimeout(state.voiceTimer);
+     if(idx===segments.length){advance();return}
+     // A brief, intentional pause between meaningful phrases. Never start recording during this gap.
+     state.voiceTimer=setTimeout(advance,en?240:430)
+    };
     u.onerror=()=>{if(epoch===state.epoch){speakStatus('음성 재생 실패 · 화면의 질문을 읽어 주세요.');finishRead()}};
     // Some embedded browsers do not emit an error when speech is blocked.
-    state.voiceTimer=setTimeout(()=>{if(epoch===state.epoch&&!finished){speakStatus('음성 안내가 지연되어 화면 질문으로 계속합니다.');u.onend=null;u.onerror=null;window.speechSynthesis.cancel();finishRead()}},Math.max(12000,Math.min(90000,text.length*450)));
+    state.voiceTimer=setTimeout(()=>{if(epoch===state.epoch&&!finished){speakStatus('음성 안내가 지연되어 화면 질문으로 계속합니다.');u.onend=null;u.onerror=null;window.speechSynthesis.cancel();finishRead()}},Math.max(15000,Math.min(90000,text.length*550)));
     try{window.speechSynthesis.speak(u)}catch{u.onerror()}
    };
    speakStatus('면접관 질문 낭독 중…');advance()
@@ -186,23 +206,44 @@ $('start').onclick=start;$('again').onclick=start;$('settings').onclick=reset;
  }
  function enterStage(){
   state.q=0;visibleQuestions();const evaluating=!stages[at]?.note;
-  speakStatus(evaluating?'질문을 듣고 답변하세요.':'구상·작성 단계는 녹음하지 않습니다.');
-  if(state.wantsMic)micStatus(state.stream?(evaluating?'마이크 준비됨 · 질문 낭독 후 녹음합니다.':'마이크 대기 · 구상 중에는 녹음하지 않습니다.'):'마이크를 사용할 수 없어 녹음 없이 진행합니다.','');
+  speakStatus(evaluating?'질문을 듣고 말로 답변하세요.':'지금은 구상 단계입니다. 메모가 끝나면 아래의 답변 단계 버튼을 누르세요.');
+  if(!recorderAvailable)micStatus('이 브라우저는 마이크 녹음을 지원하지 않습니다. 주소를 복사하여 사파리 또는 크롬에서 다시 열어 주세요.','error');
+  else if(state.stream)micStatus(evaluating?'마이크 연결됨 · 질문 낭독 후 자동 녹음합니다.':'마이크 연결됨 · 구상 중에는 녹음하지 않습니다.');
+  else micStatus(state.micProblem||'마이크가 연결되지 않았습니다. 아래 마이크 연결 버튼을 눌러 권한을 허용하세요.','error');
   showControls();
   if(evaluating){if(state.speechEnabled)readQuestion();else startRec()}
+ }
+ function micError(e){
+  if(e?.name==='NotAllowedError'||e?.name==='SecurityError')return '마이크 권한이 허용되지 않았습니다. 브라우저의 사이트 설정에서 마이크를 허용한 뒤 연결 버튼을 다시 누르세요.';
+  if(e?.name==='NotFoundError')return '사용 가능한 마이크를 찾지 못했습니다. 기기의 마이크 연결을 확인하세요.';
+  return '마이크 연결에 실패했습니다. 사파리 또는 크롬에서 접속하여 마이크 권한을 허용한 뒤 다시 연결하세요.';
+ }
+ async function reconnectMic(){
+  if(!recorderAvailable||state.micPending||state.stream||!state.active)return;
+  state.micPending=true;const ownSession=state.session;showControls();
+  micStatus('마이크 사용 권한을 허용해 주세요.');
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+   if(ownSession!==state.session||!state.active){stream.getTracks().forEach(t=>t.stop());return}
+   state.stream=stream;setTracks(false);state.wantsMic=true;$('enableMic').checked=true;state.micProblem='';
+   micStatus(stages[at]?.note?'마이크 연결됨 · 구상 완료 후 답변 단계에서 녹음합니다.':'마이크 연결됨 · 답변을 말씀하세요.');
+  }catch(e){if(ownSession===state.session){state.micProblem=micError(e);micStatus(state.micProblem,'error')}}
+  finally{
+   if(ownSession===state.session){state.micPending=false;showControls();if(state.stream&&!stages[at]?.note&&!state.reading&&!paused&&remaining>0)startRec()}
+  }
  }
  async function begin(){
   if(state.pending)return;state.pending=true;$('start').disabled=true;$('again').disabled=true;
   state.session++;cancelSpeech();await stopRec();release();clearClips();
   state.speechEnabled=$('enableSpeech').checked;
   state.wantsMic=$('enableMic').checked;
-  let result='';
+  let result='';state.micProblem='';state.micPending=false;
   if(state.wantsMic){
    if(!recorderAvailable)result='마이크 녹음 지원이 없습니다. HTTPS 주소를 사파리 또는 크롬에서 열어 주세요.';
    else {
     $('setupAudioStatus').textContent='마이크 사용 허용을 선택해 주세요.';
     try{state.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});setTracks(false);result='마이크 연결 완료. 답변 단계에서만 녹음합니다.'}
-    catch{result='마이크 권한이 허용되지 않아 녹음 없이 진행합니다.'}
+    catch(e){result=micError(e);state.micProblem=result}
    }
   }
   $('setupAudioStatus').textContent=result;state.active=true;state.transition=false;state.pending=false;
@@ -234,12 +275,12 @@ $('start').onclick=start;$('again').onclick=start;$('settings').onclick=reset;
    const dl=document.createElement('a');dl.className='jump';dl.href=clip.url;dl.download='임용2차-답변-'+String(i+1).padStart(2,'0')+'.'+clip.ext;dl.textContent='내 기기에 녹음 저장';box.append(dl);$('recordingReview').append(box)
   });
  }
- async function exit(){state.active=false;state.session++;cancelSpeech();await stopRec();release();clearClips();state.transition=false;reset()}
+ async function exit(){state.active=false;state.session++;state.micPending=false;cancelSpeech();await stopRec();release();clearClips();state.transition=false;reset()}
  $('start').onclick=begin;$('again').onclick=begin;$('settings').onclick=exit;
  $('next').onclick=nextVoice;
  $('stop').onclick=()=>{if(confirm('연습을 종료하면 현재 녹음과 메모가 삭제됩니다. 조건 선택 화면으로 돌아갈까요?'))exit()};
  $('hearQuestion').onclick=readQuestion;
- $('recordToggle').onclick=async()=>{if(state.transition||state.reading||paused||!remaining)return;if(state.rec)await stopRec();else startRec()};
+ $('recordToggle').onclick=async()=>{if(state.transition||state.reading||paused||!remaining)return;if(state.rec)await stopRec();else if(!state.stream)await reconnectMic();else if(!stages[at]?.note)startRec()};
  $('pause').onclick=async()=>{
   if(!remaining||state.transition)return;
   if(!paused){paused=true;cancelSpeech();await stopRec();$('pause').textContent='계속 진행';$('notice').textContent='연습 타이머와 녹음이 정지되었습니다.';micStatus('녹음 일시정지');}
@@ -253,7 +294,7 @@ $('start').onclick=start;$('again').onclick=start;$('settings').onclick=reset;
  window.addEventListener('pageshow',event=>{if(event.persisted){reset();$('setupAudioStatus').textContent='이전 화면의 녹음이 종료되어 새로 연습을 시작해 주세요.'}});
  window.addEventListener('pagehide',()=>{state.active=false;state.session++;cancelSpeech();try{if(state.rec?.state!=='inactive')state.rec?.stop()}catch{}release();clearClips()});
  if(!speechAvailable){$('enableSpeech').checked=false;$('enableSpeech').disabled=true;$('setupAudioStatus').textContent='이 브라우저에서 음성 질문이 지원되지 않습니다.'}
- if(!recorderAvailable){$('enableMic').checked=false;$('enableMic').disabled=true;$('setupAudioStatus').textContent+=' 마이크 녹음은 HTTPS의 지원 브라우저에서 이용할 수 있습니다.'}
+ if(!recorderAvailable){$('enableMic').checked=false;$('enableMic').disabled=true;$('setupAudioStatus').textContent+=' 이 브라우저에서는 마이크 녹음이 지원되지 않습니다. 사파리 또는 크롬에서 다시 열어 주세요.'}
 })();
 
 </script></body></html>
