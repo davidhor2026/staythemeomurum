@@ -12,7 +12,8 @@ window.SITE_UPDATES = {
     'reviews.html': { key: 'reviews', updated: '' },
     'review-check.html': { key: 'reviewCheck', updated: '' },
     'faq.html': { key: 'faq', updated: '2026-07-18', expires: '2026-07-26' },
-    'quiz.html': { key: 'quizHub', updated: '2026-08-23', expires: '2026-08-30' },
+    'quiz.html': { key: 'quizHub', updated: '2027-01-01' },
+    'teacher-second-practice.html': { key: 'teacherSecondPractice', updated: '2027-01-01' },
     'geography-teacher-quiz.html': { key: 'geographyTeacherQuiz', updated: '2026-08-23', expires: '2026-08-30' },
     'psat-ncs-quiz.html': { key: 'psatNcsQuiz', updated: '2026-07-15' },
     'korean-history-advanced-quiz.html': { key: 'historyQuiz', updated: '2026-07-15' },
@@ -43,7 +44,8 @@ window.SITE_UPDATES = {
       'psat-ncs-quiz.html',
       'korean-history-advanced-quiz.html',
       'foreign-service-interview-quiz.html',
-      'geography-teacher-quiz.html'
+      'geography-teacher-quiz.html',
+      'teacher-second-practice.html'
     ],
     'exam-insight.html': ['exam-insight.html'],
     'exam-schedule.html': ['exam-schedule.html']
