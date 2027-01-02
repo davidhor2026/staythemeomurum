@@ -943,6 +943,10 @@ document.addEventListener("DOMContentLoaded",()=>{
  .vacancy-color-legend{margin:8px 0 9px !important;row-gap:5px !important}
 }
 </style>
+<style id="suite-stay-condition-style">
+.suite-stay-condition{font-size:12px;line-height:1.5;color:#365b45;font-weight:650;word-break:keep-all}
+.roomrow .suite-stay-condition{margin:3px 0 5px;font-size:12px}
+</style>
 <style id="suite-vacancy-confirmation-style">
 .suite-vacancy-confirmation{font-size:11px;line-height:1.45;color:#75602a;font-weight:650;margin-top:5px;word-break:keep-all;text-align:center}
 .roomrow .suite-vacancy-confirmation{text-align:left;margin:3px 0 0 0;font-size:12px}
@@ -1149,8 +1153,8 @@ if(vacancyReturnFrom==='inquiry'||vacancyReturnFrom==='tour'){
  <h3 id="roomSectionTitle"></h3>
  <div class="roomrow"><div class="roomicon">🛏</div><div><h4>스탠다드룸</h4><div data-detail="standard"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('standard')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#standard"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
  <div class="roomrow"><div class="roomicon">🛏</div><div><h4>디럭스룸</h4><div data-detail="deluxe"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('deluxe')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#deluxe"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
- <div class="roomrow"><div class="roomicon">🛋</div><div><h4>스위트룸 1</h4><div data-detail="suite1"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('suite1')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#suite1"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
- <div class="roomrow"><div class="roomicon">🛋</div><div><h4>스위트룸 2</h4><div data-detail="suite2"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('suite2')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#suite2"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
+ <div class="roomrow"><div class="roomicon">🛋</div><div><h4>스위트룸 1</h4><div class="suite-stay-condition">입실 조건: 3개월 이상 거주</div><div data-detail="suite1"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('suite1')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#suite1"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
+ <div class="roomrow"><div class="roomicon">🛋</div><div><h4>스위트룸 2</h4><div class="suite-stay-condition">입실 조건: 3개월 이상 거주</div><div data-detail="suite2"></div></div><div class="room-actions"><button type="button" class="calendar-open-btn" onclick="openVacancyCalendar('suite2')"><span class="calendar-button-label">공실 캘린더</span></button><a href="rooms.html?from=availability#suite2"><span class="detail-button-label">자세히 보기 ›</span></a></div></div>
 
 </section>
 
